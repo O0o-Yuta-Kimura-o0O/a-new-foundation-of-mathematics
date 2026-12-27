@@ -1,0 +1,26 @@
+# v1.9.4.5 · 数学の新しい基礎づけ / A New Foundation of Mathematics
+
+[版一覧 / All versions](../)　·　[ブラウザで開く / Open online](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/versions/v1.9.4.5/)　·　[リリース / Release](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/tag/v1.9.4.5)
+
+**[v1.9.4.5 の資料一式を入手 / Download v1.9.4.5 (ZIP)](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/download/v1.9.4.5/a-new-foundation-of-mathematics-v1.9.4.5.zip)**　·　[SHA-256](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/download/v1.9.4.5/a-new-foundation-of-mathematics-v1.9.4.5.zip.sha256)
+
+奥付に **v1.9.4.5** とある書籍の対応資料です。ZIP を展開し、フォルダの位置関係を保ったまま `README.ja.md` を開いてください。書籍本編は含みません。
+
+These materials accompany the book marked **v1.9.4.5** in the colophon. Extract the ZIP, keep the folder structure intact and open `README.md`. The book itself is sold separately.
+
+| 日本語 | English |
+| --- | --- |
+| [この版の使い方](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/README.ja.md) | [Getting started](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/README.md) |
+| [別冊付録 D](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/book_ja_v1.9.4.5/A_New_Foundation_of_Mathematics_book_ja_v1.9.4.5_appendix_D.pdf) · PDF | [Separate Appendix D](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/book_en_v1.9.4.5/A_New_Foundation_of_Mathematics_book_en_v1.9.4.5_appendix_D.pdf) · PDF |
+| [主論文](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_ja_v1.9.4.5/A_New_Foundation_of_Mathematics_ja_v1.9.4.5.pdf) · PDF | [Main paper](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_en_v1.9.4.5/A_New_Foundation_of_Mathematics_en_v1.9.4.5.pdf) · PDF |
+| [関連論文 I　記号列の標本](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_ja_v1.9.4.5/A_New_Foundation_of_Mathematics_f_ja_v1.9.4.5.pdf) · PDF | [Companion I · Specimens](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_en_v1.9.4.5/A_New_Foundation_of_Mathematics_f_en_v1.9.4.5.pdf) · PDF |
+| [関連論文 II　形式証明](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_ja_v1.9.4.5/A_New_Foundation_of_Mathematics_proofs_ja_v1.9.4.5.pdf) · PDF | [Companion II · Formal proofs](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_en_v1.9.4.5/A_New_Foundation_of_Mathematics_proofs_en_v1.9.4.5.pdf) · PDF |
+| [数のアトラス](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/Visualizer_v1.9.4.5/index.html#ja/midpoint) | [Atlas of Numbers](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/Visualizer_v1.9.4.5/index.html#en/midpoint) |
+| [インタプリタ](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5.html#ja) | [Interpreter](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5.html#en) |
+| [インタプリタ操作ガイド](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5_reference_guide.html#ja) | [Interpreter guide](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5_reference_guide.html#en) |
+| [インタプリタ仕様書](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5_spec_ja.md) | [Interpreter specification](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5_spec_en.md) |
+| [復元照合](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_ja_v1.9.4.5/A_New_Foundation_of_Mathematics_ja_v1.9.4.5_%E5%BE%A9%E5%85%83%E7%85%A7%E5%90%88.html) | [Reconstruction checks](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_en_v1.9.4.5/A_New_Foundation_of_Mathematics_en_v1.9.4.5_reconstruction.html) |
+| [独立検証器](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/independent_verification_v1.9.4.5_ocaml/README.md) | [Independent verifier](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/independent_verification_v1.9.4.5_ocaml/README.en.md) |
+| [利用条件](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/LICENSE.ja.md) | [Terms of use](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/LICENSE.md) |
+
+[公開時の全ファイル / Original files](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/tree/c54a4be2c45016c7eaaec312e8d16ca355bd229d)　·　[ファイルごとの照合値 / File checksums](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/c54a4be2c45016c7eaaec312e8d16ca355bd229d/SHA256SUMS)

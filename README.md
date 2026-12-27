@@ -5,6 +5,8 @@ Numbers and Operations through Recursive Construction and Finite Computation Tra
 
 Yuta Kimura · v1.9.4.5 · [日本語](README.ja.md) · [Terms of use](LICENSE.md)
 
+**Reading the book?** [Choose the version](versions/) shown in your colophon. · [v1.9.4.5 materials](versions/v1.9.4.5/) · [Latest release](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/latest)
+
 **If two quantities approach zero and one is always twice the other, can we keep that distinction when we calculate?**
 
 The construction begins with `f()` for 0, `f(f())` for 1 and `f(f(f()))` for 2. The same symbol and parentheses can also express a procedure for constructing a number and a proof that the calculation is correct.
@@ -20,7 +22,7 @@ Compare $1/(n+1)$ and $2/(n+1)$ at the same stage $n$. Both tend to zero. Taking
 | Calculate | [Open the interpreter](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5.html#en) · [First calculation](#first-calculation) |
 | Inspect a proof | [Open the reciprocal example](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_en_v1.9.4.5/A_New_Foundation_of_Mathematics_en_v1.9.4.5_reconstruction.html#d-462) · [Follow the premises](#when-does-a-reciprocal-exist) |
 | Verify the library | [Three ways to check the results](#what-the-checks-establish) · [Independent verifier](independent_verification_v1.9.4.5_ocaml/README.en.md) |
-| Work offline | [Download the repository as a ZIP](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/archive/refs/heads/main.zip) · [Offline instructions](#working-offline) |
+| Work offline | [Download the v1.9.4.5 materials (ZIP)](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/download/v1.9.4.5/a-new-foundation-of-mathematics-v1.9.4.5.zip) · [Offline instructions](#working-offline) |
 
 ### Start with a figure
 
@@ -90,7 +92,9 @@ node validate.cjs examples
 
 ## Working offline
 
-[Download the ZIP](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/archive/refs/heads/main.zip) or choose **Code → Download ZIP** on GitHub. Extract the archive and keep the folders together. Open the following files in a browser.
+[Download the v1.9.4.5 materials (ZIP)](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/download/v1.9.4.5/a-new-foundation-of-mathematics-v1.9.4.5.zip) and extract the archive. Keep the folders together and open the files below in a browser.
+
+Choosing **Code → Download ZIP** as described in the book gives you the [entire repository](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/archive/refs/heads/main.zip). If it contains several versions, use the folders that match the version number in your book’s colophon.
 
 - Atlas of Numbers — `Visualizer_v1.9.4.5/index.html`. Select **EN** to switch languages.
 - Interpreter — `interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5.html`. Keep `lambda_interpreter_v1.9.4.5_library.js` beside it. The status line should report 84 modules.

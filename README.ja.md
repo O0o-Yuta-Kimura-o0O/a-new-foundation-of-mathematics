@@ -5,6 +5,8 @@
 
 木村祐太　·　v1.9.4.5　·　[English](README.md)　·　[利用条件](LICENSE.ja.md)
 
+**書籍をお持ちの方へ**　奥付と同じ番号を[版一覧](versions/)からお選びください。　[v1.9.4.5 の資料一覧](versions/v1.9.4.5/)　·　[最新版](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/latest)
+
 **零に近づく二つの量のうち、一方がいつも他方の2倍なら、その違いを残したまま計算できるだろうか。**
 
 この研究の出発点は `f()` で 0、`f(f())` で 1、`f(f(f()))` で 2 を書くことにある。同じ記号と括弧で、数を作る手続きも、その計算が正しいことを示す証明も書いていく。
@@ -20,7 +22,7 @@
 | 式を計算する | [インタプリタを開く](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5.html#ja)　·　[最初の計算](#最初の計算) |
 | 証明の前提を調べる | [復元照合で逆数の例を開く](https://o0o-yuta-kimura-o0o.github.io/a-new-foundation-of-mathematics/paper_ja_v1.9.4.5/A_New_Foundation_of_Mathematics_ja_v1.9.4.5_%E5%BE%A9%E5%85%83%E7%85%A7%E5%90%88.html#d-462)　·　[読み方](#逆数を例に証明を読む) |
 | 全件を機械検証する | [三つの検証方法](#検証できること)　·　[独立検証器](independent_verification_v1.9.4.5_ocaml/) |
-| 手元で使う | [公開資料を一括ダウンロードする（ZIP）](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/archive/refs/heads/main.zip)　·　[オフラインでの使い方](#オフラインでの使い方) |
+| 手元で使う | [v1.9.4.5 の資料一式をダウンロード（ZIP）](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/download/v1.9.4.5/a-new-foundation-of-mathematics-v1.9.4.5.zip)　·　[オフラインでの使い方](#オフラインでの使い方) |
 
 ### 図から始める
 
@@ -90,7 +92,9 @@ node validate.cjs examples
 
 ## オフラインでの使い方
 
-[公開資料の ZIP](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/archive/refs/heads/main.zip) を展開する。GitHub では **Code → Download ZIP** からも取得できる。各フォルダを同じ階層に保ち、次のファイルをブラウザで開く。
+[v1.9.4.5 の公開資料一式（ZIP）](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/download/v1.9.4.5/a-new-foundation-of-mathematics-v1.9.4.5.zip) を展開し、各フォルダを同じ階層に保ったまま、次のファイルをブラウザで開く。
+
+書籍で紹介した **Code → Download ZIP** では、[リポジトリ全体](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/archive/refs/heads/main.zip)を取得できる。複数の版がある場合は、奥付と同じ版番号が付いたフォルダを組み合わせて使う。
 
 - 数のアトラス　`Visualizer_v1.9.4.5/index.html`
 - インタプリタ　`interpreter_v1.9.4.5/lambda_interpreter_v1.9.4.5.html`。標準ライブラリ `lambda_interpreter_v1.9.4.5_library.js` を隣に置く。84 モジュールの読込表示が目印になる。
