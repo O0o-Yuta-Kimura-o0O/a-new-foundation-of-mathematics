@@ -1,0 +1,539 @@
+{
+  "coldStart": true,
+  "order": "reverse requests, dependencies first",
+  "identicalAfterReordering": true,
+  "sameDeclarations": 4936,
+  "sameDependencies": 4936,
+  "counts": {
+    "relations": 104,
+    "rules": 224,
+    "stage1Modules": 29,
+    "definitions": 1006,
+    "stage2Definitions": 66,
+    "stage2CoreModules": 30,
+    "coreParameters": 0,
+    "coreTermParameters": 0,
+    "coreRelationParameters": 0,
+    "coreWithDependencies": 0,
+    "coreAssumptions": 0,
+    "coreTheorems": 4526,
+    "coreAssumptionUses": 0,
+    "stage2ConditionalModules": 25,
+    "conditionalParameters": 173,
+    "conditionalTermParameters": 146,
+    "conditionalRelationParameters": 27,
+    "conditionalWithDependencies": 398,
+    "conditionalAssumptions": 356,
+    "conditionalTheorems": 410,
+    "conditionalAssumptionUses": 3491,
+    "totalTheorems": 4936,
+    "distinctNames": 4921,
+    "namesRepeatedAcrossModules": 15
+  },
+  "modules": [
+    {
+      "module": "S1.Ch02",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch03",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch04",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch05",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch06",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch07",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch08",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch09",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch10",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch11",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch12",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch13",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch14",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch15",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch16",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch17",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch18",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch19",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch20",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch22",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch23",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch25",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch26",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch27",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch29",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch32",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch33",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch34",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "S1.Ch35",
+      "statementsCompared": 0,
+      "sameDependencies": 0,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch02",
+      "statementsCompared": 27,
+      "sameDependencies": 27,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch03",
+      "statementsCompared": 37,
+      "sameDependencies": 37,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch04",
+      "statementsCompared": 31,
+      "sameDependencies": 31,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch05",
+      "statementsCompared": 72,
+      "sameDependencies": 72,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch06",
+      "statementsCompared": 7,
+      "sameDependencies": 7,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch07",
+      "statementsCompared": 28,
+      "sameDependencies": 28,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch08",
+      "statementsCompared": 85,
+      "sameDependencies": 85,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch09",
+      "statementsCompared": 215,
+      "sameDependencies": 215,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch10",
+      "statementsCompared": 97,
+      "sameDependencies": 97,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch11",
+      "statementsCompared": 178,
+      "sameDependencies": 178,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch12",
+      "statementsCompared": 439,
+      "sameDependencies": 439,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch13",
+      "statementsCompared": 336,
+      "sameDependencies": 336,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch14",
+      "statementsCompared": 187,
+      "sameDependencies": 187,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch15",
+      "statementsCompared": 246,
+      "sameDependencies": 246,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch16",
+      "statementsCompared": 73,
+      "sameDependencies": 73,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch17",
+      "statementsCompared": 368,
+      "sameDependencies": 368,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch18",
+      "statementsCompared": 150,
+      "sameDependencies": 150,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch19",
+      "statementsCompared": 524,
+      "sameDependencies": 524,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch20",
+      "statementsCompared": 237,
+      "sameDependencies": 237,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch22",
+      "statementsCompared": 32,
+      "sameDependencies": 32,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch23",
+      "statementsCompared": 63,
+      "sameDependencies": 63,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch24",
+      "statementsCompared": 1,
+      "sameDependencies": 1,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch25",
+      "statementsCompared": 44,
+      "sameDependencies": 44,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch26",
+      "statementsCompared": 60,
+      "sameDependencies": 60,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch27",
+      "statementsCompared": 34,
+      "sameDependencies": 34,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch29",
+      "statementsCompared": 23,
+      "sameDependencies": 23,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch32",
+      "statementsCompared": 11,
+      "sameDependencies": 11,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch33",
+      "statementsCompared": 500,
+      "sameDependencies": 500,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch34",
+      "statementsCompared": 217,
+      "sameDependencies": 217,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch35",
+      "statementsCompared": 204,
+      "sameDependencies": 204,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch02.Assm",
+      "statementsCompared": 1,
+      "sameDependencies": 1,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch04.Assm",
+      "statementsCompared": 3,
+      "sameDependencies": 3,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch13.Assm",
+      "statementsCompared": 177,
+      "sameDependencies": 177,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch14.Assm",
+      "statementsCompared": 1,
+      "sameDependencies": 1,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch15.Assm1",
+      "statementsCompared": 5,
+      "sameDependencies": 5,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch15.Assm2",
+      "statementsCompared": 2,
+      "sameDependencies": 2,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch15.Assm3",
+      "statementsCompared": 62,
+      "sameDependencies": 62,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch16.Assm1",
+      "statementsCompared": 23,
+      "sameDependencies": 23,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch16.Assm2",
+      "statementsCompared": 14,
+      "sameDependencies": 14,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch16.Assm3",
+      "statementsCompared": 15,
+      "sameDependencies": 15,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch16.Assm4",
+      "statementsCompared": 16,
+      "sameDependencies": 16,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch17.Assm1",
+      "statementsCompared": 3,
+      "sameDependencies": 3,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch17.Assm2",
+      "statementsCompared": 12,
+      "sameDependencies": 12,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch18.Assm",
+      "statementsCompared": 2,
+      "sameDependencies": 2,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch22.Assm1",
+      "statementsCompared": 4,
+      "sameDependencies": 4,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch22.Assm2",
+      "statementsCompared": 14,
+      "sameDependencies": 14,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch24.Assm",
+      "statementsCompared": 3,
+      "sameDependencies": 3,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch25.Assm1",
+      "statementsCompared": 4,
+      "sameDependencies": 4,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch25.Assm2",
+      "statementsCompared": 10,
+      "sameDependencies": 10,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch26.Assm1",
+      "statementsCompared": 5,
+      "sameDependencies": 5,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch26.Assm2",
+      "statementsCompared": 1,
+      "sameDependencies": 1,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch26.Assm3",
+      "statementsCompared": 9,
+      "sameDependencies": 9,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch26.Assm4",
+      "statementsCompared": 7,
+      "sameDependencies": 7,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch26.Assm5",
+      "statementsCompared": 12,
+      "sameDependencies": 12,
+      "differentDependencies": []
+    },
+    {
+      "module": "B.Ch29.Assm",
+      "statementsCompared": 5,
+      "sameDependencies": 5,
+      "differentDependencies": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "conditionalAssumptionUses": 3491,
+    "conditionalAssumptions": 356,
+    "conditionalParameters": 173,
+    "conditionalRelationParameters": 27,
+    "conditionalTermParameters": 146,
+    "conditionalTheorems": 410,
+    "conditionalWithDependencies": 398,
+    "coreAssumptionUses": 0,
+    "coreAssumptions": 0,
+    "coreParameters": 0,
+    "coreRelationParameters": 0,
+    "coreTermParameters": 0,
+    "coreTheorems": 4526,
+    "coreWithDependencies": 0,
+    "definitions": 1006,
+    "distinctNames": 4921,
+    "namesRepeatedAcrossModules": 15,
+    "relations": 104,
+    "rules": 224,
+    "stage1Modules": 29,
+    "stage2ConditionalModules": 25,
+    "stage2CoreModules": 30,
+    "stage2Definitions": 66,
+    "totalTheorems": 4936
+  },
+  "declarationChecks": 4936,
+  "examplesPassed": 41,
+  "files": {
+    "lambda_interpreter_v1.9.4.5_library.js": "aa9c24f80ee45943ca7f94dbda1abd8d76756dbd2c10e53402cba56f10382e35",
+    "lambda_interpreter_v1.9.4.5_spec_en.md": "2ec7afce9b72c29d74f51068facfbc6481f23713cd0f44af1532b39452eac686",
+    "lambda_interpreter_v1.9.4.5_spec_ja.md": "f4570e207e45e4e0ab8a387011d4b57b16582a1a374997792e1a5e1452b67652",
+    "lambda_interpreter_v1.9.4.5_tests.json": "3fac7f32f49194fb4f198c0a91ba1ac6c38b90844ed6c766838ea4d4fe8766cd"
+  },
+  "modules": 84,
+  "resultsSHA256": "fc908665e65a90c615af1ee24d8440dcdfc84cce6e0c34872223c778e192c388",
+  "secondsForModules": 109.343,
+  "specification": "1.9.4.5"
+}

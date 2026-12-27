@@ -1,0 +1,628 @@
+{
+  "version": "1.9.4.5",
+  "library": "lambda_interpreter_v1.9.4.5_library.js",
+  "cases": [
+    {
+      "id": "shadowing",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "A = B; B = p; A; B = q; A;",
+      "expect": {
+        "normalForms": [
+          "p",
+          "q"
+        ]
+      }
+    },
+    {
+      "id": "lazy-library",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "module M; I = λx.x; endmodule; use M; I p;",
+      "expect": {
+        "normalForms": [
+          "p"
+        ]
+      }
+    },
+    {
+      "id": "free-y",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "(λx.λy.x) y;",
+      "expect": {
+        "normalForms": [
+          "(λx0.y)"
+        ]
+      }
+    },
+    {
+      "id": "avoid-capture",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "(λx.λy.x) x0;",
+      "expect": {
+        "normalForms": [
+          "(λx0_.x0)"
+        ]
+      }
+    },
+    {
+      "id": "unneeded-argument",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "A = z; (λx.p) A;",
+      "expect": {
+        "normalForms": [
+          "p"
+        ]
+      }
+    },
+    {
+      "id": "tight-definition",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "I=λz.z; I p;",
+      "expect": {
+        "normalForms": [
+          "p"
+        ]
+      }
+    },
+    {
+      "id": "cycle",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "A = A; (λx.p) A;",
+      "expect": {
+        "rejected": "cycle"
+      }
+    },
+    {
+      "id": "forward",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "A = B; A; B = p;",
+      "expect": {
+        "rejected": "forward-reference"
+      }
+    },
+    {
+      "id": "bad-name",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "2_b;",
+      "expect": {
+        "rejected": "syntax"
+      }
+    },
+    {
+      "id": "unknown-module",
+      "section": "23.5",
+      "mode": "stage1",
+      "input": "use Missing;",
+      "expect": {
+        "rejected": "unknown-module"
+      }
+    },
+    {
+      "id": "proof-only",
+      "section": "23.5",
+      "mode": "route",
+      "input": "use B.Ch02;",
+      "expect": {
+        "stage": 2
+      }
+    },
+    {
+      "id": "definitions-only",
+      "section": "23.5",
+      "mode": "route",
+      "input": "use S1.Ch02;",
+      "expect": {
+        "stage": 1
+      }
+    },
+    {
+      "id": "both",
+      "section": "23.5",
+      "mode": "route",
+      "input": "use S1.Ch02, B.Ch02;",
+      "expect": {
+        "stage": 2
+      }
+    },
+    {
+      "id": "comments",
+      "section": "23.5",
+      "mode": "route",
+      "input": "-- rel P 1;\nx; // theorem t",
+      "expect": {
+        "stage": 1
+      }
+    },
+    {
+      "id": "insufficient",
+      "section": "23.6",
+      "mode": "stage1",
+      "input": "I = λu.u; I z == z;",
+      "maxSteps": 1,
+      "expect": {
+        "ok": false,
+        "leftStatus": "step-limit",
+        "rightStatus": "normal-form"
+      }
+    },
+    {
+      "id": "exact",
+      "section": "23.6",
+      "mode": "stage1",
+      "input": "I = λu.u; I z == z;",
+      "maxSteps": 2,
+      "expect": {
+        "ok": true,
+        "leftStatus": "normal-form",
+        "rightStatus": "normal-form",
+        "leftTrace": {
+          "schema": "lambda-trace/1",
+          "version": "1.9.4.5",
+          "strategy": "leftmost-outermost-interleaved",
+          "source": "I z",
+          "definitions": [
+            {
+              "name": "I",
+              "source": "λu.u"
+            }
+          ],
+          "maxSteps": 2,
+          "initial": "(I z)",
+          "expandedStart": "((λx0.x0) z)",
+          "steps": [
+            {
+              "index": 1,
+              "rule": "delta",
+              "path": [
+                "fn"
+              ],
+              "definition": "I",
+              "before": "(I z)",
+              "after": "((λx0.x0) z)"
+            },
+            {
+              "index": 2,
+              "rule": "beta",
+              "path": [],
+              "before": "((λx0.x0) z)",
+              "after": "z"
+            }
+          ],
+          "final": "z",
+          "status": "normal-form"
+        }
+      }
+    },
+    {
+      "id": "different",
+      "section": "23.6",
+      "mode": "stage1",
+      "input": "p == q;",
+      "maxSteps": 0,
+      "expect": {
+        "ok": false,
+        "leftStatus": "normal-form",
+        "rightStatus": "normal-form"
+      }
+    },
+    {
+      "id": "addition",
+      "section": "23.6",
+      "mode": "stage1",
+      "input": "use S1.Ch06; NAdd N2 N3 == N5;",
+      "maxSteps": 5000,
+      "expect": {
+        "ok": true,
+        "leftStatus": "normal-form",
+        "rightStatus": "normal-form"
+      }
+    },
+    {
+      "id": "replay",
+      "section": "23.6",
+      "mode": "replay",
+      "input": {
+        "schema": "lambda-trace/1",
+        "version": "1.9.4.5",
+        "strategy": "leftmost-outermost-interleaved",
+        "source": "I z",
+        "definitions": [
+          {
+            "name": "I",
+            "source": "λu.u"
+          }
+        ],
+        "maxSteps": 2,
+        "initial": "(I z)",
+        "expandedStart": "((λx0.x0) z)",
+        "steps": [
+          {
+            "index": 1,
+            "rule": "delta",
+            "path": [
+              "fn"
+            ],
+            "definition": "I",
+            "before": "(I z)",
+            "after": "((λx0.x0) z)"
+          },
+          {
+            "index": 2,
+            "rule": "beta",
+            "path": [],
+            "before": "((λx0.x0) z)",
+            "after": "z"
+          }
+        ],
+        "final": "z",
+        "status": "normal-form"
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "wrong-path",
+      "section": "23.6",
+      "mode": "replay",
+      "input": {
+        "schema": "lambda-trace/1",
+        "version": "1.9.4.5",
+        "strategy": "leftmost-outermost-interleaved",
+        "source": "I z",
+        "definitions": [
+          {
+            "name": "I",
+            "source": "λu.u"
+          }
+        ],
+        "maxSteps": 2,
+        "initial": "(I z)",
+        "expandedStart": "((λx0.x0) z)",
+        "steps": [
+          {
+            "index": 1,
+            "rule": "delta",
+            "path": [
+              "arg"
+            ],
+            "definition": "I",
+            "before": "(I z)",
+            "after": "((λx0.x0) z)"
+          },
+          {
+            "index": 2,
+            "rule": "beta",
+            "path": [],
+            "before": "((λx0.x0) z)",
+            "after": "z"
+          }
+        ],
+        "final": "z",
+        "status": "normal-form"
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "id": "wrong-status",
+      "section": "23.6",
+      "mode": "replay",
+      "input": {
+        "schema": "lambda-trace/1",
+        "version": "1.9.4.5",
+        "strategy": "leftmost-outermost-interleaved",
+        "source": "I z",
+        "definitions": [
+          {
+            "name": "I",
+            "source": "λu.u"
+          }
+        ],
+        "maxSteps": 2,
+        "initial": "(I z)",
+        "expandedStart": "((λx0.x0) z)",
+        "steps": [
+          {
+            "index": 1,
+            "rule": "delta",
+            "path": [
+              "fn"
+            ],
+            "definition": "I",
+            "before": "(I z)",
+            "after": "((λx0.x0) z)"
+          },
+          {
+            "index": 2,
+            "rule": "beta",
+            "path": [],
+            "before": "((λx0.x0) z)",
+            "after": "z"
+          }
+        ],
+        "final": "z",
+        "status": "step-limit"
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "id": "compatible",
+      "section": "24.9",
+      "mode": "replay",
+      "input": {
+        "schema": "lambda-trace/1",
+        "version": "1.9.1.2",
+        "strategy": "leftmost-outermost-interleaved",
+        "source": "I z",
+        "definitions": [
+          {
+            "name": "I",
+            "source": "λu.u"
+          }
+        ],
+        "maxSteps": 2,
+        "initial": "(I z)",
+        "expandedStart": "((λx0.x0) z)",
+        "steps": [
+          {
+            "index": 1,
+            "rule": "delta",
+            "path": [
+              "fn"
+            ],
+            "definition": "I",
+            "before": "(I z)",
+            "after": "((λx0.x0) z)"
+          },
+          {
+            "index": 2,
+            "rule": "beta",
+            "path": [],
+            "before": "((λx0.x0) z)",
+            "after": "z"
+          }
+        ],
+        "final": "z",
+        "status": "normal-form"
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "two-forms",
+      "section": "23.7",
+      "mode": "stage2",
+      "input": "rel P 1;\ntheorem keep.a (x : P) : P x by compute;\ntheorem keep.b (x) : P x => P x by compute;",
+      "expect": {
+        "accepted": true,
+        "theorems": {
+          "keep.a": [],
+          "keep.b": []
+        }
+      }
+    },
+    {
+      "id": "dependency",
+      "section": "23.10",
+      "mode": "stage2",
+      "input": "param A B;\nassume bridge : A = B;\ntheorem self : A = A by compute;\ntheorem back : B = A by bridge;",
+      "expect": {
+        "accepted": true,
+        "theorems": {
+          "self": [],
+          "back": [
+            "bridge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-dependency",
+      "section": "23.10",
+      "mode": "stage2",
+      "input": "param A B;\ntheorem self : A = A by compute;",
+      "expect": {
+        "accepted": true,
+        "theorems": {
+          "self": []
+        }
+      }
+    },
+    {
+      "id": "no-bridge",
+      "section": "23.10",
+      "mode": "stage2",
+      "input": "param A B;\ntheorem self : A = A by compute;\ntheorem back : B = A by bridge;",
+      "expect": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "induction",
+      "section": "23.8",
+      "mode": "stage2",
+      "input": "Y = λf.(λx.f (x x)) (λx.f (x x));\nZ = λz.λs.z;\nS = λn.λz.λs.s n;\nCopy = Y (λr.λx.x Z (λm.S (r m)));\nrel N 1;\nrule N.Z : N Z;\nrule N.S (n : N) : N (S n);\ntheorem copy.id (x : N) : Copy x = x;\n  induction x;\n  case N.Z by compute;\n  case N.S n as ih by ih;\nqed;",
+      "expect": {
+        "accepted": true,
+        "theorems": {
+          "copy.id": []
+        }
+      }
+    },
+    {
+      "id": "missing-branch",
+      "section": "23.8",
+      "mode": "stage2",
+      "input": "Y = λf.(λx.f (x x)) (λx.f (x x));\nZ = λz.λs.z;\nS = λn.λz.λs.s n;\nCopy = Y (λr.λx.x Z (λm.S (r m)));\nrel N 1;\nrule N.Z : N Z;\nrule N.S (n : N) : N (S n);\ntheorem copy.id (x : N) : Copy x = x;\n  induction x;\n  case N.Z by compute;\nqed;",
+      "expect": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "no-induction-hypothesis",
+      "section": "23.8",
+      "mode": "stage2",
+      "input": "Y = λf.(λx.f (x x)) (λx.f (x x));\nZ = λz.λs.z;\nS = λn.λz.λs.s n;\nCopy = Y (λr.λx.x Z (λm.S (r m)));\nrel N 1;\nrule N.Z : N Z;\nrule N.S (n : N) : N (S n);\ntheorem copy.id (x : N) : Copy x = x;\n  induction x;\n  case N.Z by compute;\n  case N.S n as ih by compute;\nqed;",
+      "expect": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "late-rule",
+      "section": "23.8",
+      "mode": "stage2",
+      "input": "Y = λf.(λx.f (x x)) (λx.f (x x));\nZ = λz.λs.z;\nS = λn.λz.λs.s n;\nCopy = Y (λr.λx.x Z (λm.S (r m)));\nrel N 1;\nrule N.Z : N Z;\nrule N.S (n : N) : N (S n);\ntheorem copy.id (x : N) : Copy x = x;\n  induction x;\n  case N.Z by compute;\n  case N.S n as ih by ih;\nqed;\nrule N.More (n) : N n;",
+      "expect": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "local",
+      "section": "24.9",
+      "mode": "stage2",
+      "input": "module MyBase;\n  N0 = λk0.λk1.k0;\n  S  = λa.λk0.λk1.k1 a;\n  rel Nat 1;\n  rule Nat.Z : Nat N0;\n  rule Nat.S (a : Nat) : Nat (S a);\nendmodule;\n\nuse MyBase;\ntheorem zero.is.nat : Nat N0 by Nat.Z;",
+      "expect": {
+        "accepted": true,
+        "theorems": {
+          "zero.is.nat": []
+        }
+      }
+    },
+    {
+      "id": "using-a-proof",
+      "section": "24.9",
+      "mode": "stage2",
+      "input": "use S1.Ch08, B.Ch07;\ntheorem demo (a b : Nat) :\n  NAdd a b = NAdd b a by N.add.comm;",
+      "expect": {
+        "accepted": true,
+        "theorems": {
+          "demo": []
+        }
+      }
+    },
+    {
+      "id": "no-spaces",
+      "section": "24.9",
+      "mode": "stage2",
+      "input": "I=λz.z; theorem id : I = I by compute;",
+      "expect": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "with-spaces",
+      "section": "24.9",
+      "mode": "stage2",
+      "input": "I = λz.z; theorem id : I = I by compute;",
+      "expect": {
+        "accepted": true,
+        "theorems": {
+          "id": []
+        }
+      }
+    },
+    {
+      "id": "difference-of-squares",
+      "section": "23.9",
+      "mode": "arithmetic",
+      "input": "(eps+eta)*(eps-eta)",
+      "expect": {
+        "defined": true,
+        "value": "ε^2 − η^2",
+        "verified": true
+      }
+    },
+    {
+      "id": "zero-denominator",
+      "section": "23.9",
+      "mode": "arithmetic",
+      "input": "1/(eps-eps)",
+      "expect": {
+        "defined": false,
+        "value": null,
+        "verified": true
+      }
+    },
+    {
+      "id": "invalid-base",
+      "section": "23.9",
+      "mode": "arithmetic",
+      "input": "(1/0)^0",
+      "expect": {
+        "defined": false,
+        "value": null,
+        "verified": true
+      }
+    },
+    {
+      "id": "hole",
+      "section": "23.9",
+      "mode": "matrix",
+      "input": "(1-eps)/(1-eps)",
+      "expect": {
+        "rank": 1,
+        "rankAtZero": null,
+        "first": 1,
+        "verified": true
+      }
+    },
+    {
+      "id": "late-rank",
+      "section": "23.9",
+      "mode": "matrix",
+      "input": "eps-1/3",
+      "expect": {
+        "rank": 1,
+        "rankAtZero": 1,
+        "first": 3,
+        "verified": true
+      }
+    },
+    {
+      "id": "undefined-entry",
+      "section": "23.9",
+      "mode": "matrix",
+      "input": "1, 1/0\n0, 2",
+      "expect": {
+        "undefinedEntry": [
+          1,
+          2
+        ],
+        "verified": true
+      }
+    },
+    {
+      "id": "ragged",
+      "section": "23.9",
+      "mode": "matrix",
+      "input": "1, 2\n3",
+      "expect": {
+        "rejected": "shape"
+      }
+    }
+  ],
+  "fullLibrary": {
+    "stage1Modules": 29,
+    "definitions": 1006,
+    "stage2CoreModules": 30,
+    "coreTheorems": 4526,
+    "stage2ConditionalModules": 25,
+    "conditionalTheorems": 410,
+    "totalTheorems": 4936,
+    "coreAssumptionUses": 0,
+    "coreParameters": 0
+  }
+}

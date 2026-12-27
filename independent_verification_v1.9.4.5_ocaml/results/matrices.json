@@ -1,0 +1,292 @@
+{
+  "matrices": {
+    "0": {
+      "skipped": [],
+      "rank": 0,
+      "rankAtZero": 0,
+      "finite": true,
+      "rows": [],
+      "columns": [],
+      "start": 1,
+      "witness": 1,
+      "first": 0,
+      "standardPart": [
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "standardRank": 0,
+      "program": "use S1.Ch35;\nInputU11 = (PhiSome (KOfQ (QOfN N0)));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N0 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = (PhiSome N0) by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = MxNil by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = MxNil by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N0 by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N0) (I Pos N1)) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N0 by compute;",
+      "verified": true
+    },
+    "1": {
+      "skipped": [],
+      "rank": 1,
+      "rankAtZero": 1,
+      "finite": true,
+      "rows": [
+        1
+      ],
+      "columns": [
+        1
+      ],
+      "start": 1,
+      "witness": 1,
+      "first": 0,
+      "standardPart": [
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "standardRank": 1,
+      "program": "use S1.Ch35;\nInputU11 = (PhiSome (KOfQ (QOfN N1)));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = (PhiSome N1) by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N0 by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N1) (I Pos N1)) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N1 by compute;",
+      "verified": true
+    },
+    "eps": {
+      "skipped": [],
+      "rank": 1,
+      "rankAtZero": 1,
+      "finite": true,
+      "rows": [
+        1
+      ],
+      "columns": [
+        1
+      ],
+      "start": 4,
+      "witness": 4,
+      "first": 0,
+      "standardPart": [
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "standardRank": 0,
+      "program": "use S1.Ch35;\nInputU11 = (PhiSome KEps);\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = (PhiSome N1) by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N0 by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N0) (I Pos N1)) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N0 by compute;",
+      "verified": true
+    },
+    "1/eps": {
+      "skipped": [],
+      "rank": 1,
+      "rankAtZero": 1,
+      "finite": false,
+      "rows": [
+        1
+      ],
+      "columns": [
+        1
+      ],
+      "start": 4,
+      "witness": 4,
+      "first": 0,
+      "program": "use S1.Ch35;\nInputU11 = (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome KEps) (λy.(KDiv x y))));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = (PhiSome N1) by compute;\ntheorem input.finite : MxFinite InputMatrix = N1 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N0 by compute;",
+      "verified": true
+    },
+    "(1-eps)/(1-eps)": {
+      "skipped": [],
+      "rank": 1,
+      "rankAtZero": null,
+      "finite": true,
+      "rows": [
+        1
+      ],
+      "columns": [
+        1
+      ],
+      "start": 1,
+      "witness": 1,
+      "first": 1,
+      "standardPart": [
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "standardRank": 1,
+      "program": "use S1.Ch35;\nInputU11 = (KBind (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome KEps) (λy.(PhiSome (KSub x y))))) (λx.KBind (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome KEps) (λy.(PhiSome (KSub x y))))) (λy.(KDiv x y))));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = PhiNone by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N1 by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N1) (I Pos N1)) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N1 by compute;",
+      "verified": true
+    },
+    "eps-1/3": {
+      "skipped": [],
+      "rank": 1,
+      "rankAtZero": 1,
+      "finite": true,
+      "rows": [
+        1
+      ],
+      "columns": [
+        1
+      ],
+      "start": 3,
+      "witness": 3,
+      "first": 3,
+      "standardPart": [
+        [
+          [
+            -1,
+            3
+          ]
+        ]
+      ],
+      "standardRank": 1,
+      "program": "use S1.Ch35;\nInputU11 = (KBind (PhiSome KEps) (λx.KBind (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome (KOfQ (QOfN (S (S N1))))) (λy.(KDiv x y)))) (λy.(PhiSome (KSub x y)))));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = (PhiSome N1) by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = (S (S N1)) by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = (S (S N1)) by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = (S (S N1)) by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Neg N1) (I Pos (S (S N1)))) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N1 by compute;",
+      "verified": true
+    },
+    "1,0\n0,1": {
+      "skipped": [],
+      "rank": 2,
+      "rankAtZero": 2,
+      "finite": true,
+      "rows": [
+        1,
+        2
+      ],
+      "columns": [
+        1,
+        2
+      ],
+      "start": 1,
+      "witness": 1,
+      "first": 0,
+      "standardPart": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "standardRank": 2,
+      "program": "use S1.Ch35;\nInputU11 = (PhiSome (KOfQ (QOfN N1)));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputU12 = (PhiSome (KOfQ (QOfN N0)));\nInputX12 = InputU12 KZero (λx.x);\ntheorem input.some12 : InputU12 = PhiSome InputX12 by compute;\ntheorem input.ok12 : KOk InputX12 = N0 by compute;\nInputU21 = (PhiSome (KOfQ (QOfN N0)));\nInputX21 = InputU21 KZero (λx.x);\ntheorem input.some21 : InputU21 = PhiSome InputX21 by compute;\ntheorem input.ok21 : KOk InputX21 = N0 by compute;\nInputU22 = (PhiSome (KOfQ (QOfN N1)));\nInputX22 = InputU22 KZero (λx.x);\ntheorem input.some22 : InputU22 = PhiSome InputX22 by compute;\ntheorem input.ok22 : KOk InputX22 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 (MxCons InputX12 MxNil)) (MxCons (MxCons InputX21 (MxCons InputX22 MxNil)) MxNil));\ntheorem input.shape : MxShape (S N1) (S N1) InputMatrix = N0 by compute;\ntheorem input.rank : MxRank (S N1) (S N1) InputMatrix = (S N1) by compute;\ntheorem input.rankAtZero : MxRankAt (S N1) (S N1) InputMatrix N0 = (PhiSome (S N1)) by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows (S N1) (S N1) InputMatrix = (MxCons N0 (MxCons N1 MxNil)) by compute;\ntheorem input.columns : MxChosenCols (S N1) (S N1) InputMatrix = (MxCons N0 (MxCons N1 MxNil)) by compute;\ntheorem input.start : MxRankStart (S N1) (S N1) InputMatrix = N1 by compute;\ntheorem input.witness : MxWitnessStart (S N1) (S N1) InputMatrix = N1 by compute;\ntheorem input.first : MxRankFirst (S N1) (S N1) InputMatrix = N0 by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N1) (I Pos N1)) (MxCons (Q (I Pos N0) (I Pos N1)) MxNil)) (MxCons (MxCons (Q (I Pos N0) (I Pos N1)) (MxCons (Q (I Pos N1) (I Pos N1)) MxNil)) MxNil))) by compute;\ntheorem input.standardRank : MxQRank (S N1) (S N1) (MxStData InputMatrix) = (S N1) by compute;",
+      "verified": true
+    },
+    "1,1\neta,eps": {
+      "skipped": [],
+      "rank": 2,
+      "rankAtZero": 1,
+      "finite": true,
+      "rows": [
+        1,
+        2
+      ],
+      "columns": [
+        1,
+        2
+      ],
+      "start": 4,
+      "witness": 4,
+      "first": 1,
+      "standardPart": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "standardRank": 1,
+      "program": "use S1.Ch35;\nInputU11 = (PhiSome (KOfQ (QOfN N1)));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputU12 = (PhiSome (KOfQ (QOfN N1)));\nInputX12 = InputU12 KZero (λx.x);\ntheorem input.some12 : InputU12 = PhiSome InputX12 by compute;\ntheorem input.ok12 : KOk InputX12 = N0 by compute;\nInputU21 = (PhiSome KEta);\nInputX21 = InputU21 KZero (λx.x);\ntheorem input.some21 : InputU21 = PhiSome InputX21 by compute;\ntheorem input.ok21 : KOk InputX21 = N0 by compute;\nInputU22 = (PhiSome KEps);\nInputX22 = InputU22 KZero (λx.x);\ntheorem input.some22 : InputU22 = PhiSome InputX22 by compute;\ntheorem input.ok22 : KOk InputX22 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 (MxCons InputX12 MxNil)) (MxCons (MxCons InputX21 (MxCons InputX22 MxNil)) MxNil));\ntheorem input.shape : MxShape (S N1) (S N1) InputMatrix = N0 by compute;\ntheorem input.rank : MxRank (S N1) (S N1) InputMatrix = (S N1) by compute;\ntheorem input.rankAtZero : MxRankAt (S N1) (S N1) InputMatrix N0 = (PhiSome N1) by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows (S N1) (S N1) InputMatrix = (MxCons N0 (MxCons N1 MxNil)) by compute;\ntheorem input.columns : MxChosenCols (S N1) (S N1) InputMatrix = (MxCons N0 (MxCons N1 MxNil)) by compute;\ntheorem input.start : MxRankStart (S N1) (S N1) InputMatrix = (S (S (S N1))) by compute;\ntheorem input.witness : MxWitnessStart (S N1) (S N1) InputMatrix = (S (S (S N1))) by compute;\ntheorem input.first : MxRankFirst (S N1) (S N1) InputMatrix = N1 by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N1) (I Pos N1)) (MxCons (Q (I Pos N1) (I Pos N1)) MxNil)) (MxCons (MxCons (Q (I Pos N0) (I Pos N1)) (MxCons (Q (I Pos N0) (I Pos N1)) MxNil)) MxNil))) by compute;\ntheorem input.standardRank : MxQRank (S N1) (S N1) (MxStData InputMatrix) = N1 by compute;",
+      "verified": true
+    },
+    "(eps-eta)/(eps-eta)": {
+      "skipped": [],
+      "rank": 1,
+      "rankAtZero": null,
+      "finite": true,
+      "rows": [
+        1
+      ],
+      "columns": [
+        1
+      ],
+      "start": 4,
+      "witness": 4,
+      "standardPart": [
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "standardRank": 1,
+      "program": "use S1.Ch35;\nInputU11 = (KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEta) (λy.(PhiSome (KSub x y))))) (λx.KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEta) (λy.(PhiSome (KSub x y))))) (λy.(KDiv x y))));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = PhiNone by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N1) (I Pos N1)) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N1 by compute;\ntheorem input.identity : InputMatrix = MxPole by compute;\nuse B.Ch35;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N1;\n= MxRankFirst N1 N1 MxPole by input.identity;\n= N1 by Mx.ex.pole.first;\nqed;",
+      "first": 1,
+      "firstTheorem": "Mx.ex.pole.first",
+      "verified": true
+    }
+  },
+  "undefined": {
+    "undefinedEntry": [
+      2,
+      1
+    ],
+    "verified": true,
+    "program": "use S1.Ch35;\nMxUndefined = (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEps) (λy.(PhiSome (KSub x y))))) (λy.(KDiv x y))));\ntheorem input.undefined : MxUndefined = PhiNone by compute;"
+  },
+  "viaTheorem": [
+    {
+      "text": "1,1\neta,eps",
+      "first": 1,
+      "theorem": "Mx.ex.cross.first",
+      "program": "use S1.Ch35;\nInputU11 = (PhiSome (KOfQ (QOfN N1)));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputU12 = (PhiSome (KOfQ (QOfN N1)));\nInputX12 = InputU12 KZero (λx.x);\ntheorem input.some12 : InputU12 = PhiSome InputX12 by compute;\ntheorem input.ok12 : KOk InputX12 = N0 by compute;\nInputU21 = (PhiSome KEta);\nInputX21 = InputU21 KZero (λx.x);\ntheorem input.some21 : InputU21 = PhiSome InputX21 by compute;\ntheorem input.ok21 : KOk InputX21 = N0 by compute;\nInputU22 = (PhiSome KEps);\nInputX22 = InputU22 KZero (λx.x);\ntheorem input.some22 : InputU22 = PhiSome InputX22 by compute;\ntheorem input.ok22 : KOk InputX22 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 (MxCons InputX12 MxNil)) (MxCons (MxCons InputX21 (MxCons InputX22 MxNil)) MxNil));\ntheorem input.shape : MxShape (S N1) (S N1) InputMatrix = N0 by compute;\ntheorem input.rank : MxRank (S N1) (S N1) InputMatrix = (S N1) by compute;\ntheorem input.identity : InputMatrix = MxCross by compute;\nuse B.Ch35;\ntheorem input.first : MxRankFirst (S N1) (S N1) InputMatrix = N1;\n= MxRankFirst (S N1) (S N1) MxCross by input.identity;\n= N1 by Mx.ex.cross.first;\nqed;"
+    },
+    {
+      "text": "(eps-eta)/(eps-eta)",
+      "first": 1,
+      "theorem": "Mx.ex.pole.first",
+      "program": "use S1.Ch35;\nInputU11 = (KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEta) (λy.(PhiSome (KSub x y))))) (λx.KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEta) (λy.(PhiSome (KSub x y))))) (λy.(KDiv x y))));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = PhiNone by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = (S (S (S N1))) by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N1) (I Pos N1)) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N1 by compute;\ntheorem input.identity : InputMatrix = MxPole by compute;\nuse B.Ch35;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N1;\n= MxRankFirst N1 N1 MxPole by input.identity;\n= N1 by Mx.ex.pole.first;\nqed;"
+    }
+  ],
+  "differentMatrices": [
+    {
+      "text": "1,0\n0,1",
+      "rejectedAtIdentity": true,
+      "reason": "<input> after 10 theorem(s), at theorem input.identity : InputMatrix = MxCross by compute\ncould not derive InputMatrix = MxCross by []"
+    },
+    {
+      "text": "(1-eps)/(1-eps)",
+      "rejectedAtIdentity": true,
+      "reason": "<input> after 4 theorem(s), at theorem input.identity : InputMatrix = MxPole by compute\ncould not derive InputMatrix = MxPole by []"
+    }
+  ]
+}

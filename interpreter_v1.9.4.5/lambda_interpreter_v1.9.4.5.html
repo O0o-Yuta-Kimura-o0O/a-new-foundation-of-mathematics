@@ -1,0 +1,3012 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>λ · 数学の新しい基礎づけ　v1.9.4.5</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#1b1c1d;--sub:#55575a;--rule:#d7d8da;--paper:#fff;--wash:#f6f6f5;--serif:"Iowan Old Style","Baskerville","YuMincho","Hiragino Mincho ProN",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;accent-color:#1b1c1d}
+body{margin:0 auto;padding:0 clamp(16px,4.4vw,76px);max-width:1460px;background:var(--paper);color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.24em}
+header,footer,.brand,.intro,.header-actions,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.intro,.split{justify-content:space-between}
+header{padding:17px 0 16px;border-bottom:1px solid var(--rule);font-size:13px}
+footer{margin-top:70px;padding:18px 0 28px;font-size:12px;color:var(--sub);border-top:1px solid var(--rule)}
+.brand{gap:11px}.lambda{font:italic 36px/1 var(--serif)}.book{font:600 16px/1.4 var(--serif)}
+.ed{margin-left:12px;font:12px var(--mono);color:var(--sub)}
+.intro{padding:clamp(23px,4vw,52px) 0 26px;align-items:flex-end}
+.eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.12em;color:#626469}
+h1,h2,h3,.heading{font-family:var(--serif);line-height:1.35;font-weight:600;margin:0}
+h1{font-size:clamp(27px,3.1vw,42px);margin-top:8px;letter-spacing:.01em}
+h2,.heading{font-size:23px}
+h3{font-size:18px;margin:1.5em 0 .5em}
+p{margin:11px 0 16px}
+button,input,select,textarea{color:inherit;font:inherit;background:var(--paper);max-width:100%;min-width:0;border:1px solid #bdbec0;border-radius:5px}
+button,select,input[type=number]{font-size:14px;line-height:1.5;padding:7px 12px;min-height:38px}
+button,summary,select{cursor:pointer}
+button{font-weight:500}
+button:enabled:hover{background:var(--wash);border-color:#64666a}
+button.primary{background:var(--ink);border-color:var(--ink);color:white;padding:9px 17px}
+button.primary:enabled:hover{background:#3e4144}
+button:disabled{cursor:default;opacity:.44}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #111;outline-offset:3px}
+.header-actions{gap:20px}
+#lang{padding:3px 11px;min-height:31px;font-size:13px}
+#libraryStatus,.fine,.hint,#time,#live{font-size:13px;color:var(--sub)}
+#libraryStatus{padding-bottom:5px}
+nav{gap:6px 26px;border-bottom:1px solid var(--rule)}
+nav button{border:0;padding:10px 1px;border-bottom:2px solid transparent;border-radius:0;color:var(--sub)}
+nav button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:650}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(25px,4vw,68px);margin-top:32px;min-height:412px}
+.work>*{min-width:0}
+.reading{border-left:1px solid var(--rule);padding-left:clamp(22px,3.5vw,52px)}
+.examples{margin:20px 0 11px;gap:9px;font-size:13px}
+.examples select,.stretch select{flex:1;min-width:8rem;padding-left:7px;text-overflow:ellipsis}
+textarea,pre,code,kbd{font-family:var(--mono);font-variant-ligatures:none;tab-size:2}
+textarea{display:block;resize:vertical;width:100%;padding:14px 16px;font-size:15.5px;line-height:1.62;margin:7px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fcfcfb}
+textarea.math{font-size:20px}
+#steps{width:86px;padding:7px}button.add{font:16px/1 var(--mono)}
+input[type=file]{display:block;margin:18px 0;padding:12px;width:100%;font-size:13px}
+#status{margin:19px 0 9px;font-weight:550}
+#live{font-family:var(--mono);margin:4px 0}
+#time{margin-left:auto}
+progress{width:100%;height:10px}
+#actions{margin:20px 0}
+.outline{color:var(--sub);margin-top:24px}
+pre,.source{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:13.5px/1.65 var(--mono);padding:14px 16px;margin:9px 0 14px;max-height:410px;overflow:auto;background:var(--wash);border-radius:4px}
+pre.value{font-size:19px;padding:16px 14px}
+.outputTerm{margin:18px 0 12px}
+details{padding:10px 0}
+details>summary{font-weight:550;font-size:14px}
+details[open]>summary{margin-bottom:12px}
+details+details{border-top:1px solid #eee}
+dt{color:var(--sub)}dd,dt{padding:6px 0;margin:0;border-bottom:1px solid #eee}
+dl{margin:16px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:14px}
+dd{font-weight:550;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.45}
+th{font-size:12px;color:var(--sub)}
+th,td{text-align:right;padding:7px 4px;border-bottom:1px solid #e1e1e1}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:var(--mono);font-size:12px}
+.table{overflow:auto;max-height:405px}
+.table thead{position:sticky;top:0;background:white}
+.search{width:100%;font-size:14px;padding:9px 11px;margin:10px 0}
+.facts p{font-size:13px;margin:0 0 14px}
+.facts b,.name{font-family:var(--mono);font-size:14px}
+.lead{font-family:var(--serif);font-size:21px}
+@media(max-width:920px){.work{display:block}.reading{margin-top:27px;border-left:0;border-top:1px solid var(--rule);padding:26px 0 0}nav{gap:2px 20px}.intro{padding-bottom:17px}}
+@media(max-width:560px){header{gap:12px}.header-actions{margin-left:auto;gap:14px}.book{font-size:14px}.ed{font-size:11px;margin-left:6px}.lambda{font-size:31px}.eyebrow{font-size:10px}.intro{gap:4px}h1{font-size:24px}nav{gap:3px 15px}nav button{font-size:13px;padding:6px 0;min-height:34px}.work{margin-top:23px}.row{gap:9px}textarea{font-size:16px;padding:11px 12px;min-height:118px}.examples>label{width:100%}.split{gap:10px}h2,.heading{font-size:21px}.split .primary{margin-left:auto}.reading{margin-top:20px}.hint{font-size:13px}footer{margin-top:32px}pre{font-size:13px}.header-actions a{font-size:13px}}
+@media print{button,select,nav{display:none}pre,.table{max-height:none;overflow:visible}.work{display:block}.reading{padding:0;border:0;margin-top:1cm}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="lambda" aria-hidden="true">λ</span><span><span class="book" data-en="A New Foundation of Mathematics">数学の新しい基礎づけ</span><span class="ed">v1.9.4.5</span></span></div>
+ <div class="header-actions"><a id="guide" href="lambda_interpreter_v1.9.4.5_reference_guide.html" target="_blank" rel="noopener" data-en="Reference guide">操作ガイド</a><button id="lang" type="button">English</button></div>
+</header>
+<main>
+ <div class="intro">
+  <div><div class="eyebrow">λ CALCULUS &nbsp; / &nbsp; PROOF CHECKING</div>
+   <h1 data-en="Interpreter &amp; verifier">インタプリタと証明検証器</h1></div>
+  <div id="libraryStatus"></div>
+ </div>
+ <nav id="switch" aria-label="Mode">
+  <button id="viewInput" data-view="mainInput" aria-pressed="true" data-en="Input">入力</button>
+  <button id="viewArithmetic" data-view="arithmetic" data-en="Arithmetic with ε and η">ε と η の四則演算</button>
+  <button id="viewMatrix" data-view="matrix" data-en="Matrix rank and agreement thresholds">行列の階数と一致開始段</button>
+  <button id="viewBook" data-view="book" data-en="Book modules">全巻一括検証</button>
+  <button id="viewTrace" data-view="history" data-en="Trace replay">証跡の再生</button>
+ </nav>
+ <div class="work">
+ <div class="compose">
+ <section id="mainInput" class="pane">
+  <div class="row split"><label for="input" class="heading" data-en="Input">入力　Input</label><span class="fine" id="route"></span></div>
+  <div class="row examples"><label for="example">Example</label><select id="example"></select><button id="loadExample" data-en="Load example">例題を読込</button></div>
+  <textarea id="input" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="inputTips"></textarea>
+  <div class="row split"><div class="row"><button class="add" id="addLambda">+ λ</button><label class="fine" for="steps" data-en="Stage 1 steps">第1段の上限</label><input id="steps" type="number" min="0" max="100000" value="5000"></div>
+   <button class="primary run" id="evaluate" data-en="Evaluate / Verify">計算・検証</button></div>
+  <p class="hint" id="inputTips" data-en="Separate statements with semicolons. Use = for definitions and == for Stage 1 comparisons. Press ⌘ or Ctrl + Enter to run.">文はセミコロンで区切ります。第1段では定義に =、比較に == を使います。⌘ または Ctrl ＋ Enter でも実行できます。</p>
+  <details class="libraryOnly"><summary data-en="Read a module or insert a use statement">標準モジュールの原文と読込文</summary>
+   <div class="row stretch"><select aria-label="Module" id="moduleSelect"></select><button id="useModule" data-en="Insert use">use を挿入</button></div>
+   <pre id="moduleText" class="source"></pre>
+  </details>
+ </section>
+ <section id="arithmetic" class="pane" hidden>
+  <h2 data-en="Arithmetic with ε and η">ε と η の四則演算</h2>
+  <label for="scalar" class="fine" data-en="Expression">式</label>
+  <textarea class="math" id="scalar" rows="3" spellcheck="false" autocapitalize="off">(ε² − η²) / (ε − η)</textarea>
+  <div class="row split"><div class="row"><button class="add" data-field="scalar">ε</button><button class="add" data-field="scalar">η</button></div>
+  <button class="primary run requires" id="calc" data-en="Calculate &amp; verify">計算して検証</button></div>
+  <p class="hint" data-en="Use eps or ε, eta or η. Write multiplication explicitly, as in 1/(2*eps). Integer exponents run from 0 through 12.">eps と ε、eta と η は同じ記号です。積は 1/(2*eps) のように明示します。指数は 0 から 12 までの整数です。</p>
+ </section>
+ <section id="matrix" class="pane" hidden>
+  <h2 data-en="Matrix rank and agreement thresholds">行列の階数と一致開始段</h2>
+  <div class="row examples"><label for="matrixEx" data-en="Example">例題</label><select id="matrixEx"></select><button id="matrixLoad" data-en="Load">読込</button></div>
+  <label for="matrixInput" class="fine" data-en="One row per line. Separate entries with commas.">成分はコンマで区切り、行ごとに改行します。</label>
+  <textarea class="math" id="matrixInput" rows="4" spellcheck="false" autocapitalize="off">1, 1
+1, 1+eta</textarea>
+  <div class="row split"><div class="row"><button class="add" data-field="matrixInput">ε</button><button class="add" data-field="matrixInput">η</button></div>
+   <button class="primary run requires" id="checkMatrix" data-en="Calculate &amp; verify">計算して検証</button></div>
+  <p class="hint" data-en="Up to 3 × 3. Original denominators determine whether a value exists at a given stage. Rows and columns start at 1 in the display.">最大 3 行 3 列です。各段で値が定まるかどうかは、入力した分母を残して判定します。画面では行と列を 1 から数えます。</p>
+  <button id="certified" class="run requires" data-en="Verify the least stage using the Chapter 35 proof">第35章の証明で最小段を検証</button>
+  <p class="hint" data-en="For C and U only. The verifier first checks the identity of the matrix. It then checks the proofs required by Chapter 35.">対象は C と U です。入力と定理の行列の一致を検証し、第35章で必要な証明を読み込みます。</p>
+ </section>
+ <section class="pane" id="book" hidden>
+  <h2 data-en="Verify all book modules">全巻一括検証</h2>
+  <p data-en="A new worker checks every definition and proof in library order. It reads the local library independently of the input editor.">新しいワーカーで、標準ライブラリの定義と証明を順に検証します。入力欄の内容は使いません。</p>
+  <p class="hint" data-en="The inventory lists 29 definition modules, 30 core proof modules and 25 conditional proof modules. Only a completed run contributes to the final counts.">内訳は第1段が 29、本体の証明が 30、条件付きの証明が 25 モジュールです。完了後に定理の総数と各定理の依存仮定を確認できます。</p>
+  <button class="primary run requires" id="verifyAll" data-en="Verify all book modules">全巻一括検証を実行</button>
+ </section>
+ <section class="pane" id="history" hidden>
+  <h2 data-en="Replay a trace">証跡の再生</h2>
+  <p class="hint" data-en="Choose a Stage 1 trace or bundle up to 20 MiB. Every step must pass replay before the history changes.">第1段の証跡または履歴ファイルを指定してください。上限は 20 MiB です。全件の再検証が完了してから履歴に加えます。</p>
+  <input type="file" id="traceFile" accept=".json,application/json" aria-label="Trace JSON">
+  <div class="row"><button class="primary run" id="replay" data-en="Replay file">ファイルを再生</button><button id="exportHistory" data-en="Save history">履歴を保存</button><button id="clear" data-en="Clear">消去</button></div>
+  <p class="hint" id="historySummary"></p>
+  <div id="historyList"></div>
+ </section>
+ <p class="hint" id="libraryTip" hidden></p>
+ </div>
+ <section class="reading" aria-labelledby="resultHeading">
+  <div class="row split"><h2 id="resultHeading" data-en="Result">結果</h2><span class="fine" id="time"></span><button id="cancel" hidden data-en="Stop">中断</button></div>
+  <p id="status" role="status"></p>
+  <progress hidden id="bar" max="84"></progress><p id="live"></p>
+  <div id="output"></div>
+  <div id="actions" class="row" hidden><button id="copyProof" hidden data-en="Open in Input">入力欄で開く</button><button id="save" data-en="Save JSON">JSON を保存</button></div>
+  <div id="detail"></div>
+ </section>
+ </div>
+</main>
+<footer><details style="max-width:48rem;overflow-wrap:anywhere"><summary style="cursor:pointer">© 2026 Yuta Kimura &nbsp; · &nbsp; MIT License</summary>
+<p data-en="The MIT License covers this software, the standard library and formal inputs.">本プログラム、標準ライブラリ、定義と形式証明の入力式に MIT License を適用します。</p>
+<p>Copyright (c) 2026 Yuta Kimura</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+<p><a href="https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/main/LICENSE.ja.md">資料別の利用条件</a> &nbsp; / &nbsp; <a href="https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/main/LICENSE.md">Terms by material</a></p></details><span>v1.9.4.5 &nbsp; / &nbsp; local</span></footer>
+<script src="lambda_interpreter_v1.9.4.5_library.js"></script>
+<script id="lambda-core">
+/* Independent implementation of the functional specification, §§23.5–6 and 24.9.
+ * MIT License. Copyright (c) 2026 Yuta Kimura.
+ * Free names are strings, bound variables are numbers. A one-element array is
+ * an abstraction and a two-element array is an application. No host evaluation.
+ */
+'use strict';
+globalThis.LambdaCore = (() => {
+  const version = '1.9.4.5', strategy = 'leftmost-outermost-interleaved';
+  const accepted = new Set('8.0.1 8.0.4 8.1.0 8.1.1 1.5.20.0 1.6.0.0 1.6.0.1 1.6.0.2 1.6.0.3 1.6.1.0 1.7.0.0 1.8.0.0 1.8.1.0 1.9.0.0 1.9.1.1 1.9.1.2 1.9.2.0 1.9.3.0 1.9.4.0 1.9.4.1 1.9.4.2 1.9.4.3 1.9.4.4 1.9.4.5'.split(' '));
+  function insist(test, why, code='syntax') {
+    if (!test) throw Object.assign(new Error(why), {code});
+  }
+  const name = /^(?:[A-Za-z_][A-Za-z_0-9]*|\d+)$/;
+  const libName = /^[a-zA-Z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*$/;
+  const list = s => s.trim().split(/[,\s]+/u).filter(Boolean);
+  const items = text => text.replace(/(?:--|\/\/).*$/gm,'').split(';').map(x=>x.trim()).filter(Boolean);
+  function route(text) {
+    const a=items(text);
+    if (a.some(x=>/^(?:rel|relparam|rule|theorem|assume|param|auto|ring|cring)\s/.test(x))) return 2;
+    return a.length && a.every(x=>/^use\s/.test(x)) &&
+      a.some(x=>list(x.slice(3)).some(t=>/^B\.Ch\d+(?:\.Assm\d*)?$/.test(t))) ? 2:1;
+  }
+  const app = x=>Array.isArray(x) && x.length===2;
+  const lam = x=>Array.isArray(x) && x.length===1;
+  function bounded(s) {
+    insist(typeof s==='string' && s.length<=300000,'Expected at most 300000 UTF-16 units','limit');
+    return s;
+  }
+  function inspect(t) {
+    const free = new Set(), stack=[[t,0]];
+    let n=0;
+    while(stack.length) {
+      const [x,d]=stack.pop();
+      insist(d<512 && ++n<=80000,'Term size or depth limit','limit');
+      if (typeof x==='string') free.add(x);
+      else if (Array.isArray(x)) for (const y of x) stack.push([y,d+1]);
+    }
+    return free;
+  }
+  function parse(source, printed=false) {
+    const input=bounded(source).trim();
+    insist(!/\b\d+[A-Za-z_]/.test(input),'Identifier starts with digits');
+    const tokens=input.match(/[A-Za-z_][A-Za-z0-9_]*|\d+|[^\s]/gu)||[], bind=[];
+    let at=0;
+    function term(d) {
+      insist(d<(printed?1024:512),'Syntax nesting limit','limit');
+      if (tokens[at]==='λ'||tokens[at]==='\\') {
+        at++;
+        const arg=tokens[at++];
+        insist(arg && name.test(arg) && tokens[at++]==='.', 'Expected a λ binder and a dot');
+        bind.push(arg);
+        const t=term(d+1);
+        bind.pop();
+        return [t];
+      }
+      let t;
+      while(at<tokens.length && tokens[at]!==')') {
+        const w=tokens[at++];
+        let v;
+        if (w==='(') {
+          v=term(d+1);
+          insist(tokens[at++]===')','Missing )');
+        } else {
+          insist(name.test(w),'Unexpected token '+w);
+          const i=bind.lastIndexOf(w);
+          v=i<0?w:bind.length-i-1;
+        }
+        t=t===undefined?v:[t,v];
+      }
+      insist(t!==undefined,'Missing term');
+      return t;
+    }
+    const t=term(0);
+    insist(at===tokens.length,'Unread input');
+    inspect(t);
+    return t;
+  }
+  function print(t) {
+    const free=inspect(t), stack=[];
+    function show(x) {
+      if (typeof x==='number') {
+        insist(x<stack.length,'Dangling index');
+        return stack[stack.length-1-x];
+      }
+      if (typeof x==='string') return x;
+      if (app(x)) return '('+show(x[0])+' '+show(x[1])+')';
+      let n='x'+stack.length;
+      while (free.has(n)||stack.includes(n)) n+='_';
+      stack.push(n);
+      const text='(λ'+n+'.'+show(x[0])+')';
+      stack.pop();
+      return text;
+    }
+    return bounded(show(t));
+  }
+  function equal(x,y) {
+    return x===y || (Array.isArray(x) && Array.isArray(y) && x.length===y.length &&
+      equal(x[0],y[0]) && (x.length===1 || equal(x[1],y[1])));
+  }
+  function dictionary(ds) {
+    insist(Array.isArray(ds) && ds.length<=5000,'Definition limit or invalid definitions','limit');
+    const map=new Map();
+    for(const {name:n,source:s} of ds) {
+      insist(typeof n==='string' && name.test(n) && !map.has(n),'Invalid or duplicate definition '+n);
+      map.set(n,parse(s));
+    }
+    return map;
+  }
+  function links(t,map,later) {
+    const done=new Set(),active=new Set(), stack=[...inspect(t)].map(n=>[n,false]);
+    while (stack.length) {
+      const [n,close]=stack.pop();
+      if (close) { active.delete(n); done.add(n); continue; }
+      if (done.has(n)) continue;
+      if (!map.has(n)) {
+        insist(!later?.has(n),'Forward reference to '+n,'forward-reference');
+        continue;
+      }
+      insist(!active.has(n),'Circular definition '+n,'cycle');
+      active.add(n); stack.push([n,true]);
+      for(const v of inspect(map.get(n))) stack.push([v,false]);
+    }
+  }
+  function readInput(text,sources=globalThis.BOOK_LIBRARY_V810?.sources||{}) {
+    const local=new Map(), visiting=new Set(), flat=[], future=new Set();
+    function expand(lines) {
+      for (let i=0;i<lines.length;i++) {
+        const x=lines[i];
+        if (/^module\s/.test(x)) {
+          const n=x.slice(6).trim();
+          insist(libName.test(n) && !local.has(n),'Invalid or duplicate module '+n);
+          let j=i+1;
+          while (j<lines.length && lines[j]!=='endmodule') {
+            insist(!/^module\s/.test(lines[j]),'Nested local module');
+            j++;
+          }
+          insist(j<lines.length,'Missing endmodule');
+          local.set(n,lines.slice(i+1,j));
+          i=j;
+        } else if (/^use\s/.test(x)) {
+          const ns=list(x.slice(3));
+          insist(ns.length>0,'Missing module name');
+          for(const n of ns) {
+            insist(libName.test(n),'Invalid module name '+n);
+            insist(!visiting.has(n),'Circular module '+n,'cycle');
+            const body=local.get(n)??(Object.hasOwn(sources,n)?items(sources[n]):null);
+            insist(body,'Unknown module '+n,'unknown-module');
+            visiting.add(n); expand(body); visiting.delete(n);
+          }
+        } else {
+          insist(x!=='endmodule','Unexpected endmodule');
+          const def=/^([A-Za-z_][A-Za-z0-9_]*|\d+)\s*=(?!=)\s*(.*)$/s.exec(x);
+          if (def) {
+            const [,n,s]=def;
+            flat.push({n,s,t:parse(s)}); future.add(n);
+          } else flat.push({source:x});
+        }
+      }
+    }
+    expand(items(bounded(text)));
+    const map=new Map(), defs=new Map(), expressions=[], dup=new Set();
+    for(const x of flat) {
+      if(x.n!==undefined) {
+        if(map.has(x.n)) dup.add(x.n);
+        map.set(x.n,x.t); defs.set(x.n,x.s);
+        insist(map.size<=5000,'Too many active definitions','limit');
+        continue;
+      }
+      const parts=x.source.split('==').map(s=>s.trim());
+      insist(parts.length<=2,'Too many equality delimiters');
+      const e={kind:parts.length===2?'equality':'expression',source:x.source,
+        definitions:[...defs].map(([name,source])=>({name,source})),redefined:[...dup],error:null};
+      if (parts.length===2) [e.lhs,e.rhs]=parts;
+      try { for (const s of parts) links(parse(s),map,future); }
+      catch(err) { e.error=err.message; e.code=err.code; }
+      expressions.push(e);
+    }
+    return {expressions,definitionCount:map.size};
+  }
+
+  // The evaluator shifts up, substitutes and shifts down. Replay below uses
+  // a different traversal and removes the binder in one pass.
+  function shift(t,n,below=0) {
+    if (typeof t==='number') return t<below?t:t+n;
+    if(lam(t)) return [shift(t[0],n,below+1)];
+    if(app(t)) return [shift(t[0],n,below),shift(t[1],n,below)];
+    return t;
+  }
+  function beta(t,v) {
+    const lifted=shift(v,1);
+    function sub(x,k) {
+      if (x===k) return shift(lifted,k);
+      if (app(x)) return [sub(x[0],k),sub(x[1],k)];
+      if (lam(x)) return [sub(x[0],k+1)];
+      return x;
+    }
+    return shift(sub(t,0),-1);
+  }
+  function seek(x,map,path=[]) {
+    if (map.has(x)) return {rule:'delta',path,definition:x};
+    if (app(x)) {
+      if(lam(x[0])) return {rule:'beta',path};
+      return seek(x[0],map,path.concat('fn')) || seek(x[1],map,path.concat('arg'));
+    }
+    if(lam(x)) return seek(x[0],map,path.concat('body'));
+    return null;
+  }
+  function applyAt(x,map,path,k=0) {
+    if(k===path.length) return map.has(x)?map.get(x):beta(x[0][0],x[1]);
+    const i=path[k]==='arg'?1:0, a=x.slice();
+    a[i]=applyAt(x[i],map,path,k+1);
+    return a;
+  }
+  function steps(n) {
+    insist(Number.isInteger(n)&&n>=0 && n<=100000,'Invalid step budget','limit');
+    return n;
+  }
+  const bare=(x,map)=>![...inspect(x)].some(v=>map.has(v));
+  async function evaluate(source,options={}) {
+    let trace=null;
+    try {
+      const definitions=(options.definitions??[]).map(d=>({name:d.name,source:d.source}));
+      const maxSteps=steps(options.maxSteps===undefined?5000:options.maxSteps), map=dictionary(definitions);
+      let t=parse(source);
+      links(t,map);
+      const initial=print(t);
+      trace={schema:'lambda-trace/1',version,strategy,source,definitions,maxSteps,initial,
+        expandedStart:bare(t,map)?initial:null,steps:[],final:initial,status:null};
+      for(;;) {
+        if(options.signal?.aborted) {trace.status='stopped';break;}
+        const redex=seek(t,map);
+        if(!redex) {trace.status='normal-form';break;}
+        if(trace.steps.length===maxSteps) {trace.status='step-limit';break;}
+        t=applyAt(t,map,redex.path);
+        const after=print(t), record={index:trace.steps.length+1,...redex,before:trace.final,after};
+        trace.steps.push(record); trace.final=after;
+        if(trace.expandedStart===null && bare(t,map)) trace.expandedStart=after;
+        if(options.onStep) await options.onStep({...record,path:[...record.path]});
+      }
+      return {status:trace.status,term:trace.final,trace};
+    } catch(e) {
+      const error=e.message||String(e)||'Reduction failed';
+      if(trace) Object.assign(trace,{status:'error',error});
+      return {status:'error',error,code:e.code,term:trace?.final,trace};
+    }
+  }
+  function stackRedex(t,map,old) {
+    const todo=[[t,[]]];
+    let first=null;
+    while(todo.length) {
+      const [x,path]=todo.pop();
+      if (map.has(x)) return {x,path,rule:'delta'};
+      if(app(x)) {
+        if(lam(x[0])) {
+          const redex={x,path,rule:'beta'};
+          if(!old) return redex;
+          first??=redex;
+        }
+        todo.push([x[1],path.concat('arg')],[x[0],path.concat('fn')]);
+      } else if (lam(x)) todo.push([x[0],path.concat('body')]);
+    }
+    return first;
+  }
+  function contract(t,redex,map) {
+    const {path,x,rule}=redex;
+    function lift(y,k,n) {
+      if (Array.isArray(y)) return y.map(ch=>lift(ch,k+(y.length===1?1:0),n));
+      return typeof y==='number'&&y>=k?y+n:y;
+    }
+    function pop(y,k) {
+      if(Array.isArray(y)) return y.map(ch=>pop(ch,k+(y.length===1?1:0)));
+      if (typeof y!=='number'||y<k) return y;
+      return y===k?lift(x[1],0,k):y-1;
+    }
+    const frames=[];
+    for(const edge of path) {
+      const i=edge==='arg'?1:0;
+      frames.push([t,i]);t=t[i];
+    }
+    let result=rule==='beta'?pop(x[0][0],0):map.get(x);
+    while(frames.length) {
+      const [base,i]=frames.pop(), a=base.slice();
+      a[i]=result;result=a;
+    }
+    return result;
+  }
+  function verifyTrace(tr) {
+    try {
+      const old=tr.version==='8.0.0';
+      insist(tr.schema==='lambda-trace/1' && (old?tr.strategy==='leftmost-outermost':
+        accepted.has(tr.version)&&tr.strategy===strategy),'Unknown trace format, version or strategy');
+      insist(Array.isArray(tr.steps) && tr.steps.length<=steps(tr.maxSteps),'Too many steps');
+      const map=dictionary(tr.definitions);
+      let t=parse(tr.source), expanded=null, delta=0;
+      links(t,map);
+      const check=(s,label)=>insist(equal(parse(s,true),t),'Incorrect '+label);
+      check(tr.initial,'initial term');
+      if (bare(t,map)) expanded=t;
+      for (const [i,s] of tr.steps.entries()) {
+        const r=stackRedex(t,map,old);
+        insist(r && s.rule===r.rule && s.index===i+1 && Array.isArray(s.path) &&
+          s.path.length===r.path.length && r.path.every((p,j)=>s.path[j]===p),'Incorrect reduction at '+(i+1));
+        if(r.rule==='delta') { insist(s.definition===r.x,'Wrong definition');delta++; }
+        else insist(s.definition===undefined,'Definition on β step');
+        check(s.before,'before term');
+        t=contract(t,r,map);inspect(t);
+        check(s.after,'after term');
+        if(expanded===null && bare(t,map)) expanded=t;
+      }
+      insist(expanded===null?tr.expandedStart===null:equal(parse(tr.expandedStart,true),expanded),'Incorrect expansion milestone');
+      check(tr.final,'final term');
+      const normalForm=!stackRedex(t,map,old), n=tr.steps.length;
+      insist(tr.status==='normal-form' ? normalForm : tr.status==='step-limit' ?
+        !normalForm && n===tr.maxSteps : tr.status==='stopped' ||
+        (tr.status==='error'&&typeof tr.error==='string'&&tr.error.trim()),'Invalid stopping condition');
+      return {valid:true,status:tr.status,steps:n,beta:n-delta,delta,normalForm};
+    } catch(e) { return {valid:false,reason:e.message}; }
+  }
+  async function checkEquality(lhs,rhs,options) {
+    const left=await evaluate(lhs,options),right=await evaluate(rhs,options);
+    const bothNormal=left.status==='normal-form' && right.status==='normal-form' &&
+      verifyTrace(left.trace).valid && verifyTrace(right.trace).valid;
+    const same=bothNormal?equal(parse(left.term,true),parse(right.term,true)):null;
+    return {left,right,bothNormal,same,ok:bothNormal&&same};
+  }
+  function readBundle(data) {
+    insist(typeof data==='string'&&new TextEncoder().encode(data).length<=20*1024*1024,'Oversize history');
+    const j=JSON.parse(data);
+    const {traces,failures}=j.schema==='lambda-trace/1'?{traces:[j],failures:[]}:j;
+    insist((j.schema==='lambda-trace/1'||j.schema==='lambda-trace-bundle/1') &&
+      [traces,failures].every(a=>Array.isArray(a)&&a.length<=1000),'Invalid history');
+    insist(failures.every(f=>f.status==='error'&&typeof f.source==='string'&&typeof f.error==='string'),'Invalid error record');
+    for(const tr of traces) { const q=verifyTrace(tr); insist(q.valid,q.reason); }
+    return bundle(traces,failures);
+  }
+  function bundle(traces=[],failures=[]) {
+    return {schema:'lambda-trace-bundle/1',version,traces,failures};
+  }
+  return Object.freeze({version,route,readInput,evaluate,checkEquality,verifyTrace,readBundle,bundle});
+})();
+</script>
+<script id="proof-verifier">
+/* Independent Stage 2 implementation. Functional specification §§23.7–8, 24.9.
+ * MIT License. Copyright (c) 2026 Yuta Kimura.
+ * Only text is imported. Each suite owns its term arena and private proof seals.
+ * The searcher can fail, but cannot turn a proposed answer into a theorem.
+ */
+'use strict';
+globalThis.createProofSuite = function createProofSuite(sources={},options={}) {
+  const library = new Map(Object.entries(sources)), ready=new Map(), active=new Set();
+  const stats={beta:0,delta:0,conv:0,kernel:0,search:0};
+  const debug=options.debug||(()=>{});let watch=false;
+  class Reject extends Error {}
+  class Limit extends Reject {}
+  function need(x,s) {if(!x)throw new Reject(s);}
+  function budget(x,s) {if(!x)throw new Limit(s);}
+  const words=s=>s.trim().split(/\s+/).filter(Boolean);
+  const reserved=new Set(words('use module endmodule template endtemplate rel relparam rule param assume theorem auto ring cring induction cases case as using generalizing have show absurd by compute qed'));
+  function identifier(n,dotted=false) {
+    need(typeof n==='string' && (dotted?/^[a-zA-Z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*$/:/^[a-zA-Z][a-zA-Z0-9]*$/).test(n),'Invalid name '+n);
+    need(!reserved.has(n),'A reserved word: '+n); return n;
+  }
+  // Split only at the top level, accepting λ dots and arbitrary parentheses.
+  function split(s,delim) {
+    const out=[], closing=[], pairs={'(':')','[':']','{':'}'};
+    let start=0;
+    for(let i=0;i<s.length;i++) {
+      const c=s[i];
+      if('([{'.includes(c)) closing.push(pairs[c]);
+      else if(')]}'.includes(c)) need(closing.pop()===c,'Unbalanced delimiters');
+      else if(!closing.length && s.startsWith(delim,i) && !(delim==='='&&(s[i+1]==='>'||s[i-1]===':'))) {
+        out.push(s.slice(start,i).trim());i+=delim.length-1;start=i+1;
+      }
+    }
+    need(!closing.length,'Missing closing delimiter');
+    out.push(s.slice(start).trim());
+    return out;
+  }
+  function pair(s,d) {const v=split(s,d);need(v.length<=2,'Repeated delimiter '+d);return v;}
+  function unwrap(x,a='(',b=')') {need(x.startsWith(a)&&x.endsWith(b),'Expected '+a+'…'+b+' near '+x);return x.slice(1,-1).trim();}
+  function clean(text) {
+    need(typeof text==='string','Input must be text');
+    let skipped=0;
+    text=text.replace(/\r\n/g,'\n').replace(/[\t\u00a0\u3000]/g,' ').replace(/(?:--|\/\/).*$/gm,'');
+    need(!/[^\x20-\x7eλ\n]/.test(text),'Invalid character in Stage 2');
+    text=text.replace(/^ *\d+ *$/gm,()=>{skipped++;return '';});
+    return {skipped,lines:text.split(';').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean)};
+  }
+  // Interned locally nameless terms. Variables have unique identities, so no
+  // substitution of a clause variable can capture another variable by name.
+  let serial=0;
+  const cs=new Map(),bound=[],apps=new Map(),lams=new Map();
+  function node(tag,a,b=null,loose=0,open=false) {return {id:++serial,tag,a,b,loose,open};}
+  function C(n){if(!cs.has(n))cs.set(n,node('c',n));return cs.get(n);}
+  function fresh(name){return node('v',name,null,0,true);}
+  function I(i){return bound[i]??=node('i',i,null,i+1);}
+  const key=(i,j)=>i<536870912&&j<16777216?i*16777216+j:i+':'+j;
+  function A(f,x) {
+    const k=key(f.id,x.id);
+    let r=apps.get(k);
+    if(!r) {r=node('a',f,x,Math.max(f.loose,x.loose),f.open||x.open);apps.set(k,r);}
+    return r;
+  }
+  function L(b) {
+    let r=lams.get(b.id);
+    if(!r) {r=node('l',b,null,Math.max(0,b.loose-1),b.open);lams.set(b.id,r);}
+    return r;
+  }
+  const apply=(head,args)=>args.reduce(A,head);
+  const app=(head,...args)=>apply(typeof head==='string'?C(head):head,args);
+  function spine(t) {
+    const args=[];
+    while(t.tag==='a'){args.push(t.b);t=t.a;}
+    return {h:t,xs:args.reverse()};
+  }
+  function root(t){while(t.tag==='a')t=t.a;return t;}
+  function same(x,y) {
+    if(x===y)return true;
+    if(x.tag!==y.tag)return false;
+    if(x.tag==='a')return same(x.a,y.a)&&same(x.b,y.b);
+    return x.tag==='l'&&same(x.a,y.a);
+  }
+  function nameOf(x) {return x.tag==='v'?x.a+'#'+x.id:x.a;}
+  function print(t,level=0,prec=0) {
+    if(t.tag==='i')return '_'+(level-1-t.a);
+    if(t.tag==='v'||t.tag==='c')return t.a;
+    const str=t.tag==='l'?'λ_'+level+'.'+print(t.a,level+1):
+      print(t.a,level,1)+' '+print(t.b,level,2);
+    return prec>(t.tag==='a'?1:0)?'('+str+')':str;
+  }
+  function brief(t,n=130){
+    let left=n;
+    function go(t) {
+      if(--left<=0)return '…';
+      if(t.tag==='a')return '('+go(t.a)+' '+go(t.b)+')';
+      if(t.tag==='l')return 'λ.'+go(t.a);
+      return String(t.a);
+    }
+    return go(t);
+  }
+  function occurs(v,t) {
+    if(!t.open)return false;
+    if(t.tag==='v')return t===v;
+    return occurs(v,t.a)||(t.tag==='a'&&occurs(v,t.b));
+  }
+  function replace(t,m) {
+    if(!t.open||!m.size)return t;
+    if(t.tag==='v')return m.get(t)??t;
+    if(t.tag==='l')return L(replace(t.a,m));
+    return A(replace(t.a,m),replace(t.b,m));
+  }
+  function close(v,t,k=0){
+    if(!t.open)return t;
+    if(t.tag==='v')return t===v?I(k):t;
+    if(t.tag==='l')return L(close(v,t.a,k+1));
+    return A(close(v,t.a,k),close(v,t.b,k));
+  }
+  function shift(t,n,d=0) {
+    if(!n||t.loose<=d)return t;
+    if(t.tag==='i')return I(t.a+n);
+    if(t.tag==='l')return L(shift(t.a,n,d+1));
+    return A(shift(t.a,n,d),shift(t.b,n,d));
+  }
+  function insert(t,x,d=0) {
+    if(t.loose<=d)return t;
+    if(t.tag==='i')return t.a===d?shift(x,d):I(t.a-1);
+    if(t.tag==='l')return L(insert(t.a,x,d+1));
+    return A(insert(t.a,x,d),insert(t.b,x,d));
+  }
+  const fixed=L(A(L(A(I(1),A(I(0),I(0)))),L(A(I(1),A(I(0),I(0))))));
+  function readTerm(s,vars,env) {
+    const toks=s.match(/[a-zA-Z][a-zA-Z0-9]*|[^\s]/gu)||[],bs=[];
+    let p=0;
+    function get(){
+      if(toks[p]==='λ'||toks[p]==='\\'){
+        p++;const b=identifier(toks[p++]);need(toks[p++]==='.','Missing λ dot in '+s);
+        bs.push(b);const body=get();bs.pop();return L(body);
+      }
+      let t=null;
+      while(p<toks.length&&toks[p]!==')') {
+        let a;
+        if(toks[p]==='λ'||toks[p]==='\\'){a=get();}
+        else if(toks[p]==='('){p++;a=get();need(toks[p++]===')','Missing ) in '+s);}
+        else {
+          const n=identifier(toks[p++]),i=bs.lastIndexOf(n);
+          if(i>=0)a=I(bs.length-1-i);
+          else if(vars.has(n))a=vars.get(n);
+          else {need(env.defs.has(n),'Unknown term '+n+' in '+s);a=C(n);}
+        }
+        t=t?A(t,a):a;
+      }
+      need(t,'Missing term in '+s);return t;
+    }
+    const t=get();need(p===toks.length,'Unread suffix in '+s);return t;
+  }
+  const atom=(r,xs)=>({r,xs}), eq=(x,y)=>atom('=',[x,y]);
+  const clause=(vs,ps,g)=>({vs,ps,g});
+  const plain=g=>clause([],[],g);
+  const subA=(g,m)=>atom(g.r,g.xs.map(t=>replace(t,m)));
+  const mentions=(v,g)=>g.xs.some(t=>occurs(v,t));
+  const fmt=g=>g.r==='='?g.xs.map(t=>print(t)).join(' = '):[g.r,...g.xs.map(t=>print(t,0,2))].join(' ');
+  const showClause=c=>(c.vs.length?'('+c.vs.map(v=>v.a).join(' ')+') ':'')+': '+
+    (c.ps.length?c.ps.map(fmt).join(', ')+' => ':'')+fmt(c.g);
+  function readAtom(s,vars,env){
+    const [a,b]=pair(s,'=');
+    if(b!==undefined)return eq(readTerm(a,vars,env),readTerm(b,vars,env));
+    const [r,...parts]=split(s,' ').filter(Boolean),rel=env.rels.get(r);
+    need(rel,'Unknown relation '+r);
+    need(parts.length===rel.arity,'Wrong arity for '+r+' in '+s);
+    return atom(r,parts.map(x=>readTerm(x,vars,env)));
+  }
+  function statement(s,outer,env) {
+    const [head,body]=pair(s,':');
+    need(body,'Missing conclusion in '+s);
+    const [n,...binders]=split(head,' ').filter(Boolean);
+    identifier(n,true);
+    const vars=new Map(outer), vs=[], ps=[], labels=[], names=new Set();
+    for(const binder of binders) {
+      const [a,b]=pair(unwrap(binder),':'),ns=words(a);
+      need(ns.length,'Empty binder');
+      for(const z of ns) {
+        identifier(z);need(!names.has(z),'Duplicate binder '+z);names.add(z);
+      }
+      if(!b||env.rels.get(b)?.arity===1){
+        need(b!=='' ,'Empty binder type');
+        for(const z of ns) {
+          const v=fresh(z);vs.push(v);vars.set(z,v);
+          if(b){ps.push(atom(b,[v]));labels.push(null);}
+        }
+      }else{
+        need(ns.length===1,'Expected one premise name');
+        labels.push(ns[0]);ps.push(readAtom(b,vars,env));
+      }
+    }
+    const tail=pair(body,'=>');
+    if(tail.length===2)for(const x of split(tail[0],',')){ps.push(readAtom(x,vars,env));labels.push(null);}
+    return {n,c:clause(vs,ps,readAtom(tail.at(-1),vars,env)),vars,labels};
+  }
+
+
+  function conversion(env) {
+    // Entries are local to this environment. Cache only completed reductions.
+    const heads=new Map(),unfolded=new Map(),ok=new Set();
+    function clear(){heads.clear();unfolded.clear();ok.clear();frontCache.clear();}
+    function purse(n=200000){return {new:n,uses:20*n};}
+    function spend(b,cached){
+      if(cached)budget(--b.uses>=0,'Conversion reuse budget');
+      else budget(--b.new>=0,'Conversion budget');
+    }
+    function betaHead(t,b) {
+      const todo=[];
+      while(t.tag==='a'){
+        const cached=heads.get(t);
+        if(cached) {spend(b,true);t=cached;break;}
+        const {h,xs}=spine(t);
+        if(h.tag!=='l')break;
+        spend(b,false);stats.beta++;todo.push(t);
+        t=apply(insert(h.a,xs[0]),xs.slice(1));
+      }
+      for(const x of todo)heads.set(x,t);
+      return t;
+    }
+    function order(h){return h.tag==='c'&&env.defs.get(h.a)?.body?env.defs.get(h.a).order:0;}
+    function unfold(t,b) {
+      const saved=unfolded.get(t);
+      if(saved) {spend(b,true);return saved;}
+      const {h,xs}=spine(t),d=h.tag==='c'?env.defs.get(h.a):null;
+      if(!d?.body)return null;
+      spend(b,false);stats.delta++;
+      const u=betaHead(apply(d.expansion,xs),b);
+      unfolded.set(t,u);return u;
+    }
+    function step(t,b=purse(3000)) {
+      const v=betaHead(t,b);
+      return v!==t?v:unfold(t,b);
+    }
+    function whnf(t,b=purse()) {
+      let u=betaHead(t,b);
+      for(;;){const v=unfold(u,b);if(!v)return u;u=v;}
+    }
+    // Weak head reduction by call-by-need. Enter the function with only its
+    // own prefix. Its result is reusable when a different eliminator follows.
+    const frontCache=new Map();
+    function front(t,b) {
+      const stack=[],pending=new Set();
+      for(;;) {
+        const u=frontCache.get(t);
+        if(u){spend(b,true);t=u;}
+        else if(t.tag==='a'||order(t)){
+          budget(!pending.has(t),'Cyclic head reduction');
+          pending.add(t);
+          if(t.tag==='a'){
+            stack.push({orig:t,apply:true}); t=t.a; continue;
+          }
+          const rule=env.defs.get(t.a);
+          spend(b,false);stats.delta++;
+          stack.push({orig:t,apply:false}); t=rule.expansion; continue;
+        }
+        for(;;) {
+          if(!stack.length)return t;
+          const frame=stack.at(-1),orig=frame.orig;
+          if(frame.apply){
+            if(t.tag==='l'){
+              spend(b,false);stats.beta++;
+              frame.apply=false;
+              t=insert(t.a,orig.b);
+              break;
+            }
+            t=A(t,orig.b);
+          }
+          stack.pop();
+          pending.delete(orig);
+          frontCache.set(orig,t);
+        }
+      }
+    }
+
+    function conv(s,t,n=200000) {
+      if(s===t)return true;
+      stats.conv++;
+      const b=typeof n==='number'?purse(n):n, pending=new Set(), failed=new Set();
+      // A separate work stack handles deeply nested Scott numerals and
+      // products. A pending comparison is never evidence of equality.
+      let x=s,y=t,id=null,begin=true,result=null;
+      const frames=[];
+      function advance(i,j) {
+        const reduce=!x.open&&!y.open?front:unfold;
+        if(i>=j)x=reduce(x,b);
+        if(j>=i)y=reduce(y,b);
+      }
+      for(;;){
+        if(begin){
+          id=null;result=null;begin=false;
+          if(x===y)result=true;
+          else{
+            const k=key(Math.min(x.id,y.id),Math.max(x.id,y.id));
+            if(ok.has(k)){spend(b,true);result=true;}
+            else if(pending.has(k)||failed.has(k))result=false;
+            else {budget(pending.size<16000,'Conversion stack');pending.add(k);id=k;}
+          }
+        }
+        if(result===null){
+          x=betaHead(x,b);y=betaHead(y,b);
+          if(x===y){result=true;continue;}
+          const h=root(x),k=root(y),i=order(h),j=order(k);
+          if(h===k&&x.tag==='a'&&y.tag==='a'){
+            const a=spine(x).xs,c=spine(y).xs;
+            if(a.length===c.length){
+              frames.push({a,c,x,y,id,i,j,pos:0});
+              x=a[0];y=c[0];begin=true;continue;
+            }
+          }
+          if(!i&&!j){
+            if(x.tag==='l'&&y.tag==='l'){x=x.a;y=y.a;continue;}
+            result=false;continue;
+          }
+          advance(i,j);continue;
+        }
+        if(id!==null){
+          pending.delete(id);
+          if(result)ok.add(id);else failed.add(id);
+        }
+        if(!frames.length)return result;
+        const f=frames.at(-1);
+        if(result&&++f.pos<f.a.length){
+          x=f.a[f.pos];y=f.c[f.pos];begin=true;continue;
+        }
+        frames.pop();
+        id=f.id;x=f.x;y=f.y;
+        if(!result&&(f.i||f.j)){
+          result=null;advance(f.i,f.j);
+        }
+      }
+    }
+    function maybe(x,y,n=3000){try{return conv(x,y,n);}catch(e){if(e instanceof Limit)return false;throw e;}}
+    function matchAtom(g,h,n=200000) {
+      return g.r===h.r && g.xs.length===h.xs.length&&g.xs.every((x,i)=>conv(x,h.xs[i],n));
+    }
+    return {conv,maybe,matchAtom,step,betaHead,unfold,whnf,purse,clear,order,front};
+  }
+
+  // Kernel proof tokens never leave the suite. An input clause, an importer
+  // and an automatic tactic cannot supply a fabricated theorem.
+  const seals=new WeakSet();
+  function kernel(env,cv) {
+    const {conv,matchAtom}=cv;
+    function authentic(p){need(seals.has(p),'Unsealed proof');return p;}
+    function combine(c,proofs=[],drop=[],uses=[],hyp=[]) {
+      const open=new Set(hyp),deps=new Set(uses);
+      for(const p of proofs){
+        authentic(p);
+        for(const x of p.open)open.add(x);
+        for(const x of p.deps)deps.add(x);
+      }
+      for(const t of drop)open.delete(t);
+      const p={clause:c,open,deps};
+      seals.add(p);stats.kernel++;
+      return p;
+    }
+    function goal(p) {
+      const c=authentic(p).clause;
+      need(!c.vs.length&&!c.ps.length,'Expected an instantiated proof');
+      return c.g;
+    }
+    function sides(p) {const g=goal(p);need(g.r==='=','Expected equality');return g.xs;}
+    function check(p,g,n) {need(matchAtom(goal(p),g,n),'Conclusion mismatch');return p;}
+    function present(p,g,n) {
+      check(p,g,n);
+      return goal(p).xs.every((x,i)=>x===g.xs[i])?p:combine(plain(g),[p]);
+    }
+    function hyp(c) {const token={clause:c};return {token,p:combine(c,[],[],[],[token])};}
+    function free(v,c){return !c.vs.includes(v)&&(mentions(v,c.g)||c.ps.some(h=>mentions(v,h)));}
+    function eigen(vars,open) {
+      for(const h of open)for(const v of vars)need(!free(v,h.clause),'Variable free in undischarged hypothesis '+v.a);
+    }
+    function use(p,args,proofs){
+      const c=authentic(p).clause;
+      need(args.length===c.vs.length && proofs.length===c.ps.length,'Incorrect number of instantiations or premises');
+      need(args.every(t=>t&&t.loose===0),'Open de Bruijn index');
+      const m=new Map(c.vs.map((z,i)=>[z,args[i]]));
+      c.ps.forEach((g,i)=>check(proofs[i],subA(g,m)));
+      return combine(plain(subA(c.g,m)),[p,...proofs]);
+    }
+    function gen(vs,hyps,p,g) {
+      check(p,g);
+      const ps=hyps.map(h=>{
+        const c=h.clause;need(!c.vs.length&&!c.ps.length,'Expected atomic premise');return c.g;
+      });
+      const q=combine(clause(vs,ps,g),[p],hyps);
+      eigen(vs,q.open);
+      return q;
+    }
+    function refl(x,y=x,n){need(conv(x,y,n),'Conversion failed');return combine(plain(eq(x,y)));}
+    function sym(p){const [x,y]=sides(p);return combine(plain(eq(y,x)),[p]);}
+    function trans(p,q){
+      const [x,y]=sides(p),[a,b]=sides(q);
+      need(conv(y,a),'Nonmatching equations');
+      return combine(plain(eq(x,b)),[p,q]);
+    }
+    function application(p,q){
+      const [x,y]=sides(p),[a,b]=sides(q);
+      return combine(plain(eq(A(x,a),A(y,b))),[p,q]);
+    }
+    function lam(v,p) {
+      const [x,y]=sides(p);eigen([v],p.open);
+      return combine(plain(eq(L(close(v,x)),L(close(v,y)))),[p]);
+    }
+    function rewrite(p,ps){
+      const g=goal(p);need(g.r!=='='&&ps.length===g.xs.length,'Bad relation rewrite');
+      const xs=ps.map((q,i)=>{const [x,y]=sides(q);need(conv(x,g.xs[i]),'Wrong argument');return y;});
+      return combine(plain(atom(g.r,xs)),[p,...ps]);
+    }
+    // Induction constructs the legal branch contexts inside the kernel and
+    // obtains one proof per rule through a callback, never a claimed summary.
+    function induct(subject,xs,ys,ps,g,isCases,prove,quantified=[]) {
+      need(!quantified.length||isCases&&!ys.length,'Dependent clauses require cases');
+      for(const q of quantified)authentic(q);
+      const sub=goal(subject),rel=env.rels.get(sub.r);
+      need(rel&&!rel.abstract&&rel.rules.length,'Cannot eliminate this relation');
+      need(xs.length===rel.arity && new Set([...xs,...ys]).size===xs.length+ys.length &&
+           [...xs,...ys].every(v=>v.tag==='v'),'Induction variables must be distinct');
+      need(!ys.some(v=>mentions(v,sub)),'Generalized variable in subject');
+      rel.closed=true;
+      function at(args) {
+        const m=new Map(xs.map((v,i)=>[v,args[i]]));
+        return clause(ys,ps.map(h=>subA(h,m)),subA(g,m));
+      }
+      const branches=[];
+      for(const entry of rel.rules) {
+        const c=authentic(entry.p).clause,vs=c.vs.map(v=>fresh(v.a)), m=new Map(c.vs.map((v,i)=>[v,vs[i]]));
+        const conclusion=subA(c.g,m);
+        need(conclusion.r===sub.r,'Foreign rule');
+        const branch=at(conclusion.xs);
+        const prem=c.ps.map(h=>subA(h,m));
+        const given=prem.map(h=>hyp(plain(h)));
+        const extra=branch.ps.map(h=>hyp(plain(h)));
+        const ih=isCases?[]:prem.filter(h=>h.r===sub.r).map(h=>hyp(at(h.xs)));
+        const extraClauses=quantified.map(q=>{
+          const d=q.clause, map=new Map(xs.map((v,j)=>[v,conclusion.xs[j]]).filter(([v])=>!d.vs.includes(v)));
+          return hyp(clause(d.vs,d.ps.map(h=>subA(h,map)),subA(d.g,map)));
+        });
+        const proof=prove(entry.n,vs,given.map(h=>h.p),extra.map(h=>h.p),ih.map(h=>h.p),branch.g,conclusion,extraClauses.map(h=>h.p));
+        check(proof,branch.g);
+        const discharged=combine(plain(branch.g),[proof],[...given,...extra,...ih,...extraClauses].map(h=>h.token));
+        eigen([...xs,...ys,...vs],discharged.open);
+        branches.push(discharged);
+      }
+      // Return the quantified implication. The caller must still prove its
+      // side conditions and specialize the extra variables to the requested terms.
+      const actual=new Map(xs.map((v,i)=>[v,sub.xs[i]]));
+      return combine(clause(ys,ps.map(h=>subA(h,actual)),subA(g,actual)),[subject,...branches,...quantified]);
+    }
+    function axiom(n,c){return combine(c,[],[],[n]);}
+    function rule(n,c) {
+      const r=env.rels.get(c.g.r);
+      need(r&&!r.abstract&&!r.closed&&n.startsWith(c.g.r+'.'),'Invalid or closed inductive rule '+n);
+      const p=combine(c);r.rules.push({n,p});return p;
+    }
+    return {goal,sides,check,present,hyp,use,gen,refl,sym,trans,application,lam,rewrite,induct,axiom,rule,authentic};
+  }
+
+
+  function tactics(env,cv,K) {
+    const {maybe,matchAtom,conv,step}=cv;
+    const {refl,sym,trans,application,goal,sides}=K;
+    function attempt(fn) {
+      try {return fn();}
+      catch(e) {if(e instanceof Reject){if(watch)debug(e.message);return null;}throw e;}
+    }
+    const get=(ctx,name)=>ctx.named.get(name)||env.facts.get(name);
+    function reason(text,ctx) {
+      const backward=text.startsWith('<-');
+      if(backward)text=text.slice(2).trim();
+      const m=/^([a-zA-Z0-9.]+)(\*)?(.*)$/.exec(text);
+      need(m,'Invalid justification '+text);
+      const [,name,star]=m;
+      if(name==='ring'&&!star&&!m[3]&&!backward)return {ring:true,name};
+      if(name==='compute'&&!star&&!m[3]&&!backward)return {compute:true,name};
+      const p=get(ctx,name);need(p,'Unknown reason '+name);
+      const c=p.clause,init=new Map();
+      let more=m[3].trim(),groups=null;
+      if(more.startsWith('{')){
+        const j=more.indexOf('}');
+        need(j>0,'Bad substitution '+text);
+        for(const param of split(more.slice(1,j),',')) {
+          const [n,s]=pair(param,':='),v=c.vs.find(z=>z.a===n);
+          need(v&&s&&!init.has(v),'Invalid substitution '+param+' in '+name);
+          init.set(v,readTerm(s,ctx.vars,env));
+        }
+        more=more.slice(j+1).trim();
+      }
+      if(more) {
+        groups=split(unwrap(more,'[',']'),'|').map(s=>reasons(s,ctx));
+        if(groups.length!==c.ps.length){
+          let index=0;
+          need(groups.length===c.ps.filter(a=>a.r==='=').length,'Incorrect premise groups for '+name);
+          groups=c.ps.map(a=>a.r==='='?groups[index++]:[]);
+        }
+      }
+      need(!backward||c.g.r==='=','Reverse reason must be an equation');
+      return {name,star:!!star,backward,p,init,groups};
+    }
+    function reasons(s,ctx) {return s?split(s,',').map(x=>reason(x,ctx)).filter(r=>!r.compute):[];}
+    function by(p,n=''){return {p,name:n,init:new Map(),backward:false};}
+    function target(r) {return r.backward?eq(...[...r.p.clause.g.xs].reverse()):r.p.clause.g;}
+    // Pattern matching is a proposal. Any inferred instantiation and its
+    // premises are checked anew by use(), including all conversion tests.
+    function match(x,y,vs,m,flex=0) {
+      if(flex!==2||x.tag!=='a'||!x.open||root(x).tag!=='c')return fit(x,y,vs,m,flex);
+      const h=root(x),arity=spine(x).xs.length;
+      // A recursive call may expose the same symbol with new arguments.
+      // Commit bindings only for an entire successful match.
+      let z=y;
+      for(let k=0;k<=80&&z;k++){
+        if(root(z)===h&&spine(z).xs.length===arity){
+          const bindings=new Map(m);
+          if(fit(x,z,vs,bindings,flex)){
+            for(const [v,t]of bindings)m.set(v,t);
+            return true;
+          }
+        }
+        if(!z.open&&x===z)break;
+        z=attempt(()=>step(z));
+      }
+      return maybe(replace(x,m),y,1000);
+    }
+    function fit(x,y,vs,m,flex=0) {
+      if(x===y&&(!x.open||(x.tag==='v'&&!vs.includes(x))))return true;
+      if(x.tag==='v'&&vs.includes(x)) {
+        if(y.loose)return false;
+        if(m.has(x))return maybe(m.get(x),y,1000);
+        m.set(x,y);return true;
+      }
+      if(x.tag===y.tag) {
+        if(x.tag==='a'){
+          if(match(x.a,y.a,vs,m,flex)&&match(x.b,y.b,vs,m,flex))return true;
+        }else if(x.tag==='l'){
+          if(match(x.a,y.a,vs,m,flex))return true;
+        }
+      }
+      return !!flex && maybe(replace(x,m),y,1000);
+    }
+    function budgeted(ctx){
+      stats.search++;
+      budget(++ctx.budget.n<=(options.searchLimit||150000),'Proof search work limit');
+    }
+    // Infer the conclusion of an explicitly supplied nested reason bottom up.
+    // This is a proposed term only. use() later checks all premises top down.
+    function proposed(r) {
+      if(!r.p)return null;
+      const c=r.p.clause,g=target(r),m=new Map(r.init);
+      if(r.groups)for(let i=0;i<c.ps.length;i++){
+        const a=c.ps[i];
+        for(const h of r.groups[i]){
+          const q=proposed(h);
+          if(!q||a.r!==q.r)continue;
+          const trial=new Map(m);
+          if(a.xs.every((x,k)=>match(x,q.xs[k],c.vs,trial,2))){
+            for(const [v,t]of trial)m.set(v,t);
+            break;
+          }
+        }
+      }
+      return c.vs.every(v=>m.has(v)||!mentions(v,g))?subA(g,m):null;
+    }
+    function instantiate(r,m,ctx,depth){
+      const c=r.p.clause;
+      if(!c.vs.every(v=>m.has(v))){
+        // A premise justification can determine a variable absent from the conclusion.
+        for(const hinted of [true,false])for(let j=0;j<c.ps.length;j++){
+          const pat=c.ps[j];
+          if(!c.vs.some(v=>!m.has(v)&&mentions(v,pat)))continue;
+          const hints=(r.groups?.[j]||[]).filter(h=>h.p);
+          if(hinted!==!!hints.length)continue;
+          const candidates=hints.length?hints:pat.r==='='?ctx.available.map(p=>by(p)):[];
+          for(const h of candidates){
+            const fact=h.p.clause;
+            if(fact.g.r!==pat.r)continue;
+            const g=proposed(h),z=new Map(m);
+            if(!g)continue;
+            if(pat.xs.every((x,i)=>match(x,g.xs[i],c.vs,z,2))){
+              for(const [v,x] of z)m.set(v,x);break;
+            }
+          }
+        }
+      }
+      for(const pat of c.ps)if(pat.r==='='&&!c.vs.every(v=>m.has(v))){
+        for(const [i,j] of [[0,1],[1,0]]) {
+          if(c.vs.some(v=>!m.has(v)&&mentions(v,atom('=',[pat.xs[i]]))) &&
+             !c.vs.some(v=>!m.has(v)&&occurs(v,pat.xs[j]))) {
+            const z=new Map(m);
+            if(match(pat.xs[i],replace(pat.xs[j],m),c.vs,z,2))
+              for(const [v,x]of z)m.set(v,x);
+          }
+        }
+      }
+      for(const v of c.vs)if(!m.has(v)&&ctx.vars.has(v.a))m.set(v,ctx.vars.get(v.a));
+      for (const pat of c.ps) if(pat.r!=='='&&pat.xs.length===1&&c.vs.includes(pat.xs[0])&&!m.has(pat.xs[0])){
+        const witness=ctx.available.find(h=>!h.clause.vs.length&&!h.clause.ps.length&&h.clause.g.r===pat.r);
+        if(witness)m.set(pat.xs[0],witness.clause.g.xs[0]);
+      }
+      if(watch&&!c.vs.every(v=>m.has(v)))debug('absent',r.name,c.vs.map(v=>v.a+'='+ (m.has(v)?brief(m.get(v),14):'?')).join(';'));
+      need(c.vs.every(v=>m.has(v)),'Missing instantiations for '+r.name);
+      const args=c.vs.map(v=>m.get(v));
+      const premises=c.ps.map((a,i)=>{
+        const g=subA(a,m),rs=r.groups?.[i]||[];
+        return solve(g,rs,ctx,depth-1);
+      });
+      const p=K.use(r.p,args,premises);
+      return r.backward?sym(p):p;
+    }
+    function matchConclusion(x,y,vars,m,flex,expose) {
+      if(!expose||flex!==2||!x.open||root(x).tag!=='c')return match(x,y,vars,m,flex);
+      let t=x;
+      for(let i=0;i<20&&t;i++){
+        if(i===0||root(t)===root(y)){
+          const copy=new Map(m);
+          if(match(t,y,vars,copy,flex)){
+            for(const [k,v]of copy)m.set(k,v);
+            return true;
+          }
+        }
+        t=attempt(()=>step(t));
+      }
+      return false;
+    }
+    function tryFact(r,g,ctx,d,flex=0) {
+      const c=r.p.clause,pat=target(r);
+      if(pat.r!==g.r)return null;
+      const m=new Map(r.init);
+      if(!pat.xs.every((x,i)=>matchConclusion(x,g.xs[i],c.vs,m,flex,!!r.name&&!r.auto)))return null;
+      return attempt(()=>K.check(instantiate(r,m,ctx,d),g));
+    }
+    function equalAtom(a,b,flex=false){
+      return a.r===b.r && a.xs.every((x,i)=>flex?maybe(x,b.xs[i],160):same(x,b.xs[i]));
+    }
+    function direct(g,ctx) {
+      for(const flex of [false,true])for(const p of ctx.available){
+        const c=p.clause;
+        if(!c.ps.length&&!c.vs.length&&equalAtom(c.g,g,flex))return p;
+      }
+      return null;
+    }
+    // A ground constructor spine has a canonical derivation when the
+    // introduction rule has only structural membership premises. Materialize
+    // that derivation separately; do not consume ordinary search depth for it.
+    const constructed=new Map();
+    function closedConstructor(g,left={n:3600},depth=0){
+      if(g.r==='='||g.xs.length!==1||g.xs[0].open||depth>=850||--left.n<0)return null;
+      const original=g.xs[0],id=g.r+':'+original.id;
+      if(constructed.has(id))return constructed.get(id);
+      const rules=env.rels.get(g.r).rules.filter(({p})=>{
+        const c=p.clause;
+        return root(c.g.xs[0]).tag==='c'&&c.ps.every(h=>h.r!=='='&&h.xs.length===1&&c.vs.includes(h.xs[0]));
+      });
+      if(!rules.length)return null;
+      let t=original;
+      for(let s=0;s<32&&t;s++){
+        for(const {p} of rules){
+          const c=p.clause,m=new Map();
+          if(root(c.g.xs[0])!==root(t)||!match(c.g.xs[0],t,c.vs,m)||c.vs.some(v=>!m.has(v)))continue;
+          const premises=c.ps.map(a=>closedConstructor(subA(a,m),left,depth+1));
+          if(premises.some(z=>!z))continue;
+          const proof=K.present(K.use(p,c.vs.map(v=>m.get(v)),premises),g);
+          constructed.set(id,proof);return proof;
+        }
+        t=attempt(()=>step(t));
+      }
+      return null;
+    }
+    function proveRel(g,rs,ctx,d) {
+      const supplied=rs.filter(r=>r.p&&r.p.clause.g.r===g.r);
+      for(const r of supplied) {
+        for(const f of [0,1,2]){
+          const p=tryFact(r,g,ctx,d,f);if(p)return p;
+        }
+        const c=r.p.clause,m=new Map(r.init);
+        for(const v of c.vs)if(!m.has(v)&&ctx.vars.has(v.a))m.set(v,ctx.vars.get(v.a));
+        if(c.vs.every(v=>m.has(v))&&attempt(()=>matchAtom(subA(c.g,m),g,3000))){
+          const p=attempt(()=>K.check(instantiate(r,m,ctx,d),g));if(p)return p;
+        }
+      }
+      const rewrites=rs.filter(r=>r.p&&r.p.clause.g.r==='=');
+      if(rewrites.length) {
+        for(const r of supplied)if(!r.p.clause.vs.length&&!r.p.clause.ps.length){
+          const q=attempt(()=>K.rewrite(r.p,goal(r.p).xs.map((x,i)=>solve(eq(x,g.xs[i]),rewrites,ctx,d-1))));
+          if(q)return q;
+        }
+        for(const direction of [rewrites,rewrites.map(r=>({...r,backward:!r.backward}))]){
+        const z=attempt(()=>{
+          const ps=g.xs.map(t=>rewriteMany(t,direction,ctx,d));
+          const goal2=atom(g.r,ps.map(p=>sides(p)[1]));
+          need(!equalAtom(goal2,g),'No applicable rewrite');
+          const p=solve(goal2,supplied,ctx,d-1);
+          return K.rewrite(p,ps.map(sym));
+        });
+        if(z)return z;
+        }
+      }
+      const have=direct(g,ctx);if(have)return have;
+      const rel=env.rels.get(g.r);
+      if (g.xs.length===1&&!g.xs[0].open) {
+        const materialized=attempt(()=>closedConstructor(g));
+        if(materialized)return materialized;
+        let t=g.xs[0];
+        for(let h=0;h<32&&t;h++) {
+          for(const rule of rel.rules) {
+            if(d===0&&rule.p.clause.ps.length)continue;
+            if(root(rule.p.clause.g.xs[0])!==root(t))continue;
+            const q=tryFact(by(rule.p,rule.n),atom(g.r,[t]),ctx,d);
+            if(q)return q;
+          }
+          t=attempt(()=>step(t));
+        }
+      }
+      if(d<=0){
+        for(const rule of env.rels.get(g.r).rules)if(!rule.p.clause.ps.length) {
+          const q=tryFact(by(rule.p,rule.n),g,ctx,d);if(q)return q;
+        }
+        throw new Limit('Premise search depth');
+      }
+      for(const p of ctx.available){
+        if(p.clause.g.r!==g.r||(!p.clause.ps.length&&!p.clause.vs.length))continue;
+        const r=tryFact(by(p),g,ctx,d);if(r)return r;
+      }
+      const registered=env.auto.get(g.r)||[];
+      const specific=r=>r.p.clause.g.xs.some(t=>root(t).tag==='c');
+      // Specific membership lemmas are tried before coercions with a
+      // variable as their entire pattern. Prefer hypotheses without equations.
+      for(const test of [0,1]){
+        for(const r of registered){
+          if(!specific(r)||Number(r.p.clause.ps.some(p=>p.r==='='))!==test)continue;
+          const q=tryFact(r,g,ctx,d);if(q)return q;
+        }
+        if(!test)for(const r of rel.rules)if(specific(r)){
+          const q=tryFact(by(r.p,r.n),g,ctx,d);if(q)return q;
+        }
+      }
+      for(const r of registered)if(!specific(r)){
+        const q=tryFact(r,g,ctx,d);if(q)return q;
+      }
+      for(const r of rel.rules)if(!specific(r)){
+        const q=tryFact(by(r.p,r.n),g,ctx,d);if(q)return q;
+      }
+      for(let j=0;j<g.xs.length;j++) {
+        const x=g.xs[j],u=attempt(()=>step(x));
+        if(!u||same(u,x))continue;
+        const zs=g.xs.slice();zs[j]=u;
+        const p=attempt(()=>solve(atom(g.r,zs),rs,ctx,d-1));
+        if(p)return p;
+      }
+      throw new Reject('Cannot derive '+g.r+' '+g.xs.map(t=>brief(t,30)).join(' '));
+    }
+    const namedNodes=new WeakMap();
+    function contains(t,h){
+      if(t===h)return true;
+      if(t.tag!=='a'&&t.tag!=='l')return false;
+      if(h.tag==='v'&&!t.open)return false;
+      if(!namedNodes.has(h))namedNodes.set(h,new WeakMap());
+      const cache=namedNodes.get(h);
+      if(cache.has(t))return cache.get(t);
+      const hit=contains(t.a,h)||(t.tag==='a'&&contains(t.b,h));
+      cache.set(t,hit);return hit;
+    }
+    function rewriteFirst(t,r,ctx,d) {
+      const c=r.p.clause,pat=target(r),h=root(pat.xs[0]);
+      if((h.tag==='c'||h.tag==='v'&&!c.vs.includes(h))&&!contains(t,h))return null;
+      const m=new Map(r.init);
+      if((root(pat.xs[0])===root(t)||root(pat.xs[0]).tag==='v' ||pat.xs[0].tag==='l')&&
+         match(pat.xs[0],t,c.vs,m,2)) {
+        const q=attempt(()=>instantiate(r,m,ctx,d));
+        if(q&&maybe(sides(q)[0],t)&&!same(sides(q)[1],t))return q;
+      }
+      if(t.tag==='a'){
+        const f=rewriteFirst(t.a,r,ctx,d);
+        if(f)return application(f,refl(t.b));
+        const x=rewriteFirst(t.b,r,ctx,d);
+        if(x)return application(refl(t.a),x);
+      }else if(t.tag==='l'){
+        const v=fresh('_'),p=rewriteFirst(insert(t.a,v),r,ctx,d);
+        if(p)return K.lam(v,p);
+      }
+      return null;
+    }
+    function rewriteBelow(t,r,ctx,d,space) {
+      if(space.n<=0||t.tag!=='a')return null;
+      const {h,xs}=spine(t);
+      for(let i=0;i<xs.length;i++) {
+        const p=rewriteBelow(xs[i],r,ctx,d,space);
+        if(p) {
+          let q=refl(h);
+          for(let j=0;j<xs.length;j++)q=application(q,j===i?p:refl(xs[j]));
+          return q;
+        }
+      }
+      let u=t;
+      for(let i=0;i<28&&u&&space.n>0;i++) {
+        space.n--;
+        if(i) {
+          const p=rewriteFirst(u,r,ctx,d);
+          if(p)return p;
+        }
+        u=step(u);
+        if(u?.tag==='l'||u&&root(u).tag==='v')break;
+      }
+      return null;
+    }
+    function rewriteExposed(t,r,ctx,d,left,gas) {
+      if(!gas.n || left<0)return null;
+      const u0=t;let z=t, nonLam=t;
+      for(let i=0;i<84&&gas.n>0;i++){
+        gas.n--;
+        const q=rewriteFirst(z,r,ctx,d);if(q)return q;
+        const next=step(z);if(!next||next===z)break;
+        if(root(next).tag==='v'||root(next).tag==='i')break;
+        if(next.tag!=='l')nonLam=next;
+        z=next;
+      }
+      if(left>0)for(const x of (nonLam===u0?[u0]:[u0,nonLam])){
+        if(x.tag!=='a')continue;
+        const {h,xs}=spine(x);
+        for(let i=0;i<xs.length;i++) {
+          const p=rewriteExposed(xs[i],r,ctx,d,left-1,gas);
+          if(p) {
+            let q=refl(h);
+            for(let j=0;j<xs.length;j++)q=application(q,i===j?p:refl(xs[j]));
+            return q;
+          }
+        }
+      }
+      return null;
+    }
+    function rewriteMany(t,rs,ctx,d,strict=false) {
+      let p=refl(t);
+      for(const r of rs){
+        if(!r.p||r.p.clause.g.r!=='=')continue;
+        for(let j=0;j<100;j++){
+          const q=strict?rewriteFirst(sides(p)[1],r,ctx,d):rewriteExposed(sides(p)[1],r,ctx,d,4,{n:300});
+          if(watch)debug('rewrite',r.name,r.backward,brief(sides(p)[1],40),q?brief(sides(q)[1],60):'none');
+          if(!q)break;
+          p=trans(p,q);
+          if(!r.star)break;
+          budget(j<99,'Repeated rewrite limit');
+        }
+      }
+      return p;
+    }
+    function reflexive(x,y,n) {
+      if(x===y)return refl(x);
+      return attempt(()=>refl(x,y,n));
+    }
+    function proveEq(g,rs,ctx,d) {
+      const [x,y]=g.xs;
+      const converted=reflexive(x,y,rs.length?3000:2000000);
+      if(converted)return converted;
+      const local=direct(g,ctx);
+      if(local)return local;
+      if(!rs.length)for(const r of env.auto.get('=')||[]){
+        for(const rule of [r,{...r,backward:true}]){
+          const ts=target(rule).xs;
+          if(ts.some(t=>t.open&&root(t).tag==='c')&&!ts.some((t,i)=>t.open&&root(t)===root(g.xs[i])))continue;
+          const p=tryFact(rule,g,ctx,d,2);if(p)return p;
+        }
+      }
+      if(!rs.length)throw new Reject('No conversion: '+brief(x,38)+' = '+brief(y,38));
+      if(rs.some(r=>r.ring)) {
+        const p=attempt(()=>ring(x,y,ctx,d));if(p)return p;
+      }
+      const hint=rs.filter(r=>r.p && r.p.clause.g.r==='=');
+      const used=new Set();
+      let nodes=4000;
+      // Compare entire spines before descending into partial applications.
+      const expanded=new Map(),checked=new Map();
+      function layers(t) {
+        if(expanded.has(t))return expanded.get(t);
+        const xs=[];
+        for(let i=0;t&&i<40;i++){
+          const q=spine(t);
+          if(q.h.tag==='l'&&i>0)break;
+          xs.push({t,...q,depth:i});
+          if(q.h.tag==='v')break;
+          t=step(t);
+        }
+        expanded.set(xs[0].t,xs);return xs;
+      }
+      function align(a,b,left) {
+        const direct=reflexive(a,b,3000);
+        if(direct)return direct;
+        if(left<0||nodes<=0)return null;
+        if(left<60&&rs.some(r=>r.ring)){
+          const q=attempt(()=>ring(a,b,ctx,d));
+          if(q)return q;
+        }
+        const k=key(a.id,b.id);
+        if(checked.has(k))return checked.get(k);
+        checked.set(k,null);nodes--;
+        const ra=layers(a),rb=layers(b);
+        if(watch&&nodes>3935)debug('align',nodes,brief(a,32),brief(b,32));
+        for(const r of hint)for(const back of [false,true]){
+          const rule=back?{...r,backward:!r.backward}:r;
+          const [x,y]=target(rule).xs;
+          const candidates=(h,ls)=>h.tag==='v'?[ls[0]]:ls.filter(q=>q.h===h||(h.tag==='l'&&q.h.tag==='l'));
+          const la=candidates(root(x),ra),lb=candidates(root(y),rb);
+          if(root(x).tag==='c')for(const u of la){
+            const n=spine(x).xs.length;
+            if(u.xs.length<=n)continue;
+            const part=apply(u.h,u.xs.slice(0,n)),m=new Map(rule.init);
+            if(!match(x,part,rule.p.clause.vs,m,2))continue;
+            let q=attempt(()=>instantiate(rule,m,ctx,d));
+            if(!q||!maybe(sides(q)[0],part))continue;
+            for(const arg of u.xs.slice(n))q=application(q,refl(arg));
+            if(maybe(sides(q)[1],b,3000)){checked.set(k,q);return q;}
+          }
+          for(const u of la)for(const v of lb){
+            const exact=tryFact(rule,eq(u.t,v.t),ctx,d,2);
+            if(exact){checked.set(k,exact);return exact;}
+          }
+        }
+        if(left<60&&hint.length>=1&&hint.length<=12){
+          const p=attempt(()=>rewriteMany(a,hint,ctx,d,true));
+          if(p&&maybe(sides(p)[1],b,3000)){checked.set(k,p);return p;}
+        }
+        // A fixed local equation can select a branch beneath a defined
+        // head on either side. Its lifted equality is checked before reuse.
+        for(const r of hint)if(!r.p.clause.vs.length&&!r.p.clause.ps.length){
+          for(const [ll,destination,reverse] of [[ra,b,false],[rb,a,true]]){
+            for(const u of ll.slice(0,8)){
+              const p=attempt(()=>rewriteFirst(u.t,r,ctx,d));
+              if(!p)continue;
+              if(maybe(sides(p)[1],destination,3000)){
+                const q=reverse?sym(p):p;checked.set(k,q);return q;
+              }
+            }
+          }
+        }
+        if(hint.some(r=>r.star)){
+          for(const r of hint.filter(r=>r.star)){
+            const p=attempt(()=>rewriteFirst(a,r,ctx,d));
+            if(p) {
+              const after=sides(p)[1];
+              if(!maybe(after,a)) {
+                const rest=align(after,b,left-1);
+                if(rest){const q=trans(p,rest);checked.set(k,q);return q;}
+              }
+            }
+          }
+        }
+        const pairs=[];
+        for(const u of ra)for(const v of rb)if(u.h===v.h&&u.xs.length===v.xs.length&&u.xs.length){
+          const weight=u.xs.reduce((n,v1,i)=>n+(v1===v.xs[i]?2:maybe(v1,v.xs[i],280)?1:0),0);
+          pairs.push({u,v,score:weight*8/u.xs.length-u.depth-v.depth-6*Math.min(u.depth,v.depth)});
+        }
+        pairs.sort((a,b)=>b.score-a.score);
+        if(watch)debug('pairs',ra.map(q=>brief(q.h,3)+'/'+q.xs.length).join(','),rb.map(q=>brief(q.h,3)+'/'+q.xs.length).join(','),pairs.map(t=>[t.u.depth,t.v.depth].join(':')).join(','));
+        for(const {u,v} of pairs){
+          let p=refl(u.h);
+          for(let i=0;i<u.xs.length;i++){
+            const q=align(u.xs[i],v.xs[i],left-1);
+            if(!q){p=null;break;}
+            p=application(p,q);
+          }
+          if(p){checked.set(k,p);return p;}
+        }
+        return null;
+      }
+      function rec(a,b,left){
+        if(left<0||nodes<=0)return null;
+        const k=key(a.id,b.id);
+        if(used.has(k))return null;
+        const q=reflexive(a,b,3000);
+        if(q)return q;
+        if(watch&&nodes>3925)debug('rec',nodes,left,brief(a,34),brief(b,34));
+        used.add(k);nodes--;
+        for(const r of hint) {
+          const exact=tryFact(r,eq(a,b),ctx,d,1)||tryFact({...r,backward:!r.backward},eq(a,b),ctx,d,1);
+          if(exact)return exact;
+        }
+        if(a.tag==='a'&&b.tag==='a'){
+          const f=rec(a.a,b.a,left-1);
+          if(f){
+            const p=rec(a.b,b.b,left-1);
+            if(p)return application(f,p);
+          }
+        }
+        if(a.tag==='l'&&b.tag==='l'){
+          const v=fresh('_'),p=rec(insert(a.a,v),insert(b.a,v),left-1);
+          if(p)return K.lam(v,p);
+        }
+        const u=attempt(()=>step(a)),v=attempt(()=>step(b));
+        if(u&&v&&root(a)===root(b)) {
+          const p=rec(u,v,left-1);if(p)return p;
+        }
+        if(u&&(!v||cv.order(root(a))>=cv.order(root(b)))) {
+          const p=rec(u,b,left-1);if(p)return p;
+        }
+        if(v){const p=rec(a,v,left-1);if(p)return p;}
+        if(u&&v&&cv.order(root(a))<cv.order(root(b)))return rec(u,b,left-1);
+        return null;
+      }
+      // For mixed equality and ring justifications, try rewriting the
+      // entire left side before descending. A second search order is useful
+      // for investigating the dependence of a derivation on its choices.
+      if(options.wholeFirst!==false&&hint.length&&rs.some(r=>r.ring)){
+        for(const r of hint)for(const reverse of [false,true]){
+          const rule=reverse?{...r,backward:!r.backward}:r;
+          const lhs=target(rule).xs[0];
+          if(root(lhs)!==root(x))continue;
+          const m=new Map(rule.init);
+          if(!match(lhs,x,rule.p.clause.vs,m,0))continue;
+          const z=attempt(()=>{
+            const p=instantiate(rule,m,ctx,d);
+            need(conv(x,sides(p)[0],3000),'Rewrite source mismatch');
+            return trans(p,ring(sides(p)[1],y,ctx,d));
+          });
+          if(z)return z;
+        }
+      }
+      if(hint.length){
+        // The same reason may close parallel subgoals, once per branch.
+        function simultaneous(t,rule){
+          const [pattern]=target(rule).xs,m=new Map(rule.init);
+          if(root(pattern)===root(t)&&match(pattern,t,rule.p.clause.vs,m,1)){
+            const p=attempt(()=>instantiate(rule,m,ctx,d));
+            if(p&&maybe(sides(p)[0],t))return p;
+          }
+          return t.tag==='a'?application(simultaneous(t.a,rule),simultaneous(t.b,rule)):refl(t);
+        }
+        const both=attempt(()=>{
+          const sweep=t=>hint.reduce((p,r)=>{
+            const a=sides(p)[1];
+            if(!r.p.clause.ps.length&&!r.p.clause.vs.length&&maybe(a,target(r).xs[0],600))
+              return trans(p,r.backward?sym(r.p):r.p);
+            return trans(p,simultaneous(a,r));
+          },refl(t));
+          const a=sweep(x),b=sweep(y);
+          need(!same(x,sides(a)[1])||!same(y,sides(b)[1]),'No rewrites');
+          const l=sides(a)[1],r=sides(b)[1];
+          const close=(t,u)=>maybe(t,u,t.open||u.open?3000:2000000);
+          if(!same(x,l)&&close(l,y))return a;
+          if(!same(y,r)&&close(x,r))return sym(b);
+          if(!same(x,l)&&!same(y,r)&&close(l,r))return trans(a,sym(b));
+          if(!rs.some(h=>h.ring))return null;
+          const mid=proveEq(eq(l,r),[{ring:true,name:'ring'}],ctx,d);
+          return trans(trans(a,mid),sym(b));
+        });
+        if(both)return both;
+      }
+      if(hint.length&&rs.some(r=>r.ring)){
+        for(const [src,dst,reverse] of [[x,y,false],[y,x,true]]){
+          const p=attempt(()=>rewriteMany(src,hint,ctx,d,true));
+          if(p&&!same(src,sides(p)[1])){
+            const q=attempt(()=>proveEq(eq(sides(p)[1],dst),[{ring:true,name:'ring'}],ctx,d));
+            if(q){const z=trans(p,q);return reverse?sym(z):z;}
+          }
+        }
+      }
+      if(!hint.length&&rs.some(r=>r.ring)){
+        const q=align(x,y,60);if(q)return q;
+      }
+      if(hint.length){
+        for(const r of hint) {
+          const exact=tryFact(r,g,ctx,d,1)||tryFact({...r,backward:!r.backward},g,ctx,d,1)||tryFact(r,g,ctx,d,2);
+          if(exact)return exact;
+        }
+        for(const r of hint){
+          for(const [a,b,reverse] of [[x,y,false],[y,x,true]]){
+            const l=target(r).xs[0];if(root(l)!==root(a))continue;
+            const m=new Map(r.init);
+            if(match(l,a,r.p.clause.vs,m,1)){
+              const p=attempt(()=>instantiate(r,m,ctx,d));
+              if(p&&maybe(sides(p)[0],a,3000)&&maybe(sides(p)[1],b,!a.open&&!b.open?2000000:3000))return reverse?sym(p):p;
+            }
+          }
+        }
+        if(hint.some(r=>r.star)){
+          const ready=attempt(()=>{
+            let p=refl(x);
+            for(const rule of hint) {
+              for(let j=0;j<80;j++){
+                const t=sides(p)[1],z=rewriteFirst(t,rule,ctx,d)||rewriteBelow(t,rule,ctx,d,{n:1800});
+                if(!z)break;
+                p=trans(p,z);
+                if(maybe(sides(p)[1],y,3000))return p;
+                if(!rule.star)break;
+              }
+            }
+            return null;
+          });
+          if(ready)return ready;
+        }
+        const q=align(x,y,60);if(q)return q;
+        if(hint.length>1 && hint.length<=3) {
+          const bridge=(p,j)=>{
+            if(j===hint.length)return null;
+            const r=hint[j];
+            for(const rule of [r,{...r,backward:!r.backward}]) {
+              const q=attempt(()=>rewriteFirst(sides(p)[1],rule,ctx,d));
+              if(!q)continue;
+              const next=trans(p,q);
+              if(maybe(sides(next)[1],y,3000))return next;
+              const found=bridge(next,j+1);if(found)return found;
+            }
+            return null;
+          };
+          const b=bridge(refl(x),0);if(b)return b;
+        }
+        if(hint.length>=2) {
+          const z=attempt(()=>{
+            let p=refl(x);
+            for(const r of hint){
+              const t=sides(p)[1];
+              const done=tryFact(r,eq(t,y),ctx,d,2);
+              if(done)return trans(p,done);
+              const q=rewriteFirst(t,r,ctx,d)||rewriteBelow(t,r,ctx,d,{n:100});
+              need(q,'No inner rewrite');
+              p=trans(p,q);
+            }
+            return K.check(p,g);
+          });
+          if(z)return z;
+        }
+        const congruent=rec(x,y,60);if(congruent)return congruent;
+        if(hint.some(r=>r.star))for(const [src,dst,reverse] of [[x,y,false],[y,x,true]]){
+          const q=attempt(()=>{
+            let p=refl(src);
+            const starred=hint.filter(r=>r.star);
+            for(let j=0;j<6;j++){
+              const t=sides(p)[1],s=rewriteMany(t,j?starred:hint,ctx,d);
+              if(same(t,sides(s)[1]))break;
+              p=trans(p,s);
+              if(watch)debug('starcheck',j,brief(sides(p)[1],145));
+              if(maybe(sides(p)[1],dst,3000))return reverse?sym(p):p;
+            }
+            return null;
+          });
+          if(q)return q;
+        }
+        const orders=[hint];
+        if(hint.length===2)orders.push([...hint].reverse());
+        if(hint.length===3)for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j&&!(i===0&&j===1))orders.push([hint[i],hint[j],hint[3-i-j]]);
+        for(const order of orders) {
+          for(const rev of [false,true]){
+            const rules=rev?order.map(r=>({...r,backward:!r.backward})):order;
+            const a=attempt(()=>rewriteMany(x,rules,ctx,d)),b=attempt(()=>rewriteMany(y,rules,ctx,d));
+            if(a&&maybe(sides(a)[1],y,3000))return a;
+            if(b&&maybe(sides(b)[1],x,3000))return sym(b);
+            if(a&&b&&maybe(sides(a)[1],sides(b)[1],3000))return trans(a,sym(b));
+          }
+        }
+      }
+      throw new Reject('Missing equality proof '+brief(x,50)+' = '+brief(y,50)+' by '+rs.map(r=>r.name).join(', '));
+    }
+    function ring(x,y,ctx,d) {
+      for(const exposed of [false,true])for(const reg of [...env.rings].reverse()){
+        const q=attempt(()=>{
+          const {prefix,add,mul,neg,zero,one,succ}=reg,sign=neg?'R':'E';
+          const table=[];
+          const operation=t=>{
+            const h=root(t);
+            return h.tag==='c'&&((h.a===add||h.a===mul)&&spine(t).xs.length===2||
+                   (h.a===neg||h.a===succ)&&spine(t).xs.length===1);
+          };
+          need(exposed||operation(x)||operation(y),'Unregistered operation');
+          const signature=(t,level=0)=>{
+            budget(level<90,'Reification depth');
+            const old=t;
+            for(let k=0;exposed&&k<64;k++){
+              const h=root(t);
+              if(h.tag==='c'&&((h.a===zero||h.a===one)&&t===h||
+                (h.a===add||h.a===mul)&&spine(t).xs.length===2||
+                (h.a===neg||h.a===succ)&&spine(t).xs.length===1))break;
+              const u=step(t);
+              if(!u||u.tag==='l'){t=old;break;}
+              t=u;
+            }
+            if(t===C(zero))return C(sign+'Z');
+            if(t===C(one))return C(sign+'O');
+            const {h,xs}=spine(t);
+            if(h===C(add)&&xs.length===2)return app(sign+'P',...xs.map(z=>signature(z,level+1)));
+            if(h===C(mul)&&xs.length===2)return app(sign+'T',...xs.map(z=>signature(z,level+1)));
+            if(neg&&h===C(neg)&&xs.length===1)return app('RM',signature(xs[0],level+1));
+            if(succ&&h===C(succ)&&xs.length===1)return app(sign+'P',signature(xs[0],level+1),C(sign+'O'));
+            if(maybe(t,C(zero),t.open?120:3000))return C(sign+'Z');
+            if(maybe(t,C(one),t.open?120:3000))return C(sign+'O');
+            t=old;let i=table.findIndex(z=>maybe(z,t,z.open||t.open?240:3000));
+            if(i<0){i=table.length;table.push(t);}
+            let n=C('N0');
+            for(let k=0;k<i;k++)n=app('S',n);
+            return app(sign+'V',n);
+          };
+          const a=signature(x),b=signature(y);
+          need(root(a)!==C(sign+'V')||root(b)!==C(sign+'V'),'No operation to reify');
+          if(watch)debug('algebra',prefix,brief(a,40),brief(b,40));
+          const r=table.reduceRight((zs,z)=>app('Cons',z,zs),C('Nil'));
+          const evalName=prefix+(neg?'EvalR':'Eval');
+
+          const theorem=get(ctx,prefix+'.same');
+          const m=new Map(theorem.clause.vs.map((z,i)=>[z,[r,a,b][i]]));
+          const last=theorem.clause.ps.at(-1);
+          if(last?.r==='='){
+            const [l,r]=subA(last,m).xs;
+            if(!l.open&&!r.open)need(conv(l,r,2000000),'Different normalized polynomials');
+          }
+          // Expose one layer of an encoded operation at a time. Each edge
+          // is a kernel conversion or a congruence, even for open terms.
+          const connect=(src,dst,level=0)=>{
+            budget(level<100,'Evaluation bridge depth');
+            const p=reflexive(src,dst,3000);
+            if(p)return p;
+            const l=spine(src);
+            let t=dst,q=refl(t);
+            for(let i=0;i<64;i++){
+              const z=step(t);
+              if(!z)break;
+              q=trans(q,refl(t,z));t=z;
+              if(t===src)return sym(q);
+              const e=spine(t);
+              if(e.h!==l.h||l.xs.length!==e.xs.length)continue;
+              let s=refl(l.h);
+              for(let j=0;j<l.xs.length;j++)s=application(s,connect(l.xs[j],e.xs[j],level+1));
+              return trans(s,sym(q));
+            }
+            return refl(src,dst);
+          };
+          const lx=app(evalName,r,a),ry=app(evalName,r,b);
+          const left=connect(x,lx),right=connect(y,ry);
+          const comparison=K.check(instantiate(by(theorem),m,ctx,15),eq(lx,ry));
+          return trans(trans(left,comparison),sym(right));
+        });
+        if(q)return q;
+      }
+      throw new Reject('Polynomial comparison failed');
+    }
+    function solve(g,rs,ctx,d=14){
+      budgeted(ctx);
+      if(watch)debug('prove',d,fmt(g),ctx.available.map(p=>showClause(p.clause)));
+      budget(d>=0,'Premise depth limit');
+      const k=g.r+':'+g.xs.map(x=>x.id).join(',');
+      if(!rs.length&&ctx.memo?.has(k))return ctx.memo.get(k);
+      need(!ctx.path.has(k),'Recursive premise');
+      ctx.path.add(k);
+      try {
+        const p=g.r==='='?proveEq(g,rs,ctx,d):proveRel(g,rs,ctx,d);
+        const result=K.present(p,g,2000000);
+        if(!rs.length)(ctx.memo??=new Map()).set(k,result);
+        return result;
+      } finally {ctx.path.delete(k);}
+    }
+
+
+    function child(ctx) {
+      return {...ctx,memo:null,vars:new Map(ctx.vars),named:new Map(ctx.named),available:ctx.available.slice()};
+    }
+    function add(ctx,n,p) {
+      if(n)ctx.named.set(n,p);
+      ctx.available.push(p);ctx.memo=null;
+    }
+    function induction(s,g,ctx,block,automatic) {
+      const cases=s.startsWith('cases '),[subject,gen]=pair(s.slice(s.indexOf(' ')+1),' generalizing ');
+      const ys=gen?words(gen).map(n=>ctx.vars.get(n)):[];
+      need(ys.every(Boolean),'Unknown generalized variable');
+      let p;
+      if(ctx.named.has(subject))p=ctx.named.get(subject);
+      else if(ctx.vars.has(subject)) {
+        const v=ctx.vars.get(subject);
+        p=ctx.available.find(h=>!h.clause.vs.length&&!h.clause.ps.length&&h.clause.g.r!=='='&&
+          h.clause.g.xs.length===1&&h.clause.g.xs[0]===v);
+      } else {
+        const [t,r]=pair(subject,':');
+        const a=r?atom(r,[readTerm(t,ctx.vars,env)]):readAtom(t,ctx.vars,env);
+        p=solve(a,[],ctx);
+      }
+      need(p,'Unknown induction subject '+subject);
+      const actual=goal(p).xs, byTerm=subject.includes(':')||actual.some(v=>v.tag!=='v')||new Set(actual).size!==actual.length;
+      const xs=byTerm?actual.map(()=>fresh('_z')):actual, moving=[...xs,...ys];
+      const links=byTerm?xs.map((v,i)=>eq(actual[i],v)):[];
+      function affected(h) {
+        const depends=c=>moving.some(v=>!c.vs.includes(v)&&(mentions(v,c.g)||c.ps.some(a=>mentions(v,a))));
+        return depends(h.clause)||[...h.open].some(token=>depends(token.clause));
+      }
+      const extra=ctx.available.filter(h=>h!==p && !h.clause.vs.length && !h.clause.ps.length && affected(h));
+      const carried=cases?ctx.available.filter(h=>h!==p && (h.clause.vs.length||h.clause.ps.length) && affected(h)):[];
+      const byName=new Map();
+      for(const e of block) {
+        need(e.kind==='case','Expected a case');
+        const [prefix,as]=pair(e.head,' as '),[n,...args]=words(prefix);
+        need(!byName.has(n),'Duplicate branch '+n);
+        byName.set(n,{args,aliases:as?words(as):[],e});
+      }
+      const result=K.induct(p,xs,ys,[...extra.map(h=>goal(h)),...links],g,cases,(n,vs,given,aux,ih,target,conclusion,rebound)=>{
+        const data=byName.get(n);
+        need(data||automatic!==undefined,'Missing branch '+n);
+        byName.delete(n);
+        const scope=child(ctx);
+        scope.available=ctx.available.filter(h=>h!==p&&!affected(h));
+        scope.named=new Map([...ctx.named].filter(([k,h])=>scope.available.includes(h)));
+        for(const [k,v]of ctx.vars)if(xs.includes(v))scope.vars.set(k,conclusion.xs[xs.indexOf(v)]);
+        const args=data?.args||[],aliases=data?.aliases||[];
+        need(!args.length||args.length===vs.length,'Wrong number of rule variables '+n);
+        need(!aliases.length||aliases.length===(byTerm?xs.length:ih.length),'Wrong number of aliases '+n);
+        need(new Set(args).size===args.length,'Duplicate branch variable');
+        vs.forEach((v,i)=>scope.vars.set(identifier(args[i]||v.a),v));
+        given.forEach((h,i)=>{add(scope,null,h);scope.named.set('p'+(i+1),h);});
+        aux.forEach((h,i)=>{
+          const j=i-extra.length;
+          add(scope,j>=0?(aliases[j]||(links.length===1?'e':'e'+(j+1))):null,h);
+          for(const [name,v] of ctx.named)if(v===extra[i])scope.named.set(name,h);
+        });
+        rebound.forEach((h,i)=>{
+          add(scope,null,h);
+          for(const [name,v] of ctx.named)if(v===carried[i])scope.named.set(name,h);
+        });
+        ih.forEach((h,i)=>add(scope,(!byTerm&&aliases[i])||(ih.length===1?'ih':'ih'+(i+1)),h));
+        try{
+          if(!data)return solve(target,reasons(automatic,scope),scope);
+          return finish(target,scope,data.e.body,data.e.by);
+        }catch(e){e.message='Branch '+n+' → '+e.message;throw e;}
+      },carried);
+      need(!byName.size,'Unknown branches '+[...byName.keys()].join(', '));
+      return K.use(result,ys,extra.concat(byTerm?actual.map(t=>refl(t)):[]));
+    }
+    function absurd(s,g,ctx){
+      const [a,b]=pair(s,' by ');
+      const contradiction=b===undefined?ctx.named.get(a):solve(readAtom(a,ctx.vars,env),reasons(b,ctx),ctx);
+      need(contradiction,'Missing contradictory equation');
+      // A context taking the two sides to arbitrary u and v proves u = v
+      // by congruence. The resulting equality can also transport a relation.
+      const separate=(x,y,evidence=contradiction,depth=0)=>{
+        budget(depth<=10,'Separation depth');
+        const [a,b]=sides(evidence);
+        for(let k=1;k<=14;k++) {
+          const vs=Array.from({length:k},(_,i)=>fresh('u'+i));
+          const e=fresh('arg'),head=apply(e,vs);
+          const l=attempt(()=>cv.whnf(apply(a,vs),cv.purse(5000))),r=attempt(()=>cv.whnf(apply(b,vs),cv.purse(5000)));
+          if(!l||!r)continue;
+          const u=spine(l),v=spine(r);
+          if(!vs.includes(u.h)||!vs.includes(v.h))continue;
+          if(u.h===v.h){
+            if(u.xs.length!==v.xs.length)continue;
+            for(let j=0;j<u.xs.length;j++){
+              if(maybe(u.xs[j],v.xs[j]))continue;
+              let proj=I(u.xs.length-1-j);
+              for(let f=0;f<u.xs.length;f++)proj=L(proj);
+              let p=evidence;
+              for(const z of vs)p=application(p,refl(z===u.h?proj:L(I(0))));
+              const result=attempt(()=>separate(x,y,p,depth+1));
+              if(result)return result;
+            }
+            break;
+          }
+          const choices=vs.map(z=>{
+            let t=z===u.h?x:y;
+            for(let i=0;i<(z===u.h?u:v).xs.length;i++)t=L(t);
+            return t;
+          });
+          const fn=L(close(e,replace(head,new Map(vs.map((z,i)=>[z,choices[i]])))));
+          const proof=application(refl(fn),evidence);
+          if(attempt(()=>K.check(proof,eq(x,y))))return proof;
+        }
+        throw new Reject('No separating context found');
+      };
+      if(g.r==='=')return separate(...g.xs);
+      function inhabit(r,seen=new Set()){
+        const local=ctx.available.find(p=>p.clause.g.r===r&&!p.clause.ps.length&&!p.clause.vs.length);
+        if(local)return local;
+        need(!seen.has(r),'No inhabitant yet');
+        const rel=env.rels.get(r);
+        for(const entry of [...rel.rules,...(env.auto.get(r)||[])]){
+          const q=attempt(()=>{
+            const p=entry.p,c=p.clause,m=new Map();
+            for(const g of c.ps){
+              if(g.r==='='||!g.xs.some(t=>c.vs.some(v=>!m.has(v)&&occurs(v,t))))continue;
+              const h=goal(inhabit(g.r,new Set([...seen,r])));
+              need(g.xs.every((t,i)=>match(t,h.xs[i],c.vs,m)),'Cannot instantiate witness');
+            }
+            for(const v of c.vs)if(!m.has(v))m.set(v,L(I(0)));
+            return instantiate(by(p),m,ctx,12);
+          });
+          if(q)return q;
+        }
+        throw new Reject('Cannot produce evidence for '+r);
+      }
+      const h=inhabit(g.r);
+      return K.rewrite(h,g.xs.map((x,i)=>separate(goal(h).xs[i],x)));
+    }
+    // Proof commands are parsed first. No unconsumed suffix can be ignored.
+    function commands(lines,cursor,inside=false){
+      const a=[];
+      while(cursor.i<lines.length){
+        const text=lines[cursor.i];
+        if(text==='qed'||(inside&&text.startsWith('case ')))break;
+        cursor.i++;
+        const [kind,...tail]=words(text),raw=tail.join(' ');
+        if(kind==='induction'||kind==='cases'){
+          const branches=[];
+          const first=lines[cursor.i]?.split(' ')[1]?.split('.')[0];
+          const count=env.rels.get(first)?.rules.length||0;
+          while(branches.length<count && cursor.i<lines.length && lines[cursor.i].startsWith('case ')){
+            const line=lines[cursor.i++].slice(5);
+            const [head,by]=pair(line,' by ');
+            const body=by===undefined?commands(lines,cursor,true):[];
+            branches.push({kind:'case',head,by,body});
+          }
+          a.push({kind,raw:text,branches});
+        }else if(kind==='have'){
+          const [head,by]=pair(raw,' by ');
+          const body=by===undefined?proofBlock(lines,cursor):[];
+          a.push({kind,head,by,body});
+        }else if(kind==='='){
+          const [to,by]=pair(raw,' by ');
+          a.push({kind,to,by});
+        }else{
+          need(['by','absurd','show'].includes(kind)&&raw,'Unknown proof command '+text);
+          a.push({kind,raw});
+        }
+      }
+      return a;
+    }
+    function proofBlock(lines,cursor){
+      const a=commands(lines,cursor);
+      need(lines[cursor.i++]==='qed','Missing qed');
+      return a;
+    }
+    function finish(g,ctx,body,just){
+      if(just!==undefined){
+        need(just&&!body.length,'Invalid by command');
+        if(just.startsWith('absurd '))return absurd(just.slice(7),g,ctx);
+        if(/^(?:induction|cases) /.test(just)){
+          const [what,reasons]=pair(just,' using ');
+          return induction(what,g,ctx,[],reasons??'');
+        }
+        return solve(g,reasons(just,ctx),ctx);
+      }
+      let chain=null,answer=null;
+      for(const cmd of body){
+        need(!answer,'Unexpected command after proof of goal');
+        if(cmd.kind==='have'){
+          const st=statement(cmd.head,ctx.vars,env);
+          const q=prove(st,ctx,cmd.body,cmd.by);
+          add(ctx,st.n,q);
+        }else if(cmd.kind==='show'){
+          const h=readAtom(cmd.raw,ctx.vars,env);
+          need(matchAtom(g,h),'show does not match goal');
+          g=h;
+        }else if(cmd.kind==='='){
+          need(g.r==='=','Equality chain for a relation');
+          const from=chain?sides(chain)[1]:g.xs[0],to=readTerm(cmd.to,ctx.vars,env);
+          const q=solve(eq(from,to),reasons(cmd.by,ctx),ctx);
+          chain=chain?trans(chain,q):q;
+        }else{
+          need(!chain,'Unfinished equality chain');
+          if(cmd.kind==='by')answer=finish(g,ctx,[],cmd.raw);
+          else if(cmd.kind==='absurd')answer=absurd(cmd.raw,g,ctx);
+          else answer=induction(cmd.raw,g,ctx,cmd.branches);
+        }
+      }
+      if(!answer&&!chain)return solve(g,[],ctx);
+      return K.check(answer||chain,g);
+    }
+    function prove(st,outer,body,by){
+      const scope=child(outer);
+      scope.vars=st.vars;
+      const hyps=st.c.ps.map((g,i)=>{
+        const h=K.hyp(plain(g));
+        add(scope,st.labels[i],h.p);
+        return h.token;
+      });
+      const result=finish(st.c.g,scope,body,by);
+      return K.gen(st.c.vs,hyps,result,st.c.g);
+    }
+    function theorem(st,lines,cursor,by) {
+      const body=by===undefined?proofBlock(lines,cursor):[];
+      const ctx={vars:new Map(),available:[],named:new Map(),path:new Set(),budget:{n:0}};
+      const p=prove(st,ctx,body,by);
+      need(p.open.size===0,'Undischarged hypothesis');
+      return p;
+    }
+    return {theorem,by};
+  }
+
+
+  function verify(text,moduleName,localParent=new Map()){
+    const {lines,skipped}=clean(text);
+    const env={defs:new Map(),rels:new Map(),facts:new Map(),auto:new Map(),rings:[]};
+    const cv=conversion(env),K=kernel(env,cv),logic=tactics(env,cv,K);
+    const local=new Map(localParent), events=new Set(),declared=new Set();
+    const ownDecls={params:[],relparams:[],assumes:[]},theorems=[],definitions=[],rules=[],declarations=[];
+    const cursor={i:0};
+    let current='',title='';
+    function reserve(n) {need(!declared.has(n),'Name in use '+n);declared.add(n);}
+    function emit(event,imported=false) {
+      if(events.has(event))return;
+      const {type,n,p,value}=event;
+      if(n)reserve(n);
+      if(type==='def'){
+        env.defs.set(n,{...value,order:env.defs.size+1});
+      }else if(type==='rel'){
+        env.rels.set(n,{...value,rules:[],closed:imported});
+      }else if(type==='fact'){
+        K.authentic(p);need(!p.open.size,'Open imported proof');
+        env.facts.set(n,p);
+        if(event.rule&&imported)env.rels.get(p.clause.g.r).rules.push({n,p});
+      }else if(type==='auto'){
+        const r=p.clause.g.r;
+        if(!env.auto.has(r))env.auto.set(r,[]);
+        env.auto.get(r).push({...logic.by(p,value),auto:true});
+      }else if(type==='ring'){
+        env.rings.push(value);
+      }else throw new Reject('Invalid event');
+      events.add(event);
+    }
+    function readItem(s){
+      const [kind,...tail]=words(s);
+      const rest=tail.join(' ');
+      if(kind==='use') {
+        const ns=rest.split(/[,\s]+/).filter(Boolean);
+        need(ns.length,'No module selected');
+        for(const n of ns) {
+          identifier(n,true);
+          const other=local.get(n)||load(n);
+          for(const e of other.events)emit(e,true);
+        }
+      }else if(kind==='module'){
+        const n=identifier(rest,true);
+        need(!local.has(n),'Duplicate module '+n);
+        const start=cursor.i;
+        let nesting=1;
+        for(;cursor.i<lines.length;cursor.i++){
+          if(lines[cursor.i].startsWith('module '))nesting++;
+          if(lines[cursor.i]==='endmodule'&&!--nesting)break;
+        }
+        need(nesting===0,'Missing endmodule');
+        const content=lines.slice(start,cursor.i++).join(';');
+        local.set(n,verify(content,moduleName+'.'+n,local));
+      }else if(kind==='param'){
+        need(tail.length,'Missing parameter');
+        for(const t of tail) {
+          const n=identifier(t);
+          emit({type:'def',n,value:{body:null,expansion:null}});ownDecls.params.push(n);
+        }
+      }else if(kind==='rel'||kind==='relparam'){
+        const n=identifier(tail[0]);
+        need(tail.length===2 && /^[1-9]\d*$/.test(tail[1])&&Number.isSafeInteger(+tail[1]),'Invalid relation arity');
+        const abstract=kind==='relparam';
+        emit({type:'rel',n,value:{arity:+tail[1],abstract}});
+        if(abstract)ownDecls.relparams.push(n);
+      }else if(kind==='theorem'||kind==='assume'||kind==='rule'){
+        const [head,just]=pair(rest,' by ');
+        need(kind==='theorem'||just===undefined,'Unexpected justification');
+        const st=statement(head,new Map(),env),n=st.n;
+        need(!declared.has(n),'Name in use '+n);
+        let p;
+        if(kind==='theorem') {
+          title=n;watch=typeof process!=='undefined'&&process.env.TRACE&&(process.env.TRACE==='1'||process.env.TRACE===n);
+          if(apps.size+lams.size>110000){cv.clear();apps.clear();lams.clear();}
+          p=logic.theorem(st,lines,cursor,just);
+          theorems.push(n);
+          const row={name:n,statement:head,clause:showClause(p.clause),assumptions:[...p.deps].sort()};
+          declarations.push(row);
+          if(options.observe)options.observe(moduleName,row,theorems.length);
+        }else if(kind==='assume'){p=K.axiom(n,st.c);ownDecls.assumes.push(n);}
+        else {p=K.rule(n,st.c);rules.push(n);}
+        emit({type:'fact',n,p,rule:kind==='rule'});
+        if(kind!=='rule' && st.c.g.r!=='=' && (st.c.g.xs.some(t=>root(t).tag==='c')||
+            st.c.ps.every(h=>h.r!=='='&&h.r!==st.c.g.r)&&st.c.vs.every(v=>mentions(v,st.c.g))))
+          emit({type:'auto',p,value:n});
+      }else if(kind==='auto'){
+        need(tail.length,'Missing fact');
+        for(const n of tail){
+          const p=env.facts.get(n);
+          need(p,'Unknown automatic fact '+n);
+          emit({type:'auto',p,value:n});
+        }
+      }else if(kind==='ring'||kind==='cring'){
+        const [prefix,add,mul,...args]=tail;
+        const neg=kind==='cring'?args.shift():null;
+        const [zero,one,succ]=args;
+        need(args.length===2||args.length===3,'Invalid operation registration');
+        need(env.facts.has(prefix+'.same'),'Missing comparison theorem');
+        for(const n of tail.slice(1))need(env.defs.has(n),'Unknown operation '+n);
+        emit({type:'ring',value:{prefix,add,mul,neg,zero,one,succ}});
+      }else if(tail[0]==='=' && tail.length>=2) {
+        const n=identifier(kind);
+        const body=readTerm(tail.slice(1).join(' '),new Map(),env);
+        let expansion=body;
+        if(body.tag==='a'&&body.a.tag==='c'&&env.defs.get(body.a.a)?.body&&same(env.defs.get(body.a.a).body,fixed))
+          expansion=A(body.b,C(n));
+        emit({type:'def',n,value:{body,expansion}});
+        definitions.push(n);
+      }else throw new Reject('Unrecognized statement '+s);
+    }
+    try {
+      while(cursor.i<lines.length){
+        current=lines[cursor.i++];title='';
+        readItem(current);
+      }
+    }catch(e){
+      if(!e.where)e.where={moduleName,title,statement:current,checked:theorems.length,cursor:cursor.i};
+      e.message=moduleName+' #'+theorems.length+' '+(title||current.slice(0,90))+' → '+e.message;
+      throw e;
+    }
+    const meta={name:moduleName,skipped,theorems,definitions,rules,ownDecls,declarations};
+    return {events,env,cv,K,meta};
+  }
+  function load(n) {
+    if(ready.has(n))return ready.get(n);
+    need(library.has(n),'Unknown module '+n);
+    need(!active.has(n),'Circular module '+n);
+    active.add(n);
+    try {
+      const result=verify(library.get(n),n);
+      ready.set(n,{events:result.events,meta:result.meta});
+      if(options.completed)options.completed(structuredClone(result.meta));
+      return ready.get(n);
+    }finally{active.delete(n);}
+  }
+  // Return detached views only. No host object returned by these functions
+  // is accepted by the kernel as evidence or as an import.
+  function ensureModule(n){return {meta:structuredClone(load(identifier(n,true)).meta)};}
+  function makeVerifier(){
+    let consumed=false;
+    const view={check(text){
+      need(!consumed,'This verifier has already consumed a block');consumed=true;
+      const result=verify(text,'input'),{meta,env}=result;
+      Object.assign(view,structuredClone(meta));
+      const records=new WeakMap(),descriptions=new WeakMap();
+      const facts={get(n){
+        const p=env.facts.get(n);if(!p)return undefined;
+        const handle={clause:{}};
+        descriptions.set(handle.clause,showClause(p.clause));
+        records.set(handle,[...p.deps].sort());
+        return handle;
+      },has:n=>env.facts.has(n)};
+      // Candidate reader only. Never exposes a term or manufactures a proof.
+      view.readValue=(source,kind,max=200000)=>{
+        const {cv}=result,pool=cv.purse(max);
+        const zero=fresh('_zero'),next=fresh('_next'),tag=fresh('_pair');
+        const head=(t,...xs)=>spine(cv.front(apply(t,xs),pool));
+        function split(t,n=1) {
+          const r=head(t,zero,next);
+          if(r.h===zero&&!r.xs.length)return null;
+          need(r.h===next&&r.xs.length===n,'Unrecognized constructor');
+          return r.xs;
+        }
+        function natural(t){
+          for(let i=0;i<=10000;i++){
+            const z=split(t);
+            if(!z)return i;
+            t=z[0];
+          }
+          throw new Limit('Numeral output limit');
+        }
+        function sequence(t,read){
+          const items=[];
+          for(let i=0;i<=10;i++){
+            const z=split(t,2);
+            if(!z)return items;
+            items.push(read(z[0]));t=z[1];
+          }
+          throw new Limit('List output limit');
+        }
+        function pair(t){
+          const r=head(t,tag);
+          need(r.h===tag&&r.xs.length===2,'Unrecognized pair');
+          return r.xs;
+        }
+        function integer(t) {
+          const [s,n]=pair(t);
+          const neg=split(s,0);
+          return (neg?-1:1)*natural(n);
+        }
+        const optional=(t,decode)=>{const z=split(t);return z?decode(z[0]):null;};
+        const t=readTerm(source,new Map(),env);
+        switch(kind){
+          case 'Nat':return natural(t);
+          case 'OptNat':return optional(t,natural);
+          case 'Indices':return sequence(t,natural);
+          case 'OptMatrix':return optional(t,m=>sequence(m,v=>sequence(v,q=>pair(q).map(integer))));
+          default:throw new Reject('Unknown display type');
+        }
+      };
+      view.kernel={facts,usesOf(p){need(records.has(p),'Not a proof view');return [...records.get(p)];}};
+      view.showClause=c=>{need(descriptions.has(c),'Not a clause view');return descriptions.get(c);};
+      return structuredClone(meta);
+    }};
+    return view;
+  }
+  return Object.freeze({makeVerifier,ensureModule,statistics:()=>({...stats,allocated:serial})});
+};
+</script>
+<script id="input-aids">
+/* Independent input aids. All values here are proposals until a new verifier
+   has checked a proof of every displayed equation on the original input. */
+'use strict';
+globalThis.InputAids=(()=>{
+  const fail=(code,message)=>{throw Object.assign(new Error(message),{code});};
+  const bound=(ok,name)=>{if(!ok)fail('limit','Shortcut limit: '+name);};
+  const abs=a=>a<0n?-a:a;
+  const one=()=>new Map([[0,1n]]);
+  const key=(e,h)=>32*h+e;
+  const degrees=k=>[k%32,k>>5];
+  const list=(cons,nil,items)=>items.reduceRight((s,x)=>'('+cons+' '+x+' '+s+')',nil);
+  function natural(n){
+    n=Number(n);bound(Number.isInteger(n)&&n>=0&&n<=10000,'natural number');
+    if(n<=9)return 'N'+n;
+    const q='(NMul N10 '+natural(Math.floor(n/10))+')';
+    return n%10?'(NAdd '+q+' N'+n%10+')':q;
+  }
+  const integer=n=>'(I '+(n<0?'Neg':'Pos')+' '+natural(abs(n))+')';
+  const rat=(p,q=1n)=>'(Q '+integer(p)+' '+integer(q)+')';
+  function encode(poly){
+    const rows=[];
+    const coefficient=n=>n<0n?rat(n):'(QOfN '+natural(n)+')';
+    for(const [key,v] of poly){
+      const [e,h]=degrees(key);
+      while(rows.length<=h)rows.push([]);
+      while(rows[h].length<e)rows[h].push(coefficient(0n));
+      rows[h][e]=coefficient(v);
+    }
+    return list('BiC','BiNil',rows.map(row=>list('QC','QN',row)));
+  }
+  const candidate=x=>'(KPair '+encode(x.p)+' '+encode(x.q)+')';
+  function pretty(poly){
+    if(!poly.size)return '0';
+    return [...poly].sort(([x],[y])=>x-y).map(([k,v],i)=>{
+      const [e,h]=degrees(k);
+      const power=(x,n)=>n?x+(n===1?'':'^'+n):'';
+      return (v<0n?i?' − ':'−':i?' + ':'')+(k&&abs(v)===1n?'':String(abs(v)))+power('ε',e)+power('η',h);
+    }).join('');
+  }
+  function reduce(x){
+    if(!x.p.size)return {...x,q:one()};
+    // Clear content and common monomial factors before trying an exact
+    // division in Z[ε,η]. The original operation tree never changes.
+    const common=new Map([...x.p,...x.q]);
+    const gcd=(a,b)=>b?gcd(b,a%b):abs(a);
+    let g=[...x.p.values(),...x.q.values()].reduce(gcd,0n);
+    if(x.q.get(Math.min(...x.q.keys()))<0n)g=-g;
+    const pairs=[...common.keys()].map(degrees);
+    const factor=key(Math.min(...pairs.map(u=>u[0])),Math.min(...pairs.map(u=>u[1])));
+    const part=a=>new Map([...a].map(([i,c])=>[i-factor,c/g]));
+    const p=part(x.p),q=part(x.q);
+    const fallback={...x,p,q};
+    if(q.size===1&&q.get(0)===1n)return fallback;
+    const rest=new Map(p),ans=new Map();
+    const b=Math.max(...q.keys()),[u,v]=degrees(b);let work=0;
+    while(rest.size) {
+      const a=Math.max(...rest.keys()),[i,j]=degrees(a);
+      if(i<u||j<v||rest.get(a)%q.get(b)!==0n)return fallback;
+      const term=rest.get(a)/q.get(b);
+      if(abs(term)>10000n||ans.size>=80)return fallback;
+      ans.set(a-b,term);
+      for(const [z,c] of q) {
+        const [r,s]=degrees(z);
+        if(++work>12000||r+i-u>24||s+j-v>24)return fallback;
+        const d=z+a-b,next=(rest.get(d)??0n)-term*c;
+        if(abs(next)>1000000n||rest.size>80)return fallback;
+        if(next)rest.set(d,next);else rest.delete(d);
+      }
+    }
+    return {...x,p:ans,q:one()};
+  }
+  function display(x) {
+    if(!x.p.size)return '0';
+    const gcd=(a,b)=>b?gcd(b,a%b):abs(a);
+    let d=[...x.p.values(),...x.q.values()].reduce(gcd,0n);
+    if(x.q.get(Math.min(...x.q.keys()))<0n)d=-d;
+    const div=a=>pretty(new Map([...a].map(([i,v])=>[i,v/d])));
+    const p=div(x.p),q=div(x.q);
+    // A printed product in the denominator must stay grouped under
+    // left-associative multiplication and division, even in a monomial.
+    const group=!/^(?:\d+|[εη](?:\^\d+)?)$/.test(q);
+    return p===q?'1':q==='1'?p:(x.p.size>1?'('+p+')':p)+'/'+(group?'('+q+')':q);
+  }
+
+  function expression(source) {
+    bound(source.length<=200,'input characters');
+    const powers='⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const s=source.toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,x=>'^'+[...x].map(v=>powers.indexOf(v)).join(''))
+      .replace(/[εϵ]|epsilon|eps/g,'ε').replace(/eta/g,'η').replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/');
+    const ts=s.match(/\d+|[^\s]/gu)||[];
+    bound(ts.length<=84,'token count');
+    let i=0,updates=0;
+    const peek=()=>ts[i],take=()=>ts[i++];
+    const number=x=>x&&/^\d+$/.test(x);
+    const syntax=()=>fail('syntax','Unexpected token '+String(ts[i]??'(end)')+' at position '+(i+1));
+    const define=(term,p=undefined,q=one())=>({term,p,q,defined:!!p&&!!q.size});
+    function plus(poly,k,c){
+      const v=(poly.get(k)||0n)+c;
+      if(v)poly.set(k,v);else poly.delete(k);
+      bound(++updates<=12000&&poly.size<=80&&abs(v)<=1000000n,'polynomial size');
+    }
+    function times(p,q){
+      const z=new Map();
+      for(const [a,x] of p)for(const [b,y] of q) {
+        const [e,h]=degrees(a),[f,j]=degrees(b);
+        bound(e+f<=24&&h+j<=24,'individual degrees');
+        plus(z,a+b,x*y);
+      }
+      return z;
+    }
+    function combine(a,op,b) {
+      const operator={'+':'KAdd','-':'KSub','*':'KMul','/':'KDiv'}[op];
+      let result='('+operator+' x y)';
+      if(op!=='/')result='(PhiSome '+result+')';
+      const term='(KBind '+a.term+' (λx.KBind '+b.term+' (λy.'+result+')))';
+      if(!a.defined||!b.defined||op==='/'&&!b.p.size)return define(term);
+      if(op==='*')return define(term,times(a.p,b.p),times(a.q,b.q));
+      if(op==='/')return define(term,times(a.p,b.q),times(a.q,b.p));
+      const p=times(a.p,b.q);
+      for(const [k,v] of times(b.p,a.q))plus(p,k,op==='+'?v:-v);
+      return define(term,p,times(a.q,b.q));
+    }
+    function atom(){
+      const t=peek();let a;
+      if(number(t)){
+        const n=BigInt(take());
+        a=define('(PhiSome (KOfQ (QOfN '+natural(n)+')))',n?new Map([[0,n]]):new Map());
+      }else if(t==='ε'||t==='η'){
+        take();a=define('(PhiSome '+(t==='ε'?'KEps':'KEta')+')',new Map([[t==='ε'?1:32,1n]]));
+      }else if(t==='('){
+        take();a=sum();if(peek()!==')')syntax();take();
+      }else syntax();
+      if(peek()==='^'){
+        take();if(!number(peek()))syntax();const n=Number(take());
+        bound(n<=12,'exponent');
+        const term='(KBind '+a.term+' (λx.PhiSome (KPow x '+natural(n)+')))';
+        if(!a.defined)return define(term);
+        let p=one(),q=one();
+        for(let j=0;j<n;j++){p=times(p,a.p);q=times(q,a.q);}
+        a=define(term,p,q);
+      }
+      return a;
+    }
+    function signed(){
+      if(peek()==='+'){take();return signed();}
+      if(peek()!=='-')return atom();
+      take();const a=signed();
+      return define('(KBind '+a.term+' (λx.PhiSome (KNeg x)))',
+        a.defined?new Map([...a.p].map(([k,v])=>[k,-v])):undefined,a.q);
+    }
+    function product(){
+      let a=signed();
+      while(['*','/','ε','η','('].includes(peek()))a=combine(a,peek()==='*'||peek()==='/'?take():'*',signed());
+      return a;
+    }
+    function sum(){let a=product();while(['+','-'].includes(peek()))a=combine(a,take(),product());return a;}
+    const a=sum();if(peek()!==undefined)syntax();return a;
+  }
+  function check(lines,sources) {
+    const program=lines.join('\n');
+    const v=createProofSuite(sources).makeVerifier(),r=v.check(program);
+    if(r.skipped||Object.values(v.ownDecls).some(ns=>ns.length)||r.theorems.length!==lines.filter(x=>x.startsWith('theorem ')).length||
+       r.definitions.length!==lines.filter(x=>/^[A-Z]\w* = /.test(x)).length||r.declarations.some(q=>q.assumptions.length))
+      fail('verification','Unexpected declaration or dependency in the generated proof');
+    return {verified:true,program,theorems:v.theorems};
+  }
+  const assert=(name,t,result='N0')=>'theorem '+name+' : '+t+' = '+result+' by compute;';
+  function arithmetic(source,sources){
+    const raw=expression(source),a=raw.defined?reduce(raw):raw,lines=['use S1.Ch19;','MixedTerm = '+a.term+';'];
+    if(!a.defined)lines.push(assert('mixed.undefined','MixedTerm','PhiNone'));
+    else lines.push('MixedAnswer = '+candidate(a)+';',
+      assert('mixed.formed','KOk MixedAnswer'),
+      assert('mixed.value','KBind MixedTerm (λz.PhiSome (NAdd (KOk z) (KEqv z MixedAnswer)))','PhiSome N0'));
+    return {defined:a.defined,value:a.defined?display(a):null,...check(lines,sources)};
+  }
+  function matrix(source,sources) {
+    const grid=source.trim().split(/\r\n?|\n/).map(s=>s.split(/[,，、]/).map(c=>c.trim()));
+    const m=grid.length,n=grid[0].length;
+    if(m>3||n>3||grid.some(row=>row.length!==n||row.some(cell=>!cell)))fail('shape','Expected a rectangular matrix of at most three rows and three columns');
+    const lines=['use S1.Ch35;'],rows=[],dims=natural(m)+' '+natural(n)+' MatrixData';
+    const vec=items=>list('MxCons','MxNil',items);
+    for(let i=0;i<m;i++){
+      const row=[];
+      for(let j=0;j<n;j++){
+        const a=expression(grid[i][j]),id=''+(i+1)+(j+1),name='Entry'+id;
+        if(!a.defined){
+          lines.push(assert('entry.undefined'+id,a.term,'PhiNone'));
+          return {undefinedEntry:[i+1,j+1],...check(lines,sources)};
+        }
+        lines.push('Cell'+id+' = '+a.term+';',name+' = Cell'+id+' KZero (λv.v);',
+          assert('entry.some'+id,'Cell'+id,'PhiSome '+name),
+          assert('entry.formed'+id,'KOk '+name));
+        row.push(name);
+      }
+      rows.push(vec(row));
+    }
+    lines.push('MatrixData = '+vec(rows)+';',assert('matrix.shape','MxShape '+dims));
+    const probe=createProofSuite(sources).makeVerifier();
+    probe.check(lines.join('\n'));
+    const read=(term,kind,max=200000)=>probe.readValue(term,kind,max);
+    const rank=read('MxRank '+dims,'Nat',2000000);
+    if(rank>Math.min(m,n))fail('verification','Impossible rank');
+    lines.push(assert('matrix.rank','MxRank '+dims,natural(rank)));
+    const out={rank},optional=[],skipped=[];
+    function option(field,term,kind,encode,transform=x=>x){
+      try{
+        const val=read(term,kind,kind==='OptMatrix'?120000:350000);
+        const line=assert('matrix.'+field,term,encode(val));
+        optional.push({field,value:transform(val),line});
+      }catch(e){if(e.name!=='Error'&&!(e instanceof RangeError))throw e;skipped.push(field);}
+    }
+    option('rankAtZero','MxRankAt '+dims+' N0','OptNat',x=>x===null?'PhiNone':'PhiSome '+natural(x));
+    option('finite','MxFinite MatrixData','Nat',natural,x=>x===0);
+    option('standardPart','MxSt MatrixData','OptMatrix',
+      a=>a===null?'PhiNone':'PhiSome '+vec(a.map(row=>vec(row.map(([p,q])=>rat(BigInt(p),BigInt(q)))))),
+      a=>a===null?null:a.map(row=>row.map(([p,q])=>q===1?String(p):p+'/'+q)));
+    if(optional.some(t=>t.field==='finite'&&t.value))
+      option('standardRank','MxQRank '+natural(m)+' '+natural(n)+' (MxStData MatrixData)','Nat',natural);
+    for(const [key,part] of [['rows','Rows'],['columns','Cols']])
+      option(key,'MxChosen'+part+' '+dims,'Indices',xs=>vec(xs.map(natural)),xs=>xs.map(x=>x+1));
+    for(const [key,fn] of [['start','RankStart'],['witness','WitnessStart'],['first','RankFirst']])
+      option(key,'Mx'+fn+' '+dims,'Nat',natural);
+    function finish(opts){
+      const result=check([...lines,...opts.map(x=>x.line)],sources);
+      for(const t of opts)out[t.field]=t.value;
+      return {...out,skipped,...result};
+    }
+    try{return finish(optional);}
+    catch(e){
+      check(lines,sources);
+      const good=[];
+      for(const o of optional){
+        try{check([...lines,o.line],sources);good.push(o);}
+        catch(f){skipped.push(o.field);}
+      }
+      return finish(good);
+    }
+  }
+  function certifiedFirst(source,sources,observer={}){
+    const base=matrix(source,sources);
+    if(base.undefinedEntry)fail('shape','An entry is undefined in the field');
+    const shape=base.program.match(/MxShape (N\d+) (N\d+) MatrixData/);
+    const spec=shape&&shape[1]===shape[2]&&({N2:['MxCross','Mx.ex.cross.first'],N1:['MxPole','Mx.ex.pole.first']})[shape[1]];
+    if(!spec)fail('shape','The chapter proof applies to the two published examples C and U');
+    const [record,reason]=spec;
+    const lines=base.program.split('\n').filter(x=>!x.startsWith('theorem matrix.first '));
+    const link=assert('matrix.identity','MatrixData',record);
+    check([...lines,link],sources);
+    lines[0]='use B.Ch35;';
+    lines.push(link,'theorem matrix.first : MxRankFirst '+shape[1]+' '+shape[2]+' MatrixData = N1 by matrix.identity, '+reason+';');
+    const program=lines.join('\n'),v=createProofSuite(sources,observer).makeVerifier(),r=v.check(program);
+    if(r.skipped||Object.values(v.ownDecls).some(a=>a.length)||r.theorems.length!==lines.filter(x=>x.startsWith('theorem ')).length||
+       r.definitions.length!==lines.filter(x=>/^[A-Z]\w* = /.test(x)).length||r.declarations.some(q=>q.assumptions.length))fail('verification','Check declarations');
+    if(base.first!==undefined&&base.first!==1)fail('verification','Rank threshold mismatch');
+    return {...base,program,theorems:v.theorems,skipped:base.skipped.filter(x=>x!=='first'),first:1,via:reason};
+  }
+  return Object.freeze({arithmetic,matrix,certifiedFirst});
+})();
+</script>
+<script id="examples">globalThis.bookExamples = [
+  {
+    "id": "plain",
+    "en": "Reduction and bound names",
+    "ja": "簡約と束縛変数",
+    "source": "(λx.λy.x) y;\n(λx.x) a == a;"
+  },
+  {
+    "id": "proof",
+    "en": "A proof with two cases",
+    "ja": "二つの枝をもつ帰納法",
+    "source": "Z = λz.λs.z;\nS = λa.λz.λs.s a;\nY = λf.(λx.f (x x)) (λx.f (x x));\nCopy = Y (λr.λa.a Z (λk.S (r k)));\nrel N 1;\nrule N.Z : N Z;\nrule N.S (a : N) : N (S a);\ntheorem copy (x : N) : Copy x = x;\ninduction x;\ncase N.Z;\ncase N.S k by ih;\nqed;"
+  },
+  {
+    "id": "nat",
+    "en": "Chapter 6 · Addition",
+    "ja": "第6章　加算",
+    "source": "use S1.Ch06;\nNAdd N2 N3 == N5;"
+  },
+  {
+    "id": "comm",
+    "en": "Chapter 7 · Commutativity",
+    "ja": "第7章　加法の可換性",
+    "source": "use S1.Ch08, B.Ch07;\ntheorem demo (a b : Nat) :\n  NAdd a b = NAdd b a by N.add.comm;"
+  },
+  {
+    "id": "B.Ch11",
+    "en": "Chapter 11 · One stage and a subsequence",
+    "ja": "第11章　同じ段と部分列",
+    "source": "use S1.Ch11;\ntheorem step.different : PEq (Phi (G (Q (I Pos N0) (I Pos N1)) (Q (I Pos N1) (I Pos N1)))) (Phi (G (Q (I Pos N0) (I Pos N1)) (Q (I Pos N2) (I Pos N1)))) = N1 by compute;\ntheorem step.subsequence : PRebase (Q (I Pos N1) (I Pos N2)) (Phi (G (Q (I Pos N0) (I Pos N1)) (Q (I Pos N2) (I Pos N1)))) = Phi (G (Q (I Pos N0) (I Pos N1)) (Q (I Pos N1) (I Pos N1))) by compute;\ntheorem step.square : PhiMul (Phi (G (Q (I Pos N0) (I Pos N1)) (Q (I Pos N1) (I Pos N1)))) (Phi (G (Q (I Pos N0) (I Pos N1)) (Q (I Pos N1) (I Pos N1)))) = QC (Q (I Pos N0) (I Pos N1)) (QC (Q (I Pos N0) (I Pos N1)) (QC (Q (I Pos N1) (I Pos N1)) QN)) by compute;"
+  },
+  {
+    "id": "B.Ch12",
+    "en": "Chapter 12 · Denominators",
+    "ja": "第12章　分母の条件",
+    "source": "use S1.Ch12;\ntheorem quotient.pole : PhiDiv (LinQ (Q (I Pos N0) (I Pos N1)) (Q (I Pos N1) (I Pos N1))) (LinQ (Q (I Pos N1) (I Pos N1)) (Q (I Pos N0) (I Pos N1))) = PhiSome (F QLnOne (QC (Q (I Pos N0) (I Pos N1)) (QC (Q (I Pos N1) (I Pos N1)) QN))) by compute;\ntheorem quotient.reject : PhiDiv (LinQ (Q (I Pos N1) (I Pos N1)) (Q (I Pos N0) (I Pos N1))) (LinQ (Q (I Pos N0) (I Pos N1)) (Q (I Pos N0) (I Pos N1))) = PhiNone by compute;"
+  },
+  {
+    "id": "B.Ch19",
+    "en": "Chapter 19 · Repeating decimals and ratios",
+    "ja": "第19章　循環小数と公比",
+    "source": "use S1.Ch19;\ntheorem nine.triple : PScale (Q (I Pos N3) (I Pos N1)) (HBody (HPhi (DcH (Q (I Pos N0) (I Pos N1)) (Q (I Pos N0) (I Pos N1)) N0 (Q (I Pos N3) (I Pos N1)) N1))) = HBody (HPhi (DcH (Q (I Pos N0) (I Pos N1)) (Q (I Pos N0) (I Pos N1)) N0 (Q (I Pos N9) (I Pos N1)) N1)) by compute;\ntheorem nine.shift : PScale (Q (I Pos N10) (I Pos N1)) (PRebase (Q (I Pos N1) (I Pos N10)) (LinQ (Q (I Neg N1) (I Pos N1)) (Q (I Pos N1) (I Pos N1)))) = PAdd (LinQ (Q (I Pos N0) (I Pos N1)) (Q (I Pos N9) (I Pos N1))) (LinQ (Q (I Neg N1) (I Pos N1)) (Q (I Pos N1) (I Pos N1))) by compute;\nDec1 = HPhi (HG QRnZero QRnOne (QTn N1));\nDec2 = HPhi (HG QRnZero QRnOne (QTn N2));\ntheorem rate.same : HPhiAdd Dec1 Dec1 = PhiSome (AtRate (QTn N1) (PAdd (HBody Dec1) (HBody Dec1))) by compute;\ntheorem rate.mixed : HPhiAdd Dec1 Dec2 = PhiNone by compute;"
+  },
+  {
+    "id": "mix",
+    "en": "Chapter 19 · Quotients of two step sizes",
+    "ja": "第19章　二つの刻みの商",
+    "source": "use S1.Ch19;\ntheorem mixed.quotient : KBind (KDiv (KSub (KPow KEps N2) (KPow KEta N2)) (KSub KEps KEta)) (λz.PhiSome (KEqv z (KAdd KEps KEta))) = PhiSome N0 by compute;\ntheorem mixed.zero : KDiv KEps (KSub KEta KEta) = PhiNone by compute;\ntheorem scale.hole : KBind (KDiv KOne (KSub KEps KEta)) (λz.KStage z N0) = PhiNone by compute;\ntheorem scale.value : KBind (KDiv KOne (KSub KEps KEta)) (λz.KStage z N1) = PhiSome (Q (I Pos N5) (I Pos N2)) by compute;\ntheorem scale.ten : KBind (KTen (HPhi (HG QRnOne (QNeg QRnOne) (QTn N1)))) (λz.PhiSome (KEqv z (KSub KOne KEta))) = PhiSome N0 by compute;\ntheorem scale.hundred : KBind (KAtRate N2 (HPhi (HG QRnZero QRnOne (QTn N2)))) (λz.PhiSome (KEqv z (KPow KEta N2))) = PhiSome N0 by compute;"
+  },
+  {
+    "id": "B.Ch20",
+    "en": "Computable comparison bounds",
+    "ja": "Computable comparison bounds",
+    "source": "use S1.Ch20;\ntheorem time.bound : KStart KEps KEta = N4 by compute;\ntheorem time.early : KStageCmp KEps KEta N0 = PhiSome N0 by compute;\ntheorem time.poles : KStageEq (KSwap (KSub KEps KEta)) (KSwap (KSub KEps KEta)) N0 = PhiNone by compute;\ntheorem time.order : KLt KEta KEps = N0 by compute;"
+  },
+  {
+    "id": "general",
+    "en": "Signs, comparisons and φ for all records",
+    "ja": "Signs, comparisons and φ for all records",
+    "source": "use B.Ch20;"
+  },
+  {
+    "id": "det",
+    "en": "Determinant, inverse and a linear system",
+    "ja": "Determinant, inverse and a linear system",
+    "source": "use S1.Ch35;\ntheorem vec.dot : KEqv (MxDot N2 (MxLine KEps KEta) (MxLine KEta KEps)) (KAdd (KMul KEps KEta) (KMul KEps KEta)) = N0 by compute;\ntheorem inv.det : KEqv (MxDet N2 MxSample) KEta = N0 by compute;\ntheorem inv.solve : KBind (MxSolve N2 MxSample (MxLine KZero KEta)) (λv.PhiSome (MxVEq N2 v (MxLine (KNeg KOne) KOne))) = PhiSome N0 by compute;\ntheorem inv.st : MxSt (MxInvData N2 MxSample) = PhiNone by compute;"
+  },
+  {
+    "id": "rank",
+    "en": "Chapter 35 · Three thresholds",
+    "ja": "第35章　三つの開始段",
+    "source": "use S1.Ch35;\nUpper = MxTwo KOne MxGap KZero KOne;\ntheorem rk.value : MxRank N2 N2 MxSample = N2 by compute;\ntheorem rk.st : MxQRank N2 N2 (MxStData MxSample) = N1 by compute;\ntheorem rk.signs : MxRankStart N2 N2 Upper = N4 by compute;\ntheorem rk.witness : MxWitnessStart N2 N2 Upper = N1 by compute;\ntheorem rk.minimum : MxRankFirst N2 N2 Upper = N0 by compute;"
+  },
+  {
+    "id": "first",
+    "en": "The least permanent rank threshold",
+    "ja": "The least permanent rank threshold",
+    "source": "use B.Ch35;\ntheorem rank.after (m n : Nat) (a : MTable) (t : Nat) (h : NLe (MxRankFirst m n a) t = N0) :\n  MxRankAt m n a t = PhiSome (MxRank m n a) by Mx.first.stage;\ntheorem rank.sharp (m n : Nat) (a : MTable) (k : Nat) (h : MxRankFirst m n a = S k) : MxMatch m n a k = N1\n  by Mx.first.sharp;\ntheorem rank.standard (m n : Nat) (a : MTable) (f : MxFinite a = N0) :\n  NLe (MxQRank m n (MxStData a)) (MxRank m n a) = N0 by Mx.st.rank;\ntheorem rank.delay (k : Nat) : MxRankFirst N1 N1 (MxLate k) = S k by Mx.late.first;\ntheorem rank.cross : MxRankFirst N2 N2 MxCross = N1 by Mx.ex.cross.first;\ntheorem rank.pole : MxRankFirst N1 N1 MxPole = N1 by Mx.ex.pole.first;"
+  }
+];
+</script>
+<script id="work" type="text/plain">'use strict';
+let active=false,stopFlag={aborted:false};
+const send=(kind,values={})=>postMessage({kind,...values});
+function check(condition,message){if(!condition)throw Error(message);}
+async function calculate(input,lib,maxSteps){
+ const L=LambdaCore,parsed=L.readInput(input,lib.sources);
+ const traces=[],failures=[],rows=[];
+ let current=0;
+ const onStep=async s=>{
+   if(s.index%50===0){
+     send('stage1',{current,index:s.index,count:parsed.expressions.length});
+     await new Promise(done=>setTimeout(done,0));
+   }
+ };
+ async function one(source,definitions) {
+   const r=await L.evaluate(source,{maxSteps,definitions,onStep,signal:stopFlag});
+   if(!r.trace){failures.push({source,status:'error',error:r.error});return {source,error:r.error};}
+   const check=L.verifyTrace(r.trace);
+   if(!check.valid)throw Error(check.reason);
+   const index=traces.length;
+   traces.push(r.trace);
+   return {source,index,...check,error:r.error,term:r.term};
+ }
+ for(const e of parsed.expressions){
+   if(stopFlag.aborted)break;
+   current++;
+   const row={source:e.source,kind:e.kind,redefined:e.redefined,results:[]};
+   rows.push(row);
+   if(e.error){row.error=e.error;failures.push({source:e.source,status:'error',error:e.error});continue;}
+   if(e.kind==='expression')row.results.push(await one(e.source,e.definitions));
+   else {
+     const r=await L.checkEquality(e.lhs,e.rhs,{definitions:e.definitions,maxSteps,onStep,signal:stopFlag});
+     for(const [side,t] of [[e.lhs,r.left],[e.rhs,r.right]]){
+       if(!t.trace){
+        failures.push({source:side,status:'error',error:t.error});row.results.push({source:side,error:t.error});continue;
+       }
+       const replay=L.verifyTrace(t.trace);
+       if(!replay.valid)throw Error(replay.reason);
+       row.results.push({source:side,index:traces.length,...replay,error:t.error,term:t.term});
+       traces.push(t.trace);
+     }
+     row.comparison=r.bothNormal?r.same:null;
+   }
+ }
+ return {mode:'terms',definitions:parsed.definitionCount,rows,history:L.bundle(traces,failures),aborted:stopFlag.aborted};
+}
+function progress(){
+ const start=performance.now(),modules=[];
+ let last=start;
+ const observer={
+   completed(q){
+     const now=performance.now();
+     const uses=new Set(q.declarations.flatMap(d=>d.assumptions));
+     const r={name:q.name,ms:Math.round(now-last),definitions:q.definitions.length,theorems:q.theorems.length,assumptions:uses.size,
+       declared:q.ownDecls.assumes.length,conditional:/\.Assm\d*$/.test(q.name)};
+     last=now;
+     modules.push(r);
+     send('module',{r});
+   },
+   observe(module,row,count){
+     if(count===1||count%10===0)send('theorem',{module,name:row.name,count});
+   }
+ };
+ return {modules,observer};
+}
+function batch(lib){
+ const {observer,modules}=progress(),engine=createProofSuite(lib.sources,observer);
+ const records=[];
+ const counts={core:0,conditional:0,definitions:0,assumptions:0,dependencyPairs:0,skipped:0,coreDependencies:0};
+ check(new Set(lib.order).size===lib.order.length,'Duplicate module name in order');
+ check(lib.order.length===Object.keys(lib.sources).length,'Module set is incomplete');
+ for(const name of lib.order){
+   const r=engine.ensureModule(name).meta;
+   const conditional=/\.Assm\d*$/.test(name),stage1=name.startsWith('S1.');
+   check(r.name===name&&!r.skipped,'Incomplete module '+name);
+   const head=lib.sources[name].replace(/(?:\/\/|--).*$/gm,'').split(';').map(s=>s.trim().replace(/\s+/g,' ')).filter(s=>s.startsWith('theorem ')).map(s=>s.slice(8).split(' by ')[0]);
+   check(head.length===r.declarations.length&&r.declarations.every((t,j)=>t.statement===head[j]&&t.name===r.theorems[j]),'Declaration mismatch in '+name);
+   if(!conditional)check(Object.values(r.ownDecls).every(a=>!a.length),'Unexpected declaration in '+name);
+   if(stage1)counts.definitions+=r.definitions.length;
+   counts.assumptions+=r.ownDecls.assumes.length;
+   counts[conditional?'conditional':'core']+=r.theorems.length;
+   for(const t of r.declarations) {
+      counts.dependencyPairs+=t.assumptions.length;
+      if(!conditional)counts.coreDependencies+=t.assumptions.length;
+   }
+   records.push(r);
+ }
+ counts.total=counts.core+counts.conditional;
+ check(!counts.coreDependencies&&lib.order.length===84&&modules.length===84&&counts.core===4526&&counts.conditional===410&&counts.definitions===1006&&counts.assumptions===356,'The checked files do not match the published v1.9.4.5 inventory.');
+ return {mode:'all',modules,records,counts};
+}
+async function handle({mode,input,lib,steps}){
+ if(mode==='stop'){stopFlag.aborted=true;return;}
+ if(active)return;
+ active=true;
+ const time=performance.now();
+ try{
+   globalThis.BOOK_LIBRARY_V810=lib;
+   let data;
+   if(mode==='all')data=batch(lib);
+   else if(mode==='replay'){
+     const history=LambdaCore.readBundle(input);
+     data={mode,history,replay:history.traces.map(t=>LambdaCore.verifyTrace(t))};
+   }else if(mode==='input'){
+     check(input.trim(),'Empty input');
+     if(LambdaCore.route(input)===1)data=await calculate(input,lib,steps);
+     else {
+       const {observer,modules}=progress(),suite=createProofSuite(lib.sources,observer),v=suite.makeVerifier();
+       const record=v.check(input);
+       check(!record.skipped,'Incomplete proof');
+       data={mode:'proof',record,modules};
+       if(!record.theorems.length){
+        const imports=modules.filter(r=>r.theorems>0);
+        data.imports=imports.map(r=>suite.ensureModule(r.name).meta);
+       }
+     }
+   }else {
+     check(['matrix','arithmetic','certifiedFirst'].includes(mode),'Unknown request');
+     const {observer,modules}=progress();
+     const result=InputAids[mode](input,lib.sources,observer);
+     check(result.verified,'Unverified value');
+     data={mode,result,modules};
+   }
+   send('done',{data:{...data,release:LambdaCore.version,elapsed:Math.round(performance.now()-time)}});
+ }catch(e){
+   send('failed',{error:e.message||String(e),where:e.where,limit:e.constructor?.name==='Limit'||e.code==='limit'||e instanceof RangeError});
+ }finally{active=false;}
+}
+self.onmessage=event=>void handle(event.data);
+
+</script>
+<script id="user-interface">(()=>{
+'use strict';
+const by=id=>document.getElementById(id),all=sel=>Array.from(document.querySelectorAll(sel));
+const v=LambdaCore.version;
+const libRaw=globalThis.BOOK_LIBRARY_V810;
+const lib={order:(libRaw?.order||[]).map(x=>x.name),sources:libRaw?.sources||{}};
+const loaded=lib.order.length===84&&libRaw?.bookVersion===v&&libRaw.interpreterVersion===v;
+const language=location.hash==='#en'||location.hash==='#ja'?location.hash.slice(1):(navigator.language.startsWith('ja')?'ja':'en');
+let lang=language;
+const tr=(j,e)=>lang==='ja'?j:e;
+const mExamples=[
+ ['A','1, 1\n1, 1+eta'],['C','1, 1\neta, eps'],['T','1, eps-eta\n0, 1'],['U','(eps-eta)/(eps-eta)'],['L₂','eps-1/3'],['J    ε, η / 3','1, eps\neta, eta/3'],['[1/ε]','1/eps']
+];
+let worker=null,timer=0,historyData=LambdaCore.bundle(),view='mainInput',last=null,stopTerms=false;
+let currentAction='',requestId=0,moduleRows=[],sourceAtStart='';
+const output=by('output'),detail=by('detail');
+function set(el,s){el.textContent=s;return el;}
+function node(tag,text='',cls=''){
+ const n=document.createElement(tag);if(cls)n.className=cls;
+ return set(n,String(text));
+}
+function element(parent,tag,text='',cls=''){const x=node(tag,text,cls);parent.append(x);return x;}
+function fold(parent,title,open=false){const d=element(parent,'details');element(d,'summary',title);d.open=open;return d;}
+function pre(parent,s,cls=''){return element(parent,'pre',s,cls);}
+function fmt(n){return n.toLocaleString('en-US');}
+function duration(ms){return ms<1000?fmt(ms)+' ms':(ms/1000).toFixed(1)+' s';}
+function describe(parent,entries){
+ const dl=element(parent,'dl');
+ for(const [k,x] of entries){element(dl,'dt',k);element(dl,'dd',typeof x==='number'?fmt(x):x);}
+}
+function pick(id,arr){
+ const el=by(id),old=el.value;el.replaceChildren();
+ for(const [key,label]of arr){const op=element(el,'option',label);op.value=key;}
+ if(arr.some(a=>String(a[0])===old))el.value=old;
+}
+function enable(){
+ all('.run').forEach(b=>b.disabled=!!worker||(!loaded&&b.classList.contains('requires')));
+ all('nav button,#loadExample,#matrixLoad,#clear,#useModule,#lang').forEach(b=>b.disabled=!!worker);
+ all('textarea').forEach(e=>e.readOnly=!!worker);
+ by('steps').disabled=!!worker;
+ by('cancel').hidden=!worker;
+ by('exportHistory').disabled=!(historyData.traces.length||historyData.failures.length);
+ all('.libraryOnly').forEach(x=>x.hidden=!loaded);
+}
+function route(){
+ const n=LambdaCore.route(by('input').value);
+ set(by('route'),tr('第'+n+'段','Stage '+n));
+}
+function clearScreen(){
+ last=null;moduleRows=[];
+ output.replaceChildren();detail.replaceChildren();
+ for(const n of ['live','time'])set(by(n),'');
+ by('actions').hidden=by('bar').hidden=true;
+ set(by('status'),tr('実行待ち','Ready'));
+ element(output,'p',{
+  mainInput:tr('入力を計算すると、簡約の記録または検証した定理とその依存仮定がここに表示されます。','Run the input to see the reduction trace or the checked theorems and their assumptions.'),
+  arithmetic:tr('検証後の分数と、検証に使った第2段の入力式を確認できます。','Read the verified fraction and inspect the Stage 2 input used to check it.'),
+  matrix:tr('階数と標準部、三つの開始段を個別に検証します。','Rank, standard part and three agreement thresholds are checked separately.'),
+  book:tr('完了したモジュールの件数と処理時間を順に表示します。','Completed modules, counts and timings will appear here.'),
+  history:tr('保存された証跡の一段ごとに、規則、簡約位置、結果を調べます。','Replay checks the rule, position and result of every step.')
+ }[view],'hint');
+}
+function select(pane){
+ if(worker)return;
+ view=pane;
+ for(const b of all('#switch button'))b.setAttribute('aria-pressed',String(b.dataset.view===pane));
+ for(const p of all('.pane'))p.hidden=p.id!==pane;
+ by('libraryTip').hidden=loaded;
+ clearScreen();
+}
+function save(value,name){
+ const content=JSON.stringify(value,null,2)+'\n';
+ const blob=new Blob([content],{type:'application/json'});
+ const href=URL.createObjectURL(blob);
+ const a=node('a');a.href=href;a.download=name+'-v'+v+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),2000);
+}
+function traceDetails(parent,trace,summary){
+ const det=fold(parent,summary);
+ det.addEventListener('toggle',()=>{
+  if(!det.open||det.dataset.ready)return;
+  det.dataset.ready='1';
+  const a=LambdaCore.verifyTrace(trace);
+  if(!a.valid){pre(det,a.reason);return;}
+  element(det,'p',tr('再検証済み','Replayed')+' · β '+a.beta+' · δ '+a.delta+' · '+a.status,'fine');
+  pre(det,trace.initial);
+  let offset=0;
+  function nextPage(){
+    const end=Math.min(offset+30,trace.steps.length),part=trace.steps.slice(offset,end);
+    pre(det,part.map(t=>t.index+'   '+(t.rule==='delta'?'δ '+t.definition:'β')+'   ['+t.path.join(' ')+']\n→ '+t.after).join('\n\n'));
+    offset=end;
+    if(end<trace.steps.length){
+     const more=element(det,'button',tr('続きの段を表示','Show more steps'));
+     more.onclick=()=>{more.remove();nextPage();};
+    }
+  }
+  if(trace.steps.length)nextPage();
+ },{passive:true});
+}
+function refreshHistory(){
+ const h=historyData;
+ set(by('historySummary'),tr('この画面で保持中の証跡 '+h.traces.length+' 件、開始前のエラー '+h.failures.length+' 件。再読込で消去されます。',h.traces.length+' traces, '+h.failures.length+' errors before reduction. Reloading clears this history.'));
+ const box=by('historyList');box.replaceChildren();
+ for(const [i,t]of h.traces.entries())traceDetails(box,t,(i+1)+'. '+t.source.slice(0,60)+' · '+t.steps.length);
+ for(const f of h.failures)pre(box,f.source+'\n'+f.error);
+ enable();
+}
+function commit(h){
+ const n=LambdaCore.bundle([...historyData.traces,...h.traces],[...historyData.failures,...h.failures]);
+ if(n.traces.length>1000||n.failures.length>1000||new Blob([JSON.stringify(n,null,2)+'\n']).size>20*1024*1024)return false;
+ historyData=n;refreshHistory();return true;
+}
+function modulesTable(parent,rows,open=false){
+ if(!rows.length)return;
+ const d=fold(parent,tr('モジュール別の記録','Module log')+'  ·  '+rows.length,open);
+ const tbl=element(element(d,'div','','table'),'table'),head=element(element(tbl,'thead'),'tr');
+ for(const s of [tr('名前','Name'),tr('定義','Defs'),tr('定理','Thms'),tr('使用仮定','Used'),tr('時間','Time')])element(head,'th',s);
+ const body=element(tbl,'tbody');
+ for(const r of rows){
+  const line=element(body,'tr');
+  for(const s of [r.name,r.definitions,r.theorems,r.assumptions,duration(r.ms)])element(line,'td',s);
+ }
+ element(d,'p',tr('使用仮定は、モジュール内で使用した明示仮定の異なる名前の数です。時間は前の読込完了からの経過です。','Used counts distinct assumption names per module. Times are intervals between module completions.'),'fine');
+}
+function facts(parent,records){
+ const data=records.flatMap(r=>r.declarations.map(t=>({...t,m:r.name})));
+ if(!data.length)return;
+ const d=fold(parent,tr('定理の文と依存仮定','Statements and dependencies')+'  ·  '+fmt(data.length),data.length<=12);
+ const field=element(d,'input','','search');field.type='search';field.placeholder=tr('定理名・式・仮定名で検索','Search names, statements or assumptions');field.setAttribute('aria-label',field.placeholder);field.hidden=data.length<=5;
+ const count=element(d,'div','','fine'),list=element(d,'div','','facts');
+ function filter(){
+  const term=field.value.trim().toLowerCase();
+  list.replaceChildren();
+  const hits=term?data.filter(t=>(t.m+' '+t.statement+' '+t.assumptions.join(' ')).toLowerCase().includes(term)):data;
+  set(count,hits.length+'/'+data.length);
+  let seen=0;
+  function more(){
+   for(const t of hits.slice(seen,seen+30)){
+    const box=element(list,'div','','outputTerm');
+    element(box,'b',(t.m==='input'?'':t.m+' · ')+t.name);pre(box,t.statement);
+    element(box,'p',tr('使用した明示仮定　','Explicit assumptions used · ')+(t.assumptions.length?t.assumptions.join(', '):tr('なし','none')));
+    pre(fold(box,tr('登録された節','Registered clause')),t.clause);
+    seen++;
+   }
+   if(seen<hits.length){
+     const b=element(list,'button',tr('次の定理を表示','Show more theorems'));
+     b.onclick=()=>{b.remove();more();};
+   }
+  }
+  more();
+ }
+ field.oninput=filter;filter();
+}
+function show(data,addHistory=true){
+ output.replaceChildren();detail.replaceChildren();set(by('time'),duration(data.elapsed));set(by('live'),'');
+ const status=s=>set(by('status'),s);
+ const mode=data.mode;
+ last=data;
+ by('copyProof').hidden=!data.result?.program;by('actions').hidden=false;
+ by('bar').hidden=true;
+ const undefinedText=tr('未定義','undefined');
+ if(mode==='terms'){
+  let inconclusive=false,err=false;
+  const label=tr('有効な定義 ','Active definitions · ')+fmt(data.definitions);
+  element(output,'p',label,'fine');
+  for(const [i,row]of data.rows.entries()){
+    const slot=element(output,'div','','outputTerm');
+    element(slot,'span',(i+1)+'. '+row.source,'name');
+    if(row.redefined.length)element(slot,'p',tr('再定義　','Redefined · ')+row.redefined.join(', '),'fine');
+    if(row.error){err=true;pre(slot,row.error);}
+    if(row.kind==='equality'&&!row.error){
+     element(slot,'p',row.comparison==null?tr('等値は未確定','Equality undetermined'):row.comparison?tr('両辺の正規形は一致','The normal forms agree'):tr('正規形が異なります','Different normal forms'),'lead');
+    }
+    for(const r of row.results){
+     if(r.status!=='normal-form')inconclusive=true;
+     if(r.error){err=true;pre(slot,r.error);}
+     if(r.term)pre(slot,r.term,'value');
+     if(r.valid)traceDetails(slot,data.history.traces[r.index],tr('証跡を表示','Inspect trace')+'  ·  '+r.status+'  ·  '+fmt(r.steps));
+    }
+  }
+  status(data.aborted?tr('中断しました','Stopped'):err?tr('入力または簡約にエラーがあります','Input or reduction error'):inconclusive?tr('未確定の式があります','Some expressions are unresolved'):tr('第1段の検査が終了しました','Stage 1 complete'));
+ }else if(mode==='proof'){
+  const t=data.record;
+  status(tr('第2段の検証が完了しました','Stage 2 checked'));
+  describe(output,[[tr('この入力で証明した定理','Local theorems'),t.theorems.length],[tr('入力した明示仮定','Local assumptions'),t.ownDecls.assumes.length],[tr('読み込んだモジュール','Imported modules'),data.modules.length]]);
+  if(t.ownDecls.assumes.length)pre(output,t.ownDecls.assumes.join(', '));
+  facts(detail,[t]);modulesTable(detail,data.modules,data.record.theorems.length===0);
+  if(!t.theorems.length&&data.imports)facts(detail,data.imports);
+ }else if(mode==='all'){
+  const c=data.counts;
+  status(tr('全 '+data.modules.length+' モジュールの検証が完了しました','All '+data.modules.length+' modules checked'));
+  element(output,'span',tr('定理宣言 ','')+fmt(c.total)+tr(' 件',' theorem declarations'),'lead');
+  describe(output,[[tr('本体','Core'),c.core],[tr('条件付き','Conditional'),c.conditional],[tr('第1段の定義','Stage 1 definitions'),c.definitions],[tr('本体が使った明示仮定','Core dependencies'),c.coreDependencies],[tr('明示仮定の宣言','Declared assumptions'),c.assumptions],[tr('定理と依存仮定の組','Dependency pairs'),c.dependencyPairs],[tr('読み飛ばし','Skipped statements'),c.skipped]]);
+  element(output,'p',tr('条件付きの定理では、それぞれの前提の下で結論を検証しました。','Conditional results establish the conclusion under the indicated premises.'),'hint');
+  facts(detail,data.records);modulesTable(detail,data.modules,true);
+ }else if(mode==='replay'){
+  status(tr('すべての証跡の再生に成功しました','All traces replayed'));
+  describe(output,[[tr('証跡','Traces'),data.replay.length],[tr('開始前の失敗記録','Pre-reduction errors'),data.history.failures.length],[tr('再検証した段数','Replayed steps'),data.replay.reduce((n,x)=>n+x.steps,0)]]);
+  for(const [i,a]of data.replay.entries())traceDetails(detail,data.history.traces[i],(i+1)+'. '+a.status+' · '+fmt(a.steps));
+ }else{
+  const a=data.result;
+  status(a.skipped?.length?tr('一部の値が未確定です','Some values remain unresolved'):tr('第2段で検証しました','Verified by Stage 2'));
+  if(mode==='arithmetic'){
+   pre(output,a.defined?a.value:undefinedText,'value');
+  }else if(a.undefinedEntry){
+   element(output,'p',tr('未定義の成分　行・列 ','Undefined entry · row, column ')+a.undefinedEntry.join(', '));
+  }else{
+   const labels={rank:tr('体上の階数','Field rank'),rankAtZero:tr('第 0 段の階数','Rank at stage 0'),finite:tr('全成分が有限','All entries finite'),standardRank:tr('標準部の階数','Standard-part rank'),rows:tr('選んだ行','Selected rows'),columns:tr('選んだ列','Selected columns'),start:tr('全符号の保証段','All signs guaranteed'),witness:tr('階数の保証段','Rank guaranteed'),first:tr('最小の一致開始段','Least agreement stage')};
+   const answers=[];
+   for(const [k,label] of Object.entries(labels)){
+     const x=a[k];
+     let value=Array.isArray(x)?x.join(', ')||'∅':x===undefined?tr('未確定','unresolved'):x===null?undefinedText:typeof x==='boolean'?(x?tr('はい','yes'):tr('いいえ','no')):x;
+     if(k==='standardRank'&&a.finite===false)value=tr('なし','none');
+     answers.push([label,value]);
+   }
+   describe(output,answers);
+   if(a.standardPart){element(output,'b',tr('成分ごとの標準部','Entrywise standard part'));pre(output,a.standardPart.map(r=>'[ '+r.join('   ')+' ]').join('\n'));}
+   if(a.via)element(output,'p',tr('最小段の証明　','Proof of the least stage · ')+a.via,'name');
+   if(a.skipped.length)element(output,'p',tr('計算上限内に確定できなかった項目　','Unresolved within the computation budget · ')+a.skipped.join(', '),'hint');
+  }
+  pre(fold(detail,tr('第2段の入力式　Stage 2 input','Stage 2 input')),a.program);
+  modulesTable(detail,data.modules);
+ }
+ if(data.history&&addHistory&&!commit(data.history))element(output,'p',tr('履歴が上限を超えるため、今回の実行分は履歴に追加しませんでした。','This run would exceed the history limit. The existing history was left unchanged.'));
+ set(by('save'),data.history?tr('今回の証跡を保存','Save these traces'):tr('結果を JSON で保存','Save result JSON'));
+}
+function finish(){
+ if(worker)worker.terminate();worker=null;
+ clearInterval(timer);by('bar').hidden=true;
+ enable();
+}
+function failed(error,info={}){
+ finish();output.replaceChildren();detail.replaceChildren();last=null;
+ by('actions').hidden=true;set(by('live'),'');
+ set(by('status'),info.limit?tr('計算上限のため未確定です','Unresolved at the computation limit'):tr('検査は完了しませんでした','Check did not complete'));
+ pre(output,error);
+ if(info.where?.statement)pre(output,info.where.statement);
+ if(moduleRows.length){element(detail,'p',tr('中断までの記録','Partial log'),'fine');modulesTable(detail,moduleRows);}
+}
+async function start(mode){
+ if(worker)return;
+ let input=mode==='input'?by('input').value:mode==='arithmetic'?by('scalar').value:by('matrixInput').value;
+ let steps=by('steps').valueAsNumber;
+ const ticket=++requestId;
+ if(mode==='replay'){
+  const f=by('traceFile').files[0];if(!f)return failed(tr('ファイルを選んでください。','Choose a file.'));
+  if(f.size>20*1024*1024)return failed(tr('20 MiB を超えています。','File exceeds 20 MiB.'));
+  try{input=await f.text();}catch(e){return failed(e.message);}
+  if(ticket!==requestId)return;
+ }
+ if(mode==='input'&&LambdaCore.route(input)===1&&(!Number.isInteger(steps)||steps<0||steps>100000))return failed(tr('段数に 0〜100,000 の整数を入力してください。','Enter a whole number of steps from 0 to 100,000.'));
+ try{
+  clearScreen();output.replaceChildren();sourceAtStart=input;
+  set(by('status'),tr('検証中','Checking…'));
+  const source=['lambda-core','proof-verifier','input-aids','work'].map(k=>by(k).textContent).join('\n;\n');
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+  const w=worker;
+  let total=0;
+  currentAction=mode;stopTerms=mode==='input'&&LambdaCore.route(input)===1;
+  const startAt=performance.now();
+  timer=setInterval(()=>set(by('time'),duration(Math.round(performance.now()-startAt))),500);
+  enable();by('bar').hidden=false;
+  if(mode==='all')by('bar').value=0;else by('bar').removeAttribute('value');
+  worker.onerror=e=>{if(worker===w)failed(e.message||'Worker failed');};
+  worker.onmessageerror=()=>{if(worker===w)failed('Message failed');};
+  worker.onmessage=e=>{
+   if(worker!==w)return;
+   const s=e.data;
+   if(s.kind==='done'){finish();show(s.data);return;}
+   if(s.kind==='failed'){failed(s.error,s);return;}
+   if(s.kind==='module'){
+    moduleRows.push(s.r);total+=s.r.theorems;
+    if(mode==='all')by('bar').value=moduleRows.length;
+    set(by('status'),tr('検証中　','Checking · ')+moduleRows.length+(mode==='all'?' / 84':'')+tr(' モジュール　',' modules · ')+fmt(total)+tr(' 定理',' theorems'));
+    set(by('live'),s.r.name+' ✓');
+   }else if(s.kind==='theorem')set(by('live'),s.module+' · '+s.name);
+   else if(s.kind==='stage1')set(by('live'),s.current+'/'+s.count+' · '+s.index+tr(' 段',' steps'));
+  };
+  worker.postMessage({mode,input,steps,lib});
+ }catch(e){failed(e.message);}
+}
+function updateModule(){set(by('moduleText'),lib.sources[by('moduleSelect').value]||'');}
+function localize(){
+ document.documentElement.lang=lang;
+ document.title='λ · '+tr('数学の新しい基礎づけ','A New Foundation of Mathematics')+' v'+v;
+ for(const el of all('[data-en]')){
+   el.dataset.ja??=el.textContent;set(el,el.dataset[lang]);
+ }
+ by('guide').hash=lang;
+ set(by('lang'),tr('English','日本語'));
+ set(by('libraryStatus'),loaded?tr('標準ライブラリ　84 モジュール 読込済み','Local library · 84 modules loaded'):tr('標準ライブラリ未読込','No matching local library'));
+ set(by('libraryTip'),tr('標準モジュールを使うには、同じ版の _library.js をこの HTML と同じフォルダに置いて開き直します。単独の式や証明は本体だけで実行できます。','Place the matching _library.js file beside this HTML and reload to use the book modules. Self-contained inputs work without it.'));
+ pick('example',bookExamples.filter(x=>loaded||['plain','proof'].includes(x.id)).map(x=>[x.id,x[lang]]));
+ pick('matrixEx',mExamples.map(([n,t],i)=>[i,n+'    '+t.replace('\n','   /   ')]));
+ pick('moduleSelect',lib.order.map(x=>[x,x]));
+ updateModule();route();refreshHistory();
+ by('libraryTip').hidden=loaded;
+ if(last)show(last,false);else clearScreen();
+}
+function useExample(){by('input').value=bookExamples.find(x=>x.id===by('example').value).source;route();clearScreen();}
+by('lang').onclick=()=>{lang=tr('en','ja');location.hash=lang;localize();};
+for(const b of all('#switch button'))b.onclick=()=>select(b.dataset.view);
+by('input').oninput=()=>{route();if(last)clearScreen();};
+for(const name of ['matrixInput','scalar'])by(name).oninput=()=>{if(last)clearScreen();};
+by('loadExample').onclick=useExample;
+by('moduleSelect').onchange=updateModule;
+by('useModule').onclick=()=>{
+ const x=by('input');x.value='use '+by('moduleSelect').value+';\n'+x.value;route();clearScreen();x.focus();
+};
+by('matrixLoad').onclick=()=>{by('matrixInput').value=mExamples[Number(by('matrixEx').value)][1];clearScreen();};
+for(const el of all('.add'))el.onclick=()=>{
+ if(worker)return;
+ const area=by(el.dataset.field||'input');
+ area.setRangeText(el.dataset.field?el.textContent:'λ',area.selectionStart,area.selectionEnd,'end');
+ area.dispatchEvent(new Event('input'));area.focus();
+};
+for(const [key,mode]of Object.entries({evaluate:'input',verifyAll:'all',calc:'arithmetic',checkMatrix:'matrix',certified:'certifiedFirst',replay:'replay'}))by(key).onclick=()=>void start(mode);
+for(const e of all('textarea'))e.addEventListener('keydown',event=>{
+ if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){
+  event.preventDefault();by(({input:'evaluate',scalar:'calc',matrixInput:'checkMatrix'})[e.id]).click();
+ }
+});
+by('clear').onclick=()=>{historyData=LambdaCore.bundle();refreshHistory();clearScreen();};
+by('cancel').onclick=()=>{
+ if(!worker)return;
+ if(stopTerms){stopTerms=false;worker.postMessage({mode:'stop'});set(by('status'),tr('中断処理中','Stopping…'));return;}
+ finish();clearScreen();set(by('status'),tr('検査を中断しました。完了扱いにはなりません。','Stopped. No completed result was recorded.'));
+};
+by('save').onclick=()=>{if(last)save(last.history||last,last.history?'traces':last.mode);};
+by('exportHistory').onclick=()=>save(historyData,'history');
+by('copyProof').onclick=()=>{
+ const s=last?.result?.program;if(!s)return;
+ select('mainInput');by('input').value=s;route();by('input').focus();
+};
+localize();by('example').value=loaded?'nat':'plain';useExample();
+})();
+</script>
+</body>
+</html>

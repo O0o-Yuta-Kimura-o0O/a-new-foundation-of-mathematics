@@ -1,0 +1,5 @@
+# Preserve the exact bytes used by the verification kits.
+* -text
+*.pdf binary
+*.epub binary
+*.png binary

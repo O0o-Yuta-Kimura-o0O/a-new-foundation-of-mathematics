@@ -1,0 +1,90 @@
+[
+  {
+    "test": "delete induction case",
+    "module": "B.Ch02",
+    "change": [
+      "  case Nat.S bp;",
+      ""
+    ],
+    "checked": "B.Ch02",
+    "rejected": true,
+    "reason": "B.Ch02 after 0 theorem(s), at theorem N.add.in (a : Nat) (b : Nat) : Nat (NAdd a b)\nmissing case of Nat at qed"
+  },
+  {
+    "test": "remove induction hypothesis",
+    "module": "B.Ch02",
+    "change": [
+      "= S k by ih;",
+      "= S k by compute;"
+    ],
+    "checked": "B.Ch02",
+    "rejected": true,
+    "reason": "B.Ch02 after 2 theorem(s), at theorem N.add.zero.l (a : Nat) : NAdd N0 a = a\ncase Nat.S: could not derive (S ((NAdd N0) k)) = (S k) by []"
+  },
+  {
+    "test": "alter claim",
+    "module": "B.Ch02",
+    "change": [
+      "NAdd N0 a = a;",
+      "NAdd N0 a = S a;"
+    ],
+    "checked": "B.Ch02",
+    "rejected": true,
+    "reason": "B.Ch02 after 2 theorem(s), at theorem N.add.zero.l (a : Nat) : NAdd N0 a = S a\ncase Nat.Z: could not derive ((NAdd N0) N0) = (S N0) by []"
+  },
+  {
+    "test": "add a late rule",
+    "module": "B.Ch02",
+    "change": [
+      "theorem N.mul.in",
+      "rule Nat.late (k) : Nat k; theorem N.mul.in"
+    ],
+    "checked": "B.Ch02",
+    "rejected": true,
+    "reason": "B.Ch02 after 1 theorem(s), at rule Nat.late (k) : Nat k\nclosed relation Nat"
+  },
+  {
+    "test": "unknown declaration",
+    "module": "B.Ch02",
+    "change": [
+      "theorem N.add.in",
+      "unknown Proof; theorem N.add.in"
+    ],
+    "checked": "B.Ch02",
+    "rejected": true,
+    "reason": "B.Ch02 after 0 theorem(s), at unknown Proof\nmissing  =  in unknown Proof"
+  },
+  {
+    "test": "break transitive import",
+    "module": "B.Ch02",
+    "change": [
+      "  case Nat.S bp;",
+      ""
+    ],
+    "checked": "B.Ch04",
+    "rejected": true,
+    "reason": "B.Ch04 after 0 theorem(s), at use S1.Ch04, B.Ch03\nB.Ch03 after 0 theorem(s), at use S1.Ch03, B.Ch02\nB.Ch02 after 0 theorem(s), at theorem N.add.in (a : Nat) (b : Nat) : Nat (NAdd a b)\nmissing case of Nat at qed"
+  },
+  {
+    "test": "change imported definition",
+    "module": "S1.Ch02",
+    "change": [
+      "N0 = λk0.λk1.k0",
+      "N0 = λk0.λk1.k1"
+    ],
+    "checked": "B.Ch02",
+    "rejected": true,
+    "reason": "B.Ch02 after 0 theorem(s), at theorem N.add.in (a : Nat) (b : Nat) : Nat (NAdd a b)\ncase Nat.Z: could not derive Nat ((NAdd a) N0) by []"
+  },
+  {
+    "test": "unlicensed use of a premise",
+    "module": "B.Ch02.Assm",
+    "change": [
+      " (h : N1 = N0)",
+      ""
+    ],
+    "checked": "B.Ch02.Assm",
+    "rejected": true,
+    "reason": "B.Ch02.Assm after 0 theorem(s), at theorem Lw.bot.any (x y : Xt) : x = y\nunknown name h"
+  }
+]

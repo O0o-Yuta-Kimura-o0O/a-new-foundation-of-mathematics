@@ -1,0 +1,25 @@
+{
+  "renamedModules": 84,
+  "renamedTheoremDeclarations": 4920,
+  "distinctReplacements": 4905,
+  "retainedRingInterfaces": [
+    "CBiPn.same",
+    "CCRn.same",
+    "CESr.same",
+    "CFNn.same",
+    "CQLn.same",
+    "CQRn.same",
+    "CTRn.same",
+    "RN.same",
+    "RZ.same",
+    "SBiPn.same",
+    "SCRn.same",
+    "SESr.same",
+    "SFNn.same",
+    "SQLn.same",
+    "SQRn.same",
+    "STRn.same"
+  ],
+  "verified": 4936,
+  "identicalAfterRestoringNames": true
+}

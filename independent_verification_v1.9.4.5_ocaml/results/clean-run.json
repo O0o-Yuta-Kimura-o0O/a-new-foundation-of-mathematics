@@ -1,0 +1,26 @@
+{
+  "command": "sh ./再検証.command",
+  "freshBuild": true,
+  "distributionInputs": [
+    "lambda_interpreter_v1.9.4.5_library.js",
+    "lambda_interpreter_v1.9.4.5_spec_en.md",
+    "lambda_interpreter_v1.9.4.5_spec_ja.md",
+    "lambda_interpreter_v1.9.4.5_tests.json"
+  ],
+  "checkedTheorems": 4936,
+  "comparedAfterRun": true,
+  "identicalFilesSHA256": {
+    "checked.jsonl": "fc908665e65a90c615af1ee24d8440dcdfc84cce6e0c34872223c778e192c388",
+    "tests.json": "a225090e4aa79df398e6426f967c6f178093c5b4b9a511c8e9bdf53613a202b0",
+    "modules.tsv": "a28843d996ef97e8e610af754da56189635252123243e5f1254b57e2619727e2",
+    "theorems.tsv": "275300fb09dbe4a8a02f118b5bc5bf5325c8fec3e8bb47dded75ef12000c9a13",
+    "mutations.json": "965530fee5df2433fcaf8c59fd3408c92dd8ad7d9939c0b9bbbe27bb81de9bd6",
+    "safeguards.json": "eaf3c10f02155ac1f059d7cc812ccac7ddbdf31c48a6e1c4c52facce33a3408c"
+  },
+  "environment": {
+    "architecture": "arm64",
+    "python": "Python 3.9.6",
+    "ocaml": "5.5.1"
+  },
+  "secondsForModules": 109.454
+}

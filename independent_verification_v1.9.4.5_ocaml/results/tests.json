@@ -1,0 +1,448 @@
+[
+  {
+    "id": "shadowing",
+    "mode": "stage1",
+    "observed": {
+      "normalForms": [
+        "p",
+        "q"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "id": "lazy-library",
+    "mode": "stage1",
+    "observed": {
+      "normalForms": [
+        "p"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "id": "free-y",
+    "mode": "stage1",
+    "observed": {
+      "normalForms": [
+        "(λx0.y)"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "id": "avoid-capture",
+    "mode": "stage1",
+    "observed": {
+      "normalForms": [
+        "(λx0_.x0)"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "id": "unneeded-argument",
+    "mode": "stage1",
+    "observed": {
+      "normalForms": [
+        "p"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "id": "tight-definition",
+    "mode": "stage1",
+    "observed": {
+      "normalForms": [
+        "p"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "id": "cycle",
+    "mode": "stage1",
+    "observed": {
+      "rejected": "cycle"
+    },
+    "passed": true,
+    "reason": "cyclic definition A"
+  },
+  {
+    "id": "forward",
+    "mode": "stage1",
+    "observed": {
+      "rejected": "forward-reference"
+    },
+    "passed": true,
+    "reason": "forward reference B"
+  },
+  {
+    "id": "bad-name",
+    "mode": "stage1",
+    "observed": {
+      "rejected": "syntax"
+    },
+    "passed": true,
+    "reason": "invalid numeric name"
+  },
+  {
+    "id": "unknown-module",
+    "mode": "stage1",
+    "observed": {
+      "rejected": "unknown-module"
+    },
+    "passed": true,
+    "reason": "unknown module Missing"
+  },
+  {
+    "id": "proof-only",
+    "mode": "route",
+    "observed": {
+      "stage": 2
+    },
+    "passed": true
+  },
+  {
+    "id": "definitions-only",
+    "mode": "route",
+    "observed": {
+      "stage": 1
+    },
+    "passed": true
+  },
+  {
+    "id": "both",
+    "mode": "route",
+    "observed": {
+      "stage": 2
+    },
+    "passed": true
+  },
+  {
+    "id": "comments",
+    "mode": "route",
+    "observed": {
+      "stage": 1
+    },
+    "passed": true
+  },
+  {
+    "id": "insufficient",
+    "mode": "stage1",
+    "observed": {
+      "leftStatus": "step-limit",
+      "ok": false,
+      "rightStatus": "normal-form"
+    },
+    "passed": true
+  },
+  {
+    "id": "exact",
+    "mode": "stage1",
+    "observed": {
+      "leftStatus": "normal-form",
+      "leftTrace": {
+        "definitions": [
+          {
+            "name": "I",
+            "source": "λu.u"
+          }
+        ],
+        "expandedStart": "((λx0.x0) z)",
+        "final": "z",
+        "initial": "(I z)",
+        "maxSteps": 2,
+        "schema": "lambda-trace/1",
+        "source": "I z",
+        "status": "normal-form",
+        "steps": [
+          {
+            "after": "((λx0.x0) z)",
+            "before": "(I z)",
+            "definition": "I",
+            "index": 1,
+            "path": [
+              "fn"
+            ],
+            "rule": "delta"
+          },
+          {
+            "after": "z",
+            "before": "((λx0.x0) z)",
+            "index": 2,
+            "path": [],
+            "rule": "beta"
+          }
+        ],
+        "strategy": "leftmost-outermost-interleaved",
+        "version": "1.9.4.5"
+      },
+      "ok": true,
+      "rightStatus": "normal-form"
+    },
+    "passed": true
+  },
+  {
+    "id": "different",
+    "mode": "stage1",
+    "observed": {
+      "leftStatus": "normal-form",
+      "ok": false,
+      "rightStatus": "normal-form"
+    },
+    "passed": true
+  },
+  {
+    "id": "addition",
+    "mode": "stage1",
+    "observed": {
+      "leftStatus": "normal-form",
+      "ok": true,
+      "rightStatus": "normal-form"
+    },
+    "passed": true
+  },
+  {
+    "id": "replay",
+    "mode": "replay",
+    "observed": {
+      "valid": true
+    },
+    "passed": true
+  },
+  {
+    "id": "wrong-path",
+    "mode": "replay",
+    "observed": {
+      "valid": false
+    },
+    "passed": true,
+    "reason": "redex"
+  },
+  {
+    "id": "wrong-status",
+    "mode": "replay",
+    "observed": {
+      "valid": false
+    },
+    "passed": true,
+    "reason": "incorrect limit"
+  },
+  {
+    "id": "compatible",
+    "mode": "replay",
+    "observed": {
+      "valid": true
+    },
+    "passed": true
+  },
+  {
+    "id": "two-forms",
+    "mode": "stage2",
+    "observed": {
+      "accepted": true,
+      "theorems": {
+        "keep.a": [],
+        "keep.b": []
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "dependency",
+    "mode": "stage2",
+    "observed": {
+      "accepted": true,
+      "theorems": {
+        "back": [
+          "bridge"
+        ],
+        "self": []
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "no-dependency",
+    "mode": "stage2",
+    "observed": {
+      "accepted": true,
+      "theorems": {
+        "self": []
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "no-bridge",
+    "mode": "stage2",
+    "observed": {
+      "accepted": false
+    },
+    "passed": true,
+    "reason": "<input> after 1 theorem(s), at theorem back : B = A by bridge\nunknown name bridge"
+  },
+  {
+    "id": "induction",
+    "mode": "stage2",
+    "observed": {
+      "accepted": true,
+      "theorems": {
+        "copy.id": []
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "missing-branch",
+    "mode": "stage2",
+    "observed": {
+      "accepted": false
+    },
+    "passed": true,
+    "reason": "<input> after 0 theorem(s), at theorem copy.id (x : N) : Copy x = x\nmissing case of N at qed"
+  },
+  {
+    "id": "no-induction-hypothesis",
+    "mode": "stage2",
+    "observed": {
+      "accepted": false
+    },
+    "passed": true,
+    "reason": "<input> after 0 theorem(s), at theorem copy.id (x : N) : Copy x = x\ncase N.S: could not derive (Copy (S n)) = (S n) by []"
+  },
+  {
+    "id": "late-rule",
+    "mode": "stage2",
+    "observed": {
+      "accepted": false
+    },
+    "passed": true,
+    "reason": "<input> after 1 theorem(s), at rule N.More (n) : N n\nclosed relation N"
+  },
+  {
+    "id": "local",
+    "mode": "stage2",
+    "observed": {
+      "accepted": true,
+      "theorems": {
+        "zero.is.nat": []
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "using-a-proof",
+    "mode": "stage2",
+    "observed": {
+      "accepted": true,
+      "theorems": {
+        "demo": []
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "no-spaces",
+    "mode": "stage2",
+    "observed": {
+      "accepted": false
+    },
+    "passed": true,
+    "reason": "<input> after 0 theorem(s), at I=\\z.z\nmissing  =  in I=\\z.z"
+  },
+  {
+    "id": "with-spaces",
+    "mode": "stage2",
+    "observed": {
+      "accepted": true,
+      "theorems": {
+        "id": []
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "difference-of-squares",
+    "mode": "arithmetic",
+    "observed": {
+      "defined": true,
+      "value": "ε^2 − η^2",
+      "verified": true
+    },
+    "passed": true,
+    "program": "use S1.Ch19;\nMixedTerm = (KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEta) (λy.(PhiSome (KAdd x y))))) (λx.KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEta) (λy.(PhiSome (KSub x y))))) (λy.(PhiSome (KMul x y)))));\nMixedAnswer = (KPair (BiC (QC (QOfN N0) (QC (QOfN N0) (QC (QOfN N1) QN))) (BiC QN (BiC (QC (Q (I Neg N1) (I Pos N1)) QN) BiNil))) (BiC (QC (QOfN N1) QN) BiNil));\ntheorem mixed.formed : KOk MixedAnswer = N0 by compute;\ntheorem mixed.value : KBind MixedTerm (λz.PhiSome (NAdd (KOk z) (KEqv z MixedAnswer))) = PhiSome N0 by compute;"
+  },
+  {
+    "id": "zero-denominator",
+    "mode": "arithmetic",
+    "observed": {
+      "defined": false,
+      "value": null,
+      "verified": true
+    },
+    "passed": true,
+    "program": "use S1.Ch19;\nMixedTerm = (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (KBind (PhiSome KEps) (λx.KBind (PhiSome KEps) (λy.(PhiSome (KSub x y))))) (λy.(KDiv x y))));\ntheorem mixed.undefined : MixedTerm = PhiNone by compute;"
+  },
+  {
+    "id": "invalid-base",
+    "mode": "arithmetic",
+    "observed": {
+      "defined": false,
+      "value": null,
+      "verified": true
+    },
+    "passed": true,
+    "program": "use S1.Ch19;\nMixedTerm = (KBind (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome (KOfQ (QOfN N0))) (λy.(KDiv x y)))) (λx.PhiSome (KPow x N0)));\ntheorem mixed.undefined : MixedTerm = PhiNone by compute;"
+  },
+  {
+    "id": "hole",
+    "mode": "matrix",
+    "observed": {
+      "first": 1,
+      "rank": 1,
+      "rankAtZero": null,
+      "verified": true
+    },
+    "passed": true,
+    "program": "use S1.Ch35;\nInputU11 = (KBind (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome KEps) (λy.(PhiSome (KSub x y))))) (λx.KBind (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome KEps) (λy.(PhiSome (KSub x y))))) (λy.(KDiv x y))));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = PhiNone by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = N1 by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = N1 by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Pos N1) (I Pos N1)) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N1 by compute;",
+    "skipped": []
+  },
+  {
+    "id": "late-rank",
+    "mode": "matrix",
+    "observed": {
+      "first": 3,
+      "rank": 1,
+      "rankAtZero": 1,
+      "verified": true
+    },
+    "passed": true,
+    "program": "use S1.Ch35;\nInputU11 = (KBind (PhiSome KEps) (λx.KBind (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome (KOfQ (QOfN (S (S N1))))) (λy.(KDiv x y)))) (λy.(PhiSome (KSub x y)))));\nInputX11 = InputU11 KZero (λx.x);\ntheorem input.some11 : InputU11 = PhiSome InputX11 by compute;\ntheorem input.ok11 : KOk InputX11 = N0 by compute;\nInputMatrix = (MxCons (MxCons InputX11 MxNil) MxNil);\ntheorem input.shape : MxShape N1 N1 InputMatrix = N0 by compute;\ntheorem input.rank : MxRank N1 N1 InputMatrix = N1 by compute;\ntheorem input.rankAtZero : MxRankAt N1 N1 InputMatrix N0 = (PhiSome N1) by compute;\ntheorem input.finite : MxFinite InputMatrix = N0 by compute;\ntheorem input.rows : MxChosenRows N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.columns : MxChosenCols N1 N1 InputMatrix = (MxCons N0 MxNil) by compute;\ntheorem input.start : MxRankStart N1 N1 InputMatrix = (S (S N1)) by compute;\ntheorem input.witness : MxWitnessStart N1 N1 InputMatrix = (S (S N1)) by compute;\ntheorem input.first : MxRankFirst N1 N1 InputMatrix = (S (S N1)) by compute;\ntheorem input.standardPart : MxSt InputMatrix = (PhiSome (MxCons (MxCons (Q (I Neg N1) (I Pos (S (S N1)))) MxNil) MxNil)) by compute;\ntheorem input.standardRank : MxQRank N1 N1 (MxStData InputMatrix) = N1 by compute;",
+    "skipped": []
+  },
+  {
+    "id": "undefined-entry",
+    "mode": "matrix",
+    "observed": {
+      "undefinedEntry": [
+        1,
+        2
+      ],
+      "verified": true
+    },
+    "passed": true,
+    "program": "use S1.Ch35;\nMxUndefined = (KBind (PhiSome (KOfQ (QOfN N1))) (λx.KBind (PhiSome (KOfQ (QOfN N0))) (λy.(KDiv x y))));\ntheorem input.undefined : MxUndefined = PhiNone by compute;"
+  },
+  {
+    "id": "ragged",
+    "mode": "matrix",
+    "observed": {
+      "rejected": "shape"
+    },
+    "passed": true,
+    "reason": "shape: expected a rectangular matrix, at most three by three"
+  }
+]

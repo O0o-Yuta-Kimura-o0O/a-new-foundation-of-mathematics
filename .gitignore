@@ -1,0 +1,49 @@
+# Local files
+.DS_Store
+._*
+Thumbs.db
+*.tmp
+*.swp
+*~
+*.bak
+*_bak[0-9]*
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Only Appendix D belongs in the public book folders.
+/book_*/*
+!/book_*/README.md
+!/book_*/*_appendix_D.md
+!/book_*/*_appendix_D.pdf
+*_book_*_v*.md
+*_book_*_v*.pdf
+!**/*_appendix_D.md
+!**/*_appendix_D.pdf
+*_book_*_v*.html
+KDP/
+KDP*.md
+*_paperback*.pdf
+*.epub
+*_ebooks*.pdf
+Visualizer*/
+!/Visualizer_v1.9.4.5/
+output/
+
+# Editorial and local verification output
+*_変更一覧.txt
+*_再検査結果.txt
+*_changes.txt
+*_verification.txt
+改訂箇所と公開準備_*
+/verify_*/
+/interpreter_*/main.json
+/interpreter_*/alternate.json
+/interpreter_*/tests.json
+/GitHub_Pages_v*.zip
+/GitHub_Pages公開手順_*
+
+# Private publishing instructions and archives.
+/KDP*.html
+/編集履歴/

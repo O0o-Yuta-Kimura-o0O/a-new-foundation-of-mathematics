@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>操作ガイド　v1.9.4.5</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#1b1c1d;--sub:#55575a;--rule:#d7d8da;--paper:#fff;--wash:#f6f6f5;--serif:"Iowan Old Style","Baskerville","YuMincho","Hiragino Mincho ProN",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;accent-color:#1b1c1d}
+body{margin:0 auto;padding:0 clamp(16px,4.4vw,76px);max-width:1460px;background:var(--paper);color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.24em}
+header,footer,.brand,.intro,.header-actions,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.intro,.split{justify-content:space-between}
+header{padding:17px 0 16px;border-bottom:1px solid var(--rule);font-size:13px}
+footer{margin-top:70px;padding:18px 0 28px;font-size:12px;color:var(--sub);border-top:1px solid var(--rule)}
+.brand{gap:11px}.lambda{font:italic 36px/1 var(--serif)}.book{font:600 16px/1.4 var(--serif)}
+.ed{margin-left:12px;font:12px var(--mono);color:var(--sub)}
+.intro{padding:clamp(23px,4vw,52px) 0 26px;align-items:flex-end}
+.eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.12em;color:#626469}
+h1,h2,h3,.heading{font-family:var(--serif);line-height:1.35;font-weight:600;margin:0}
+h1{font-size:clamp(27px,3.1vw,42px);margin-top:8px;letter-spacing:.01em}
+h2,.heading{font-size:23px}
+h3{font-size:18px;margin:1.5em 0 .5em}
+p{margin:11px 0 16px}
+button,input,select,textarea{color:inherit;font:inherit;background:var(--paper);max-width:100%;min-width:0;border:1px solid #bdbec0;border-radius:5px}
+button,select,input[type=number]{font-size:14px;line-height:1.5;padding:7px 12px;min-height:38px}
+button,summary,select{cursor:pointer}
+button{font-weight:500}
+button:enabled:hover{background:var(--wash);border-color:#64666a}
+button.primary{background:var(--ink);border-color:var(--ink);color:white;padding:9px 17px}
+button.primary:enabled:hover{background:#3e4144}
+button:disabled{cursor:default;opacity:.44}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #111;outline-offset:3px}
+.header-actions{gap:20px}
+#lang{padding:3px 11px;min-height:31px;font-size:13px}
+#libraryStatus,.fine,.hint,#time,#live{font-size:13px;color:var(--sub)}
+#libraryStatus{padding-bottom:5px}
+nav{gap:6px 26px;border-bottom:1px solid var(--rule)}
+nav button{border:0;padding:10px 1px;border-bottom:2px solid transparent;border-radius:0;color:var(--sub)}
+nav button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:650}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(25px,4vw,68px);margin-top:32px;min-height:412px}
+.work>*{min-width:0}
+.reading{border-left:1px solid var(--rule);padding-left:clamp(22px,3.5vw,52px)}
+.examples{margin:20px 0 11px;gap:9px;font-size:13px}
+.examples select,.stretch select{flex:1;min-width:8rem;padding-left:7px;text-overflow:ellipsis}
+textarea,pre,code,kbd{font-family:var(--mono);font-variant-ligatures:none;tab-size:2}
+textarea{display:block;resize:vertical;width:100%;padding:14px 16px;font-size:15.5px;line-height:1.62;margin:7px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fcfcfb}
+textarea.math{font-size:20px}
+#steps{width:86px;padding:7px}button.add{font:16px/1 var(--mono)}
+input[type=file]{display:block;margin:18px 0;padding:12px;width:100%;font-size:13px}
+#status{margin:19px 0 9px;font-weight:550}
+#live{font-family:var(--mono);margin:4px 0}
+#time{margin-left:auto}
+progress{width:100%;height:10px}
+#actions{margin:20px 0}
+.outline{color:var(--sub);margin-top:24px}
+pre,.source{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:13.5px/1.65 var(--mono);padding:14px 16px;margin:9px 0 14px;max-height:410px;overflow:auto;background:var(--wash);border-radius:4px}
+pre.value{font-size:19px;padding:16px 14px}
+.outputTerm{margin:18px 0 12px}
+details{padding:10px 0}
+details>summary{font-weight:550;font-size:14px}
+details[open]>summary{margin-bottom:12px}
+details+details{border-top:1px solid #eee}
+dt{color:var(--sub)}dd,dt{padding:6px 0;margin:0;border-bottom:1px solid #eee}
+dl{margin:16px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:14px}
+dd{font-weight:550;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.45}
+th{font-size:12px;color:var(--sub)}
+th,td{text-align:right;padding:7px 4px;border-bottom:1px solid #e1e1e1}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:var(--mono);font-size:12px}
+.table{overflow:auto;max-height:405px}
+.table thead{position:sticky;top:0;background:white}
+.search{width:100%;font-size:14px;padding:9px 11px;margin:10px 0}
+.facts p{font-size:13px;margin:0 0 14px}
+.facts b,.name{font-family:var(--mono);font-size:14px}
+.lead{font-family:var(--serif);font-size:21px}
+@media(max-width:920px){.work{display:block}.reading{margin-top:27px;border-left:0;border-top:1px solid var(--rule);padding:26px 0 0}nav{gap:2px 20px}.intro{padding-bottom:17px}}
+@media(max-width:560px){header{gap:12px}.header-actions{margin-left:auto;gap:14px}.book{font-size:14px}.ed{font-size:11px;margin-left:6px}.lambda{font-size:31px}.eyebrow{font-size:10px}.intro{gap:4px}h1{font-size:24px}nav{gap:3px 15px}nav button{font-size:13px;padding:6px 0;min-height:34px}.work{margin-top:23px}.row{gap:9px}textarea{font-size:16px;padding:11px 12px;min-height:118px}.examples>label{width:100%}.split{gap:10px}h2,.heading{font-size:21px}.split .primary{margin-left:auto}.reading{margin-top:20px}.hint{font-size:13px}footer{margin-top:32px}pre{font-size:13px}.header-actions a{font-size:13px}}
+@media print{button,select,nav{display:none}pre,.table{max-height:none;overflow:visible}.work{display:block}.reading{padding:0;border:0;margin-top:1cm}}
+
+main{max-width:850px;margin:0 auto}
+article{max-width:780px}h2{margin-top:2em}article p,article li{line-height:1.91}
+article code{font-size:.92em}article pre{padding:19px;max-height:none}
+article ol,article ul{padding-left:1.5em}
+[lang=ja] [data-lang=en],[lang=en] [data-lang=ja]{display:none}
+.index{display:flex;gap:9px 22px;flex-wrap:wrap;margin:0 0 24px;font-size:14px}
+[id]{scroll-margin-top:1em}
+@media(max-width:430px){article li{font-size:14px}.header-actions{gap:6px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="lambda">λ</span><span class="book">v1.9.4.5</span></div>
+<div class="header-actions"><a href="lambda_interpreter_v1.9.4.5.html" id="open"><span data-lang="ja">検証器を開く</span><span data-lang="en">Open the verifier</span></a><button type="button" id="switchLanguage">English</button></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">λ CALCULUS &nbsp; / &nbsp; REFERENCE</div>
+<h1 data-lang="ja">インタプリタ操作ガイド</h1><h1 data-lang="en">Interpreter reference guide</h1></div></div>
+<article>
+<div data-lang="ja">
+<div class="index"><a href="#setup">準備</a><a href="#terms">簡約と証跡</a><a href="#proof">定理</a><a href="#tools">無限小と行列</a><a href="#all">全巻の検証</a><a href="#node">Node.js</a><a href="#limits">結果の範囲</a></div>
+<p>まず「入力」で第6章の例を読み込み、「計算・検証」を押してください。式の両辺が同じ正規形になることを確認できます。続いて第7章の例を選ぶと、任意の自然数についての証明を検査できます。</p>
+</div>
+<div data-lang="en">
+<div class="index"><a href="#setup">Files</a><a href="#terms">Reduction and replay</a><a href="#proof">Proofs</a><a href="#tools">Infinitesimals and matrices</a><a href="#all">Whole book</a><a href="#node">Node.js</a><a href="#limits">Scope</a></div>
+<p>Choose the Chapter 6 example, select <b>Load example</b> and press <b>Evaluate / Verify</b>. The normal forms of the two sides agree. The Chapter 7 example then checks a proof for arbitrary natural numbers.</p>
+</div>
+<section id="setup">
+<h2 data-lang="ja">01　ファイルの置き方</h2><h2 data-lang="en">01　Files</h2>
+<pre>interpreter_v1.9.4.5/
+    lambda_interpreter_v1.9.4.5.html
+    lambda_interpreter_v1.9.4.5_library.js
+    lambda_interpreter_v1.9.4.5_reference_guide.html
+    lambda_interpreter_v1.9.4.5_spec_ja.md
+    lambda_interpreter_v1.9.4.5_spec_en.md
+    lambda_interpreter_v1.9.4.5_tests.json
+    lambda_interpreter_v1.9.4.5_recheck.cjs</pre>
+<p data-lang="ja">信頼できる配布物を同じフォルダに置き、先頭の HTML をブラウザで開きます。画面上部の「84 モジュール 読込済み」は入力文を利用できるという意味です。証明の検査は実行のたびに始まります。ライブラリは同じフォルダのファイルだけを読み込みます。本体だけでも、標準モジュールを使わない式と証明を実行できます。</p>
+<p data-lang="en">Keep trusted distribution files together and open the first HTML file in your browser. “84 modules loaded” means the inputs are available. Verification starts afresh with each run. The page requests only the adjacent library. You can run self-contained terms and proofs with the HTML alone.</p>
+<div class="index"><a href="lambda_interpreter_v1.9.4.5_spec_ja.md">仕様書</a><a href="lambda_interpreter_v1.9.4.5_spec_en.md">Specification</a><a href="lambda_interpreter_v1.9.4.5_tests.json">41 tests · JSON</a></div>
+</section>
+<section id="terms">
+<h2 data-lang="ja">02　式を計算し、証跡を再生する</h2><h2 data-lang="en">02　Evaluate terms and replay a trace</h2>
+<pre>use S1.Ch06;
+NAdd N2 N3 == N5;</pre>
+<p data-lang="ja">式や定義はセミコロンで区切ります。抽象には λ と逆斜線のどちらも使えます。<code>=</code> は定義、<code>==</code> は両辺の正規形の比較です。各証跡を開くと、定義の展開 δ と関数の適用 β を順に読めます。第1段の既定の上限は 5,000 段です。上限に達して次の一歩がまだある場合、等しいかどうかは未確定です。</p>
+<p data-lang="en">Separate expressions and definitions with semicolons. Use λ or a backslash for abstraction. A single <code>=</code> introduces a definition and <code>==</code> compares normal forms. Open a trace to read δ expansions and β reductions in order. The default budget is 5,000 steps per side. If a step is still possible at the limit, equality remains undetermined.</p>
+<p data-lang="ja">「今回の証跡を保存」で JSON を保存できます。「証跡の再生」でファイルを読み込むと、最初の式から次の簡約位置を選び直します。たとえば一段の結果だけを変更すると、改変したファイルは履歴に追加されません。履歴はブラウザの再読込で消えます。読込は 20 MiB 以下で、証跡と開始前のエラーの各配列はそれぞれ 1,000 件までです。</p>
+<p data-lang="en">Choose <b>Save these traces</b> and load the JSON under <b>Trace replay</b>. Replay reconstructs each next redex from the starting expression. Changing a step to an inequivalent term causes the entire import to fail. History clears on reload. Imports accept up to 20 MiB and at most 1,000 traces and 1,000 pre-reduction errors.</p>
+</section>
+<section id="proof">
+<h2 data-lang="ja">03　定理を検証する</h2><h2 data-lang="en">03　Check a theorem</h2>
+<pre>use S1.Ch08, B.Ch07;
+theorem demo (a b : Nat) :
+  NAdd a b = NAdd b a by N.add.comm;</pre>
+<p data-lang="ja">第2段の検証器が必要な定義と証明を先に検査します。上の例で入力欄から登録する定理は <code>demo</code> の1件です。局所前提は <code>a</code> と <code>b</code> が自然数であることです。明示仮定 <code>assume</code> への依存はありません。「登録された節」を開くと局所前提と結論を確かめられます。</p>
+<p data-lang="en">Stage 2 checks the imported definitions and proofs first. The input above adds one theorem named <code>demo</code>. Its local premises say that <code>a</code> and <code>b</code> are natural numbers. It depends on no explicit <code>assume</code> declaration. Expand <b>Registered clause</b> to read the premises and conclusion.</p>
+<pre>param A B;
+theorem wrong : A = B by compute;</pre>
+<p data-lang="ja">この例は新しい入力として単独で試してください。異なるパラメータを計算だけで等しいとする証明は拒否されます。探索の失敗だけから一般に命題の否定は導けません。</p>
+<p data-lang="en">Try this example on its own. Computation cannot establish equality between two distinct parameters. A failed search alone does not establish the negation of a proposition.</p>
+</section>
+<section id="tools">
+<h2 data-lang="ja">04　無限小の計算と行列</h2><h2 data-lang="en">04　Infinitesimals and matrices</h2>
+<pre>(ε² − η²) / (ε − η)</pre>
+<p data-lang="ja">「ε と η の四則演算」で実行すると、体上の値 ε + η を確認できます。<code>1/(eta-eta)</code> では、値がないことを検証します。「入力欄で開く」を押すと、生成された第2段の検査式をそのまま再検証できます。</p>
+<p data-lang="en">Under <b>Arithmetic with ε and η</b>, this quotient has field value ε + η. The input <code>1/(eta-eta)</code> instead checks that no value is defined. Use <b>Open in Input</b> to check the generated Stage 2 program again.</p>
+<div data-lang="ja">
+<p>行列の例を選んで「読込」「計算して検証」の順に押します。第 0 段では ε と η がともに 1 です。体で約分できる式も、代入の前に元の分母を調べます。行列は 3 行 3 列まで入力できます。</p>
+<ul><li>A は体上で階数 2、標準部では階数 1 です。</li><li>T の全符号の保証段は 4、階数の保証段は 1、最小の一致開始段は 0 です。</li><li>C と U の最小段が未確定のときは「第35章の証明で最小段を検証」を押します。行列が対応する定義と一致することを示した後、該当する定理を検証します。どちらも最小段は 1 です。</li></ul>
+</div>
+<div data-lang="en">
+<p>In the matrix panel, choose a matrix, press <b>Load</b> and then <b>Calculate &amp; verify</b>. Both step sizes equal 1 at stage 0. Stage evaluation checks the original denominators even when factors cancel in the field. Matrices may have up to three rows and three columns.</p>
+<ul><li>A has rank 2 over the field. Its standard part has rank 1.</li><li>For T, all signs are guaranteed from stage 4, rank is guaranteed from stage 1, and the least stage of permanent agreement is 0.</li><li>If the least stage for C or U remains unresolved, use <b>Verify the least stage using the Chapter 35 proof</b>. The checker first establishes the matrix identity and then checks the corresponding theorem. Both least stages are 1.</li></ul>
+</div>
+</section>
+<section id="all">
+<h2 data-lang="ja">05　全巻の検証</h2><h2 data-lang="en">05　Verify every module</h2>
+<p data-lang="ja">「全巻一括検証」を開いて実行ボタンを押します。標準モジュールを順番に検証し、完了すると定理名、入力文、登録された節、使った明示仮定を確認できます。たとえば <code>E.ev.cons</code> を検索し、<code>B.Ch13.Assm</code> の結果を見てください。「結果を JSON で保存」で、新たに得た全件の記録を保存できます。</p>
+<p data-lang="en">Choose <b>Book modules</b> and press <b>Verify all book modules</b>. Once the checks finish, inspect each theorem, its original statement, the registered clause and the assumptions used. Try searching for <code>E.ev.cons</code> in <code>B.Ch13.Assm</code>. <b>Save result JSON</b> exports the fresh run.</p>
+<table><thead><tr><th><span data-lang="ja">区分</span><span data-lang="en">Part</span></th><th><span data-lang="ja">モジュール</span><span data-lang="en">Modules</span></th><th><span data-lang="ja">件数</span><span data-lang="en">Entries</span></th></tr></thead>
+<tbody><tr><td><span data-lang="ja">第1段の定義</span><span data-lang="en">Stage 1 definitions</span></td><td>29</td><td>1,006</td></tr>
+<tr><td><span data-lang="ja">第2段の本体定理</span><span data-lang="en">Stage 2 core theorems</span></td><td>30</td><td>4,526</td></tr>
+<tr><td><span data-lang="ja">第2段の条件付き定理</span><span data-lang="en">Stage 2 conditional theorems</span></td><td>25</td><td>410</td></tr></tbody></table>
+</section>
+<section id="node">
+<h2 data-lang="ja">06　Node.js で追試する</h2><h2 data-lang="en">06　Repeat the experiment with Node.js</h2>
+<p data-lang="ja">この版のフォルダで、次の各行を実行します。追加パッケージは使いません。検査には Node.js v26.11.1 を使いました。出力先にはまだ存在しない名前を指定します。<code>--output</code> を省けば集計だけが端末に出ます。</p>
+<p data-lang="en">Run each command in the interpreter folder. No packages are needed. The release was checked with Node.js v26.11.1. Choose new output names or omit <code>--output</code> to see the summary without writing a file.</p>
+<pre>node lambda_interpreter_v1.9.4.5_recheck.cjs --all --output main.json
+node lambda_interpreter_v1.9.4.5_recheck.cjs --tests --output tests.json
+node lambda_interpreter_v1.9.4.5_recheck.cjs --alternate --output alternate.json</pre>
+<div data-lang="ja">
+<p><code>--all</code> は新しい環境で全件を検査し、各モジュールの入力文から別に切り出した定理宣言とも照合します。<code>--tests</code> は公開試験 41 件、追加の検査 34 件、計算列の別証明 2 通りを調べます。<code>--alternate</code> は <code>ring</code> と等式を併用する段で式全体の書き換えを先に試す処理を外し、全件を初めから検証します。定理と使用仮定の組は 3,495 組から 3,494 組になります。23.10 節の <code>E.ev.cons</code> が例です。どちらの探索も元の定理の文を変えません。</p>
+<p>特定のモジュールだけなら <code>--module B.Ch02</code>、第2段の入力ファイルなら <code>--input example.txt</code> を指定します。次の呼出例は <code>sample.cjs</code> として同じフォルダに保存して実行できます。</p>
+</div>
+<div data-lang="en">
+<p><code>--all</code> checks every module from scratch and separately reads the original theorem headers for comparison. <code>--tests</code> runs the 41 published cases, 34 additional checks and two isolated proofs of the same calculation. <code>--alternate</code> repeats the full run without trying a whole-expression rewrite first when an equation and <code>ring</code> are given together. The number of theorem–assumption pairs changes from 3,495 to 3,494. See <code>E.ev.cons</code> in Section 23.10. Both searches check the same statements.</p>
+<p>To check one module use <code>--module B.Ch02</code>. To check a Stage 2 file use <code>--input example.txt</code>. You can also save the following example beside the checker as <code>sample.cjs</code> and run it.</p>
+</div>
+<pre id="sample">const { LambdaCore, createProofSuite, lib } =
+  require('./lambda_interpreter_v1.9.4.5_recheck.cjs');
+
+async function main() {
+  const [e] = LambdaCore.readInput(
+    'use S1.Ch06; NAdd N2 N3 == N5;'
+  ).expressions;
+  if (e.error) throw Error(e.error);
+  const pair = await LambdaCore.checkEquality(
+    e.lhs, e.rhs, {definitions: e.definitions}
+  );
+  console.log(pair.ok);
+
+  const V = createProofSuite(lib.sources).makeVerifier();
+  V.check('use S1.Ch08, B.Ch07; ' +
+    'theorem demo (a b : Nat) : ' +
+    'NAdd a b = NAdd b a by N.add.comm;');
+  for (const n of V.theorems) {
+    const p = V.kernel.facts.get(n);
+    console.log(n, V.showClause(p.clause), V.kernel.usesOf(p));
+  }
+}
+main().catch(e =&gt; {console.error(e); process.exitCode = 1;});</pre>
+</section>
+<section id="limits">
+<h2 data-lang="ja">07　どこまで確認できるか</h2><h2 data-lang="en">07　Scope of the check</h2>
+<p data-lang="ja">本体の 4,526 件で明示仮定への依存は 0 件です。条件付き 410 件については、各モジュールのパラメータと明示仮定を確認してください。依存の一覧は得られた証明が使った仮定を示します。必要最小の集合かどうかは別に調べる必要があります。形式化した命題と文章の対応や、検証器そのものの健全性には別の検討が要ります。</p>
+<p data-lang="en">The 4,526 core declarations have no dependencies on explicit assumptions. For the 410 conditional declarations, check the module parameters and assumptions. Each dependency list records what a particular proof used. Minimality, correspondence to the prose and soundness of the implementation require separate arguments.</p>
+<p data-lang="ja">この版は第23章と24.9節の仕様を出発点に独立に実装しました。ブラウザと Node.js は同じ検証器を使います。検索順、資源の上限、画面の細部について旧実装との互換性を全面的に保証するものではありません。</p>
+<p data-lang="en">This independent implementation began with Chapter 23 and Section 24.9. The browser and Node.js share one verification engine. Full compatibility with earlier search choices, resource limits and interface details has not been established.</p>
+</section>
+<p><span data-lang="ja">公開リポジトリ　</span><span data-lang="en">Repository · </span><a href="https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/">a-new-foundation-of-mathematics</a></p>
+<section id="rights">
+<h2 data-lang="ja">利用条件</h2><h2 data-lang="en">Terms of use</h2>
+<p data-lang="ja">© 2026 木村祐太　このガイドの解説は <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> で利用できます。著者と出典、ライセンスを示し、変更した場合はその旨を記してください。プログラムと形式入力には MIT License を適用します。<a href="https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/main/LICENSE.ja.md">資料別の利用条件</a></p>
+<p data-lang="en">© 2026 Yuta Kimura. The explanations in this guide are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit the author, cite the source and license, and indicate any changes. The software and formal inputs use the MIT License. See <a href="https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/main/LICENSE.md">terms by material</a>.</p>
+</section>
+<details><summary>MIT License</summary><p>Copyright (c) 2026 Yuta Kimura</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></details>
+</article>
+</main>
+<footer>Yuta Kimura　·　v1.9.4.5</footer>
+<script>
+const doc=document.documentElement,button=document.getElementById('switchLanguage');
+function setLang(lang){
+ doc.lang=lang;button.textContent=lang==='ja'?'English':'日本語';
+ document.getElementById('open').hash=lang;
+ document.title=(lang==='ja'?'操作ガイド':'Reference guide')+' · v1.9.4.5';
+}
+setLang(location.hash==='#en'||(location.hash!=='#ja'&&!navigator.language.startsWith('ja'))?'en':'ja');
+button.onclick=()=>{setLang(doc.lang==='ja'?'en':'ja');location.hash=doc.lang;};
+</script></body></html>

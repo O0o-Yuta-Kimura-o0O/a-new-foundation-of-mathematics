@@ -1,0 +1,75 @@
+{
+  "module": "B.Ch13.Assm",
+  "theorem": "E.ev.cons",
+  "originalStep": "= EAdd (EJ (Q (I Pos N0) (I Pos N1))) (EMul EE EZero) by E.j.zero, ring",
+  "alternateSteps": [
+    "= EAdd EZero (EMul EE EZero) by ring",
+    "= EAdd (EJ (Q (I Pos N0) (I Pos N1))) (EMul EE EZero) by <- E.j.zero"
+  ],
+  "sameStatement": true,
+  "original": {
+    "name": "E.ev.cons",
+    "variables": [
+      "c",
+      "x"
+    ],
+    "premises": [
+      "QR c",
+      "QL x",
+      "(QIsnf c) = N0"
+    ],
+    "conclusion": "(EEv ((MCons c) x)) = ((EAdd (EJ c)) ((EMul EE) (EEv x)))",
+    "uses": [
+      "E.add.assoc",
+      "E.add.comm",
+      "E.add.in",
+      "E.add.neg.r",
+      "E.add.zero.r",
+      "E.i.in",
+      "E.j.in",
+      "E.j.zero",
+      "E.mul.assoc",
+      "E.mul.comm",
+      "E.mul.distr.l",
+      "E.mul.in",
+      "E.mul.one.r",
+      "E.neg.in",
+      "E.one.in"
+    ]
+  },
+  "alternate": {
+    "name": "E.ev.cons",
+    "variables": [
+      "c",
+      "x"
+    ],
+    "premises": [
+      "QR c",
+      "QL x",
+      "(QIsnf c) = N0"
+    ],
+    "conclusion": "(EEv ((MCons c) x)) = ((EAdd (EJ c)) ((EMul EE) (EEv x)))",
+    "uses": [
+      "E.add.assoc",
+      "E.add.comm",
+      "E.add.in",
+      "E.add.neg.r",
+      "E.add.zero.r",
+      "E.i.in",
+      "E.j.zero",
+      "E.mul.assoc",
+      "E.mul.comm",
+      "E.mul.distr.l",
+      "E.mul.in",
+      "E.mul.one.r",
+      "E.neg.in",
+      "E.one.in"
+    ]
+  },
+  "originalCount": 15,
+  "alternateCount": 14,
+  "onlyInOriginal": [
+    "E.j.in"
+  ],
+  "onlyInAlternate": []
+}

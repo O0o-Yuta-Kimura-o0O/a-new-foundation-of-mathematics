@@ -1,0 +1,5 @@
+/src/checker
+/src/__pycache__/
+/src/.compiling-*/
+/new-run/
+/new-run.*/

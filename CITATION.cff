@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the main paper and the version you used.
+  論文名と使用した版を明記してください。
+type: software
+title: "A New Foundation of Mathematics — The f-Generative System / Numbers and Operations through Recursive Construction and Finite Computation Traces"
+authors:
+  - family-names: Kimura
+    given-names: Yuta
+version: "v1.9.4.5"
+repository-code: "https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics"
+url: "https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/"
+preferred-citation:
+  type: report
+  title: "A New Foundation of Mathematics — The f-Generative System / Numbers and Operations through Recursive Construction and Finite Computation Traces"
+  authors:
+    - family-names: Kimura
+      given-names: Yuta
+  year: 2026
+  month: 12
+  version: "v1.9.4.5"
+  url: "https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/blob/main/paper_en_v1.9.4.5/A_New_Foundation_of_Mathematics_en_v1.9.4.5.pdf"

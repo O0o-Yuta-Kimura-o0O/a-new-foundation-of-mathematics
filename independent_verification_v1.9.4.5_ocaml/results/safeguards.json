@@ -1,0 +1,353 @@
+[
+  {
+    "id": "false-closed",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : S Z = Z by compute\ncould not derive (S Z) = Z by []"
+  },
+  {
+    "id": "opaque",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : A = B by compute\ncould not derive A = B by []"
+  },
+  {
+    "id": "no-eta",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : (\\x.H x) = H by compute\ncould not derive (λ_0.(H _0)) = H by []"
+  },
+  {
+    "id": "fake-fixed-point",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : F = B F by compute\ncould not derive F = (B F) by []"
+  },
+  {
+    "id": "real-fixed-point",
+    "passed": true,
+    "detail": {
+      "yes": []
+    }
+  },
+  {
+    "id": "alpha",
+    "passed": true,
+    "detail": {
+      "yes": []
+    }
+  },
+  {
+    "id": "shadowing",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : (\\u.\\u.u) = (\\a.\\b.a) by compute\ncould not derive (λ_0.(λ_1._1)) = (λ_0.(λ_1._0)) by []"
+  },
+  {
+    "id": "self-reference",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : A = B by no\nunknown name no"
+  },
+  {
+    "id": "early-definition",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at U = V\nunknown name V"
+  },
+  {
+    "id": "unread-input",
+    "passed": true,
+    "detail": "<input> after 1 theorem(s), at ignored text\nmissing  =  in ignored text"
+  },
+  {
+    "id": "bad-show",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : A = B\nincorrect show A = A"
+  },
+  {
+    "id": "bad-chain",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : A = B\nunsatisfied kernel or search condition"
+  },
+  {
+    "id": "forged-record",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at verified no : A = B\ninvalid name \"verified no : A\""
+  },
+  {
+    "id": "unused-local-checked",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at module Bad\nBad after 0 theorem(s), at theorem no : A = B by compute\ncould not derive A = B by []"
+  },
+  {
+    "id": "failed-import",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at use Base\nBase after 0 theorem(s), at theorem fake : A = B by compute\ncould not derive A = B by []"
+  },
+  {
+    "id": "module-cycle",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at use L\nL after 0 theorem(s), at use R\nR after 0 theorem(s), at use L\ncyclic import of L"
+  },
+  {
+    "id": "late-imported-rule",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at rule R.more (y) : R y\nclosed relation R"
+  },
+  {
+    "id": "repeated-branch",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem t (x : N) : x = x\ninvalid or repeated case N.Z"
+  },
+  {
+    "id": "no-rule",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem t (x : X) : x = x\ninduction needs a nonempty rule set"
+  },
+  {
+    "id": "reordered-branches",
+    "passed": true,
+    "detail": {
+      "t": []
+    }
+  },
+  {
+    "id": "unknown-rule",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem t (x : N) : x = x\ninvalid or repeated case N.A"
+  },
+  {
+    "id": "no-post-proof-rule",
+    "passed": true,
+    "detail": "<input> after 1 theorem(s), at rule N.New (a) : N a\nclosed relation N"
+  },
+  {
+    "id": "unproved-premise",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : R A by H\ncould not derive R A by [H]"
+  },
+  {
+    "id": "unlicensed-case-evidence",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : Z = S Z\ncould not derive N P by []"
+  },
+  {
+    "id": "rewrite-dependencies",
+    "passed": true,
+    "detail": {
+      "t": [
+        "h",
+        "p"
+      ]
+    }
+  },
+  {
+    "id": "proof-only-local",
+    "passed": true,
+    "detail": "<input> after 1 theorem(s), at theorem no : B = A by compute\ncould not derive B = A by []"
+  },
+  {
+    "id": "unused-dependency",
+    "passed": true,
+    "detail": {
+      "yes": []
+    }
+  },
+  {
+    "id": "dependency-chain",
+    "passed": true,
+    "detail": {
+      "t": [
+        "p",
+        "q"
+      ],
+      "u": [
+        "p",
+        "q"
+      ]
+    }
+  },
+  {
+    "id": "distinct-origins",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at use Left,Right\nname in use: P"
+  },
+  {
+    "id": "shared-origin",
+    "passed": true,
+    "detail": {
+      "t": []
+    }
+  },
+  {
+    "id": "wrong-binder",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem t [x] : x = x by compute\nbinder requires parentheses"
+  },
+  {
+    "id": "wrong-prefix",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at rule P.id (x) : N x\nincorrect rule prefix"
+  },
+  {
+    "id": "no-inductive-rule-for-parameter",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at rule N.any (x) : N x\nunknown name N"
+  },
+  {
+    "id": "repeated-variable",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem xx (x x) : x = x by compute\nduplicate variable x"
+  },
+  {
+    "id": "rule-conclusion-is-equality",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at rule R.bad (x) : x = x\nunknown name ="
+  },
+  {
+    "id": "case-no-ih",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no (x : N) : A = B\ncase N.S: unknown name ih"
+  },
+  {
+    "id": "branch-dependencies",
+    "passed": true,
+    "detail": {
+      "t": [
+        "b",
+        "s"
+      ]
+    }
+  },
+  {
+    "id": "no-local-leak",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no (x : N) : A = B\ncase N.S: unknown name h"
+  },
+  {
+    "id": "case-equality-needs-evidence",
+    "passed": true,
+    "detail": {
+      "yes": [
+        "at"
+      ]
+    }
+  },
+  {
+    "id": "empty-branch-must-close",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no (x : N) : A = B\ncase N.Z: could not derive A = B by []"
+  },
+  {
+    "id": "unknown-field",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : A = A by old{y := A}\nunknown argument y to old"
+  },
+  {
+    "id": "bad-premise-count",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : A = A by h[compute]\nwrong number of reasons for h"
+  },
+  {
+    "id": "bad-equality-transitivity",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem no : A = D by ab,cd\ncould not derive A = D by [ab,cd]"
+  },
+  {
+    "id": "duplicate-import-conflict",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at use M\nname in use: A"
+  },
+  {
+    "id": "invalid-arity",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at rel R 01\ninvalid relation declaration"
+  },
+  {
+    "id": "bound-reserved",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at A = \\case.case\nreserved word case"
+  },
+  {
+    "id": "unscoped",
+    "passed": true,
+    "detail": "<input> after 0 theorem(s), at theorem t : B = B by compute\nunknown name B"
+  },
+  {
+    "id": "deep-stage2",
+    "passed": true,
+    "detail": {
+      "deep": []
+    }
+  },
+  {
+    "id": "valid-replay I = λx.x; I y;",
+    "passed": true
+  },
+  {
+    "id": "valid-replay (λy.λz.y z) x0;",
+    "passed": true
+  },
+  {
+    "id": "valid-replay (λx.x x) (λx.x x);",
+    "passed": true
+  },
+  {
+    "id": "tampered-step-path",
+    "passed": true
+  },
+  {
+    "id": "tampered-step-index",
+    "passed": true
+  },
+  {
+    "id": "tampered-step-rule",
+    "passed": true
+  },
+  {
+    "id": "tampered-step-definition",
+    "passed": true
+  },
+  {
+    "id": "tampered-step-after",
+    "passed": true
+  },
+  {
+    "id": "tampered-step-before",
+    "passed": true
+  },
+  {
+    "id": "tampered-maxSteps",
+    "passed": true
+  },
+  {
+    "id": "tampered-status",
+    "passed": true
+  },
+  {
+    "id": "tampered-version",
+    "passed": true
+  },
+  {
+    "id": "tampered-schema",
+    "passed": true
+  },
+  {
+    "id": "tampered-strategy",
+    "passed": true
+  },
+  {
+    "id": "tampered-initial",
+    "passed": true
+  },
+  {
+    "id": "tampered-expandedStart",
+    "passed": true
+  },
+  {
+    "id": "tampered-final",
+    "passed": true
+  },
+  {
+    "id": "zero-budget",
+    "passed": true
+  },
+  {
+    "id": "cancelled",
+    "passed": true
+  }
+]
