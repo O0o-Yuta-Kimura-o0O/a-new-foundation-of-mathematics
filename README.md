@@ -5,6 +5,8 @@ Numbers and Operations through Recursive Construction and Finite Computation Tra
 
 Yuta Kimura · v1.9.4.5 · [日本語](README.ja.md) · [Terms of use](LICENSE.md)
 
+Author’s X account for mathematics and art · [@0o_jv_vj_zzz](https://x.com/0o_jv_vj_zzz)
+
 **Reading the book?** [Choose the version](versions/) shown in your colophon. · [v1.9.4.5 materials](versions/v1.9.4.5/) · [Latest release](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/latest)
 
 **If two quantities approach zero and one is always twice the other, can we keep that distinction when we calculate?**

@@ -5,6 +5,8 @@
 
 木村祐太　·　v1.9.4.5　·　[English](README.md)　·　[利用条件](LICENSE.ja.md)
 
+著者のXアカウント（数学・アート専用）　[@0o_jv_vj_zzz](https://x.com/0o_jv_vj_zzz)
+
 **書籍をお持ちの方へ**　奥付と同じ番号を[版一覧](versions/)からお選びください。　[v1.9.4.5 の資料一覧](versions/v1.9.4.5/)　·　[最新版](https://github.com/O0o-Yuta-Kimura-o0O/a-new-foundation-of-mathematics/releases/latest)
 
 **零に近づく二つの量のうち、一方がいつも他方の2倍なら、その違いを残したまま計算できるだろうか。**
